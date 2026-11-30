@@ -1,0 +1,104 @@
+<script>
+	import Avatar from '#lib/components/Avatar.svelte';
+	import { findePerson, PLATTFORMEN, STATUS } from '#lib/config.js';
+
+	/**
+	 * Kleine Karte für einen Post im Wochenraster: Plattform-Streifen, Plattform, Titel,
+	 * Status mit farbigem Punkt und zuständige Person. Ein Klick öffnet die Bearbeiten-Seite.
+	 * @type {{ post: import('#lib/server/posts.js').Post }}
+	 */
+	let { post } = $props();
+
+	const plattform = $derived(PLATTFORMEN.find((p) => p.id === post.plattform));
+	const status = $derived(STATUS.find((s) => s.id === post.status));
+	const person = $derived(findePerson(post.zustaendig));
+</script>
+
+<a
+	class="karte"
+	class:instagram={post.plattform === 'instagram'}
+	class:tiktok={post.plattform === 'tiktok'}
+	class:veroeffentlicht={post.status === 'veroeffentlicht'}
+	href="/posts/{post.id}"
+>
+	<div class="kopf">
+		<span class="plattform">{plattform?.name ?? ''}</span>
+		{#if person}
+			<Avatar {person} />
+		{/if}
+	</div>
+	<span class="titel">{post.titel}</span>
+	<span class="status status-{post.status}">{status?.name ?? ''}</span>
+</a>
+
+<style>
+	.karte {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		padding: 0.5rem 0.6rem 0.5rem 0.75rem;
+		border-left: 5px solid var(--c-rand);
+		border-radius: var(--radius);
+		background: var(--c-weiss);
+		text-decoration: none;
+		box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+	}
+
+	.karte:hover {
+		box-shadow: 0 2px 6px rgb(0 0 0 / 0.12);
+	}
+
+	.instagram {
+		border-left-color: var(--c-instagram);
+	}
+
+	.tiktok {
+		border-left-color: var(--c-tiktok);
+	}
+
+	.veroeffentlicht {
+		opacity: 0.6;
+	}
+
+	.kopf {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		gap: 0.25rem;
+	}
+
+	.plattform,
+	.status {
+		font-size: 0.7rem;
+		color: var(--c-text-grau);
+	}
+
+	.titel {
+		font-size: 0.9rem;
+		font-weight: 500;
+		overflow-wrap: anywhere;
+	}
+
+	/* Farbiger Punkt vor dem Status */
+	.status::before {
+		content: '';
+		display: inline-block;
+		width: 0.55rem;
+		height: 0.55rem;
+		margin-right: 0.3rem;
+		border-radius: 50%;
+		background: var(--c-rand);
+	}
+
+	.status-in_arbeit::before {
+		background: var(--c-in-arbeit);
+	}
+
+	.status-geplant::before {
+		background: var(--c-geplant);
+	}
+
+	.status-veroeffentlicht::before {
+		background: var(--c-dunkel);
+	}
+</style>
