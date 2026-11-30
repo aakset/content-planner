@@ -38,17 +38,17 @@ src/
     assets/          statische Assets (favicon)
     server/          ALLE Datenbankzugriffe (nur hier!)
       db.js          Verbindung, Collection `posts`
-      posts.js       Posts lesen/speichern/löschen (`allePosts`, `postLaden`, `ideeErstellen`, `postSpeichern`, `postLoeschen`), Typ `Post`
+      posts.js       Posts lesen/speichern/löschen (`allePosts`, `postLaden`, `ideeErstellen`, `postSpeichern`, `statusSetzen`, `postLoeschen`), Typ `Post`
       pruefung.js    serverseitige Prüfung der Formulare (`leseFormular`, `pruefeIdee`, `pruefePost`)
     components/      wiederverwendbare Svelte-Komponenten (Sidebar, Avatar, Meldung, BoardSpalte, IdeaCard, PostCard, ChipAuswahl, WochenTag, WochenPost)
     datum.js         Datumsangaben («heute», «Fr, 27. Nov»), Wochen (Montag, KW, «KW 49 · 30. Nov – 6. Dez»), Gruss nach Tageszeit; Schweizer Zeit
-    config.js        feste Werte: Team, Personen, Plattformen, Kategorien, Status
+    config.js        feste Werte: Team, Personen, Plattformen, Kategorien, Status (`naechsterStatus` für «Weiter zu …»)
   routes/            Seiten und Form Actions
     +layout.svelte   Seitenleiste + Inhalt (alle Seiten)
     +page.*          Dashboard: Begrüssung, Wochenraster (?woche=JJJJ-MM-TT), Ideen-Ablage
-    board/           Ideen-Board: 4 Spalten nach Status (load aus MongoDB)
+    board/           Ideen-Board: 4 Spalten nach Status (load aus MongoDB), Action `weiter` (Status eine Stufe weiter)
     ideen/neu/       Idee notieren: Formular + Form Action, danach /board?meldung=neu
-    posts/[id]/      Einplanen/Bearbeiten: Actions `speichern` und `loeschen`, danach /board?meldung=gespeichert|geloescht
+    posts/[id]/      Einplanen/Bearbeiten: Actions `speichern`, `weiter` (speichert mit) und `loeschen`, danach /board?meldung=…
 static/              Dateien, die 1:1 ausgeliefert werden
 netlify.toml         Build-Einstellungen für Netlify
 docs/
@@ -72,10 +72,11 @@ Ordner, die es noch nicht gibt, entstehen mit dem ersten Arbeitspaket, das sie b
 - **Löschen:** Knopf «Löschen» auf der Bearbeiten-Seite.
 - **AP4 (27.11.2026):** Im Formular sind alle 4 Status wählbar; Datum und Uhrzeit als zwei Textfelder.
 - **AP5 (30.11.2026):** Begrüssung nach Tageszeit (Morgen bis 11 Uhr, Tag bis 18 Uhr, dann Abend); Zahlen immer für die aktuelle Woche; Wochenwahl mit «Zur aktuellen Woche».
+- **AP6 (30.11.2026):** «Weiter zu …» im Board (Karten In Arbeit und Geplant) und auf der Bearbeiten-Seite (speichert alle Eingaben mit); Meldung «Status geändert: …». Ideen behalten «Einplanen».
 
 ### Mögliche Erweiterungen (für README Kapitel 4)
 
-Login, Teams mit Einladungscode, «Für dich diese/nächste Woche», Toast mit «Rückgängig», Drag & Drop (Einplanen und Status), Einplanen als Panel im Dashboard (wie Mockup S. 4).
+Login, Teams mit Einladungscode, «Für dich diese/nächste Woche», Toast mit «Rückgängig», Drag & Drop (Einplanen und Status), Einplanen als Panel im Dashboard (wie Mockup S. 4), «Weiter zu …» direkt auf den Karten im Dashboard.
 
 ## Befehle
 
