@@ -40,12 +40,12 @@ src/
       db.js          Verbindung, Collection `posts`
       posts.js       Posts lesen/speichern/löschen (`allePosts`, `postLaden`, `ideeErstellen`, `postSpeichern`, `postLoeschen`), Typ `Post`
       pruefung.js    serverseitige Prüfung der Formulare (`leseFormular`, `pruefeIdee`, `pruefePost`)
-    components/      wiederverwendbare Svelte-Komponenten (Sidebar, Avatar, Meldung, BoardSpalte, IdeaCard, PostCard, ChipAuswahl)
-    datum.js         Datumsangaben («heute», «gestern», «20. Nov», «Fr, 27. Nov»), Schweizer Zeit
+    components/      wiederverwendbare Svelte-Komponenten (Sidebar, Avatar, Meldung, BoardSpalte, IdeaCard, PostCard, ChipAuswahl, WochenTag, WochenPost)
+    datum.js         Datumsangaben («heute», «Fr, 27. Nov»), Wochen (Montag, KW, «KW 49 · 30. Nov – 6. Dez»), Gruss nach Tageszeit; Schweizer Zeit
     config.js        feste Werte: Team, Personen, Plattformen, Kategorien, Status
   routes/            Seiten und Form Actions
     +layout.svelte   Seitenleiste + Inhalt (alle Seiten)
-    +page.*          Startseite (bis AP5: Verbindungstest)
+    +page.*          Dashboard: Begrüssung, Wochenraster (?woche=JJJJ-MM-TT), Ideen-Ablage
     board/           Ideen-Board: 4 Spalten nach Status (load aus MongoDB)
     ideen/neu/       Idee notieren: Formular + Form Action, danach /board?meldung=neu
     posts/[id]/      Einplanen/Bearbeiten: Actions `speichern` und `loeschen`, danach /board?meldung=gespeichert|geloescht
@@ -71,6 +71,7 @@ Ordner, die es noch nicht gibt, entstehen mit dem ersten Arbeitspaket, das sie b
 - **Styling:** eigenes CSS (globale CSS-Variablen + scoped Styles), kein Tailwind. Schriften: noch offen; vorläufig Systemschrift über `--font-heading` / `--font-body` in `src/app.css`.
 - **Löschen:** Knopf «Löschen» auf der Bearbeiten-Seite.
 - **AP4 (27.11.2026):** Im Formular sind alle 4 Status wählbar; Datum und Uhrzeit als zwei Textfelder.
+- **AP5 (30.11.2026):** Begrüssung nach Tageszeit (Morgen bis 11 Uhr, Tag bis 18 Uhr, dann Abend); Zahlen immer für die aktuelle Woche; Wochenwahl mit «Zur aktuellen Woche».
 
 ### Mögliche Erweiterungen (für README Kapitel 4)
 
