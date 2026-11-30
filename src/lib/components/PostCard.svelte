@@ -1,47 +1,53 @@
 <script>
+	import { enhance } from '$app/forms';
 	import Avatar from '#lib/components/Avatar.svelte';
-	import { findePerson, PLATTFORMEN } from '#lib/config.js';
+	import { findePerson, naechsterStatus, PLATTFORMEN } from '#lib/config.js';
 	import { kurzDatum } from '#lib/datum.js';
 
 	/**
-	 * Karte für einen eingeplanten Post. Der farbige Streifen links zeigt die Plattform.
-	 * Ein Klick öffnet die Bearbeiten-Seite.
+	 * Karte für einen eingeplanten Post im Board. Der farbige Streifen links zeigt die Plattform.
+	 * Ein Klick auf den oberen Teil öffnet die Bearbeiten-Seite, darunter steht «Weiter zu …».
 	 * @type {{ post: import('#lib/server/posts.js').Post }}
 	 */
 	let { post } = $props();
 
 	const plattform = $derived(PLATTFORMEN.find((p) => p.id === post.plattform));
 	const person = $derived(findePerson(post.zustaendig));
+	const naechster = $derived(naechsterStatus(post.status));
 </script>
 
-<a
+<article
 	class="karte"
 	class:instagram={post.plattform === 'instagram'}
 	class:tiktok={post.plattform === 'tiktok'}
 	class:veroeffentlicht={post.status === 'veroeffentlicht'}
-	href="/posts/{post.id}"
 >
-	<div class="inhalt">
-		<span class="plattform">{plattform?.name ?? ''}</span>
-		<span class="titel">{post.titel}</span>
-		<span class="datum">{kurzDatum(post.datum)}</span>
-	</div>
-	{#if person}
-		<Avatar {person} />
+	<!-- Link und Knopf getrennt: ein Knopf darf nicht in einem Link stehen -->
+	<a class="link" href="/posts/{post.id}">
+		<div class="inhalt">
+			<span class="plattform">{plattform?.name ?? ''}</span>
+			<span class="titel">{post.titel}</span>
+			<span class="datum">{kurzDatum(post.datum)}</span>
+		</div>
+		{#if person}
+			<Avatar {person} />
+		{/if}
+	</a>
+
+	{#if naechster}
+		<form method="POST" action="/board?/weiter" use:enhance>
+			<input type="hidden" name="id" value={post.id} />
+			<button class="weiter" type="submit">Weiter zu {naechster.name}</button>
+		</form>
 	{/if}
-</a>
+</article>
 
 <style>
 	.karte {
-		display: flex;
-		justify-content: space-between;
-		align-items: flex-start;
-		gap: 0.5rem;
 		padding: 0.7rem 0.8rem 0.7rem 1rem;
 		border-left: 6px solid var(--c-rand);
 		border-radius: var(--radius-gross);
 		background: var(--c-weiss);
-		text-decoration: none;
 		box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
 	}
 
@@ -62,6 +68,18 @@
 		opacity: 0.6;
 	}
 
+	.link {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		gap: 0.5rem;
+		text-decoration: none;
+	}
+
+	.link:hover .titel {
+		text-decoration: underline;
+	}
+
 	.inhalt {
 		display: flex;
 		flex-direction: column;
@@ -77,5 +95,20 @@
 
 	.titel {
 		font-weight: 500;
+	}
+
+	.weiter {
+		margin-top: 0.6rem;
+		padding: 0.25rem 0.7rem;
+		border: 1px solid var(--c-rand);
+		border-radius: var(--radius);
+		background: var(--c-weiss);
+		font: inherit;
+		font-size: 0.8rem;
+		cursor: pointer;
+	}
+
+	.weiter:hover {
+		border-color: var(--c-text);
 	}
 </style>

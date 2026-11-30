@@ -114,6 +114,19 @@ export async function postSpeichern(id, werte) {
 }
 
 /**
+ * Ändert nur den Status eines Posts (Knopf «Weiter zu …» im Board).
+ * @param {string} id
+ * @param {string} status  bereits geprüfter Status
+ * @returns {Promise<boolean>} `false`, wenn es den Post nicht gibt
+ */
+export async function statusSetzen(id, status) {
+	const _id = zuObjectId(id);
+	if (!_id) return false;
+	const ergebnis = await posts().updateOne({ _id }, { $set: { status } });
+	return ergebnis.matchedCount === 1;
+}
+
+/**
  * Löscht einen Post endgültig.
  * @param {string} id
  */

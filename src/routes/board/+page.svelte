@@ -5,7 +5,7 @@
 	import Meldung from '#lib/components/Meldung.svelte';
 
 	/** @type {import('./$types').PageProps} */
-	let { data } = $props();
+	let { data, form } = $props();
 </script>
 
 <svelte:head>
@@ -14,7 +14,9 @@
 
 <h1>Ideen-Board</h1>
 
-{#if data.meldung}
+{#if form?.fehler}
+	<Meldung art="fehler">{form.fehler}</Meldung>
+{:else if data.meldung}
 	<Meldung art="erfolg">{data.meldung}</Meldung>
 {/if}
 

@@ -2,12 +2,21 @@
 	import { enhance } from '$app/forms';
 	import ChipAuswahl from '#lib/components/ChipAuswahl.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
-	import { AKTUELLE_PERSON, KATEGORIEN, PERSONEN, PLATTFORMEN, STATUS } from '#lib/config.js';
+	import {
+		AKTUELLE_PERSON,
+		KATEGORIEN,
+		naechsterStatus,
+		PERSONEN,
+		PLATTFORMEN,
+		STATUS
+	} from '#lib/config.js';
 
 	/** @type {import('./$types').PageProps} */
 	let { data, form } = $props();
 
 	const istIdee = $derived(data.post.status === 'idee');
+	// Für «Weiter zu …»: nächste Stufe nach dem gespeicherten Status (bei Ideen und Veröffentlicht keine)
+	const naechster = $derived(naechsterStatus(data.post.status));
 
 	// Nach einem Fehler die eingegebenen Werte zeigen, sonst die gespeicherten.
 	// Beim Einplanen einer Idee sind «In Arbeit» und die aktuelle Person vorgewählt.
@@ -139,6 +148,10 @@
 
 		<div class="aktionen">
 			<button class="knopf" type="submit">{istIdee ? 'Post einplanen' : 'Änderungen speichern'}</button>
+			{#if naechster}
+				<!-- formaction: schickt dasselbe Formular an die Action «weiter» statt «speichern» -->
+				<button class="knopf knopf-hell" type="submit" formaction="?/weiter">Weiter zu {naechster.name}</button>
+			{/if}
 			<a href="/board">Abbrechen</a>
 		</div>
 	</form>
@@ -180,6 +193,7 @@
 
 	.aktionen {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		gap: 1.2rem;
 	}

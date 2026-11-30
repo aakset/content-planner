@@ -45,3 +45,14 @@ export const STATUS = [
 	{ id: 'geplant', name: 'Geplant', spalte: 'Geplant' },
 	{ id: 'veroeffentlicht', name: 'Veröffentlicht', spalte: 'Veröffentlicht' }
 ];
+
+/**
+ * Die nächste Stufe für den Knopf «Weiter zu …»: In Arbeit → Geplant → Veröffentlicht.
+ * Ideen werden über «Einplanen» weitergeschaltet, nach «Veröffentlicht» kommt nichts mehr.
+ * @param {string} status
+ */
+export function naechsterStatus(status) {
+	if (status === 'idee') return undefined;
+	const index = STATUS.findIndex((s) => s.id === status);
+	return index === -1 ? undefined : STATUS[index + 1];
+}

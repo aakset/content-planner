@@ -1,14 +1,19 @@
-import { error } from '@sveltejs/kit';
-import { allePosts } from '#lib/server/posts.js';
-import { STATUS } from '#lib/config.js';
+import { error, fail, redirect } from '@sveltejs/kit';
+import { allePosts, postLaden, statusSetzen } from '#lib/server/posts.js';
+import { pruefePost } from '#lib/server/pruefung.js';
+import { naechsterStatus, STATUS } from '#lib/config.js';
 
 // Erfolgsmeldungen nach dem Speichern/Löschen (?meldung=… in der Adresse)
 /** @type {Record<string, string>} */
 const MELDUNGEN = {
 	neu: 'Idee notiert.',
 	gespeichert: 'Post gespeichert.',
-	geloescht: 'Post gelöscht.'
+	geloescht: 'Post gelöscht.',
+	'status-geplant': 'Status geändert: Geplant.',
+	'status-veroeffentlicht': 'Status geändert: Veröffentlicht.'
 };
+
+const STATUS_FEHLER = 'Der Status konnte nicht geändert werden. Versuch es nochmals.';
 
 export async function load({ url }) {
 	let posts;
@@ -32,3 +37,38 @@ export async function load({ url }) {
 	const meldung = MELDUNGEN[url.searchParams.get('meldung') ?? ''] ?? '';
 	return { spalten, meldung };
 }
+
+export const actions = {
+	// Knopf «Weiter zu …» auf einer Karte: Status eine Stufe weiter
+	weiter: async ({ request }) => {
+		const id = String((await request.formData()).get('id') ?? '');
+
+		let post;
+		try {
+			post = await postLaden(id);
+		} catch (err) {
+			console.error('Post laden fehlgeschlagen:', err);
+			return fail(500, { fehler: STATUS_FEHLER });
+		}
+
+		const naechster = post ? naechsterStatus(post.status) : undefined;
+		if (!post || !naechster) {
+			return fail(400, { fehler: STATUS_FEHLER });
+		}
+
+		// Sicherheitshalber: ab «In Arbeit» müssen Datum, Uhrzeit, Person und Plattform stimmen
+		const fehler = pruefePost({ ...post, status: naechster.id });
+		if (Object.keys(fehler).length > 0) {
+			return fail(400, { fehler: STATUS_FEHLER });
+		}
+
+		try {
+			await statusSetzen(id, naechster.id);
+		} catch (err) {
+			console.error('Status ändern fehlgeschlagen:', err);
+			return fail(500, { fehler: STATUS_FEHLER });
+		}
+
+		redirect(303, `/board?meldung=status-${naechster.id}`);
+	}
+};

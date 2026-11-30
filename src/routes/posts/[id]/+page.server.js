@@ -1,6 +1,7 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { postLaden, postLoeschen, postSpeichern } from '#lib/server/posts.js';
 import { leseFormular, pruefePost } from '#lib/server/pruefung.js';
+import { naechsterStatus } from '#lib/config.js';
 
 export async function load({ params }) {
 	let post;
@@ -40,6 +41,48 @@ export const actions = {
 		}
 
 		redirect(303, '/board?meldung=gespeichert');
+	},
+
+	// Knopf «Weiter zu …»: speichert alle Eingaben und setzt den Status eine Stufe weiter
+	weiter: async ({ request, params }) => {
+		const werte = leseFormular(await request.formData());
+
+		// Die nächste Stufe richtet sich nach dem gespeicherten Status (davon hängt die Beschriftung ab)
+		let post;
+		try {
+			post = await postLaden(params.id);
+		} catch (err) {
+			console.error('Post laden fehlgeschlagen:', err);
+			/** @type {import('#lib/server/pruefung.js').Fehler} */
+			const fehler = { allgemein: 'Der Status konnte nicht geändert werden. Versuch es nochmals.' };
+			return fail(500, { werte, fehler });
+		}
+		if (!post) {
+			error(404, 'Diesen Post gibt es nicht.');
+		}
+		const naechster = naechsterStatus(post.status);
+		if (!naechster) {
+			/** @type {import('#lib/server/pruefung.js').Fehler} */
+			const fehler = { allgemein: 'Der Status konnte nicht geändert werden. Versuch es nochmals.' };
+			return fail(400, { werte, fehler });
+		}
+
+		// Prüfen mit dem neuen Status. Bei Fehlern bleibt im Formular der bisherige Status gewählt.
+		const neu = { ...werte, status: naechster.id };
+		const fehler = pruefePost(neu);
+		if (Object.keys(fehler).length > 0) {
+			return fail(400, { werte, fehler });
+		}
+
+		try {
+			await postSpeichern(params.id, neu);
+		} catch (err) {
+			console.error('Post speichern fehlgeschlagen:', err);
+			fehler.allgemein = 'Der Status konnte nicht geändert werden. Versuch es nochmals.';
+			return fail(500, { werte, fehler });
+		}
+
+		redirect(303, `/board?meldung=status-${naechster.id}`);
 	},
 
 	// Knopf «Löschen» (die Rückfrage passiert vorher im Browser)
