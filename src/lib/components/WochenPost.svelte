@@ -76,7 +76,9 @@
 	.titel {
 		font-size: 0.9rem;
 		font-weight: 500;
-		overflow-wrap: anywhere;
+		/* Schmale Spalten: lange Wörter mit Trennstrich umbrechen (Sprache aus <html lang="de-CH">) */
+		hyphens: auto;
+		overflow-wrap: break-word;
 	}
 
 	/* Farbiger Punkt vor dem Status */
