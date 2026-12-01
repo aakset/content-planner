@@ -17,7 +17,6 @@
 
 > **Testzugänge:** Verwendet eigens eingerichtete Testkonten mit unkritischen Daten. Bei einem öffentlichen Repository gebt ihr hier nur den vereinbarten Bereitstellungsweg an. Persönliche Passwörter, API-Schlüssel und andere Geheimnisse dürfen nicht im Repository stehen.
 
-<!-- [TODO Aakash] Netlify «Team protection» ausschalten (Project configuration → Access & security → Visitor access → No protection), sonst sehen die Dozierenden nur eine Anmeldeseite. Diesen Kommentar danach löschen. -->
 
 ## Inhaltsverzeichnis
 

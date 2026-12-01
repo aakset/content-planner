@@ -23,7 +23,7 @@ Prototyp für das Modul **Prototyping (ZHAW)**, Autor: Aakash Sethi.
 - Datenbank `content_planner`, Collection `posts`; Zugriff nur über `src/lib/server/`
 - Dokument in `posts`: `titel`, `kategorie`, `notiz`, `status` (`idee` | `in_arbeit` | `geplant` | `veroeffentlicht`), `erstelltVon` (Personen-ID), `erstelltAm` (Date), `datum` ("JJJJ-MM-TT"), `uhrzeit` ("HH:MM"), `zustaendig` (Personen-ID), `plattform` (`instagram` | `tiktok`). Bei Status `idee` sind die letzten vier optional, sonst Pflicht.
 - Netlify: `netlify.toml` (Build-Befehl, Ausgabeordner `build`, Node 24)
-- Live-URL: https://contentplannnner.netlify.app (deployt automatisch bei jedem Push auf `main`). **Offen:** «Team protection» in Netlify ausschalten, sonst sehen Dozierende nur eine Anmeldeseite.
+- Live-URL: https://contentplannnner.netlify.app (deployt automatisch bei jedem Push auf `main`). Öffentlich ohne Netlify-Login (Schutz am 01.12.2026 ausgeschaltet).
 - Paketmanager: npm
 - Import-Alias: `#lib` bzw. `#lib/*` (in `package.json` unter `imports` definiert)
 
