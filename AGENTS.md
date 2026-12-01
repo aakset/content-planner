@@ -54,6 +54,7 @@ netlify.toml         Build-Einstellungen für Netlify
 docs/
   ki-einsatz.md      Protokoll des KI-Einsatzes (nach jedem Arbeitspaket)
   plans/             freigegebene Arbeitspaket-Pläne (APx-name.md)
+  screenshots/       Bildschirmfotos für die README (Headless-Chrome, 1440 px breit)
 Content-Planer Mockup.pdf   Figma-Mockup (Design-Vorlage)
 ```
 
@@ -73,8 +74,9 @@ Ordner, die es noch nicht gibt, entstehen mit dem ersten Arbeitspaket, das sie b
 - **AP4 (27.11.2026):** Im Formular sind alle 4 Status wählbar; Datum und Uhrzeit als zwei Textfelder.
 - **AP5 (30.11.2026):** Begrüssung nach Tageszeit (Morgen bis 11 Uhr, Tag bis 18 Uhr, dann Abend); Zahlen immer für die aktuelle Woche; Wochenwahl mit «Zur aktuellen Woche».
 - **AP6 (30.11.2026):** «Weiter zu …» im Board (Karten In Arbeit und Geplant) und auf der Bearbeiten-Seite (speichert alle Eingaben mit); Meldung «Status geändert: …». Ideen behalten «Einplanen».
+- **AP7 (01.12.2026):** README nach der Moodle-Vorlage (`VORLAGE_README.md`); nicht umgesetzte Ideen in Kap. 2 «Abgrenzung», Kap. 4 nur für Umgesetztes; Kap. 4.2.1 «Agenten-Workflow» als Entwurf; Testdaten gelöscht und durch Beispielposts eines Vereins ersetzt (bleiben für Dozierende stehen).
 
-### Mögliche Erweiterungen (für README Kapitel 4)
+### Nicht umgesetzt (README Kapitel 2, «Abgrenzung»)
 
 Login, Teams mit Einladungscode, «Für dich diese/nächste Woche», Toast mit «Rückgängig», Drag & Drop (Einplanen und Status), Einplanen als Panel im Dashboard (wie Mockup S. 4), «Weiter zu …» direkt auf den Karten im Dashboard.
 
@@ -102,4 +104,5 @@ Login, Teams mit Einladungscode, «Für dich diese/nächste Woche», Toast mit �
 - **AGENTS.md** (diese Datei): aktualisieren, wenn sich Projektinfos, Struktur oder Regeln ändern.
 - **docs/ki-einsatz.md:** nach jedem Arbeitspaket eine Zeile (Datum, Auftrag, Ergebnis, Probleme, Entscheidung von Aakash) und konkrete Situationen, in denen es gut oder schlecht lief. Ehrlich, auch bei Fehlern.
 - **README.md** nach der Moodle-Vorlage: Kapitel 3.4 (Entwurf und Umsetzung) laufend aktuell halten; Kapitel 6 (KI-Deklaration) aus dem Protokoll entwerfen; was nur Aakash beurteilen kann, mit `[TODO Aakash]` markieren; übrige Kapitel als Vorlage stehen lassen.
-- Alles über den Mindestumfang hinaus in der README als mögliche Erweiterung für Kapitel 4 notieren.
+- Nicht umgesetzte Ideen stehen in Kapitel 2 unter «Abgrenzung». Kapitel 4 nur für tatsächlich umgesetzte Erweiterungen, exakt nach dem Schema der Vorlage.
+- Screenshots in `docs/screenshots/` nach Änderungen an der Oberfläche neu aufnehmen.
