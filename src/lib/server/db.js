@@ -23,3 +23,18 @@ function getDb() {
 export function posts() {
 	return getDb().collection('posts');
 }
+
+/** Konten (Name, E-Mail, Passwort-Hash, Team). */
+export function benutzer() {
+	return getDb().collection('benutzer');
+}
+
+/** Teams mit Einladungscode und Admin. */
+export function teams() {
+	return getDb().collection('teams');
+}
+
+/** Angemeldete Sitzungen: zufälliger Schlüssel im Cookie → Konto. */
+export function sitzungen() {
+	return getDb().collection('sitzungen');
+}

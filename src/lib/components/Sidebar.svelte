@@ -1,11 +1,15 @@
 <script>
 	import { page } from '$app/state';
 	import Avatar from '#lib/components/Avatar.svelte';
-	import { AKTUELLE_PERSON, TEAM_NAME } from '#lib/config.js';
+
+	// Angemeldete Person und Team kommen aus +layout.server.js
+	const konto = $derived(page.data.konto);
+	const team = $derived(page.data.team);
 
 	const links = [
 		{ href: '/', text: 'Dashboard' },
-		{ href: '/board', text: 'Ideen-Board' }
+		{ href: '/board', text: 'Ideen-Board' },
+		{ href: '/team', text: 'Team' }
 	];
 
 	/**
@@ -23,7 +27,7 @@
 
 	<div class="team">
 		<span class="team-label">Team</span>
-		<span>{TEAM_NAME}</span>
+		<span>{team?.name}</span>
 	</div>
 
 	<nav aria-label="Hauptnavigation">
@@ -37,8 +41,16 @@
 	<a class="knopf knopf-gelb neu" href="/ideen/neu">+ Idee notieren</a>
 
 	<div class="person">
-		<Avatar person={AKTUELLE_PERSON} gross />
-		<span>{AKTUELLE_PERSON.name}</span>
+		{#if konto?.initialen}
+			<Avatar person={konto} gross />
+		{/if}
+		<div class="wer">
+			<span>{konto?.name}</span>
+			<!-- Abmelden ist ein Formular (POST), damit kein Link aus Versehen abmeldet -->
+			<form method="POST" action="/abmelden">
+				<button class="abmelden" type="submit">Abmelden</button>
+			</form>
+		</div>
 	</div>
 </aside>
 
@@ -100,6 +112,32 @@
 		gap: 0.8rem;
 		padding-top: 1rem;
 		border-top: 1px solid var(--c-rand);
+	}
+
+	.wer {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.2rem;
+	}
+
+	.wer form {
+		margin: 0;
+	}
+
+	.abmelden {
+		padding: 0;
+		border: none;
+		background: none;
+		color: rgb(255 255 255 / 0.75);
+		font: inherit;
+		font-size: 0.85rem;
+		text-decoration: underline;
+		cursor: pointer;
+	}
+
+	.abmelden:hover {
+		color: var(--c-weiss);
 	}
 
 	/* Schmale Fenster: Seitenleiste wird zur Leiste oben */

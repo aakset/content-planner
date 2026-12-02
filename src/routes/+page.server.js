@@ -1,7 +1,8 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { allePosts, postLaden, postSpeichern, statusSetzen } from '#lib/server/posts.js';
 import { leseFormular, pruefePost } from '#lib/server/pruefung.js';
-import { AKTUELLE_PERSON, STATUS_EINGEPLANT, STATUS_EINPLANEN } from '#lib/config.js';
+import { imTeam, mitgliederIds } from '#lib/server/konten.js';
+import { STATUS_EINGEPLANT, STATUS_EINPLANEN } from '#lib/config.js';
 import { toastAusAdresse } from '#lib/toast.js';
 import {
 	gruss,
@@ -18,10 +19,11 @@ import {
 //   /?woche=2026-12-07   welche Woche (irgendein Tag der Woche)
 //   /?einplanen=<id>     Panel «Post einplanen» für diese Idee an Stelle der Ablage
 //   /?meldung=…&id=…     Toast nach einer Aktion (siehe toast.js)
-export async function load({ url }) {
+export async function load({ url, locals }) {
+	const { konto, team } = imTeam(locals);
 	let posts;
 	try {
-		posts = await allePosts();
+		posts = await allePosts(team.id);
 	} catch (err) {
 		console.error('Dashboard laden fehlgeschlagen:', err);
 		error(503, 'Das Dashboard konnte nicht geladen werden. Versuch es später nochmals.');
@@ -53,7 +55,7 @@ export async function load({ url }) {
 		eingeplant.filter((post) => post.status === status && tageDieseWoche.includes(post.datum)).length;
 
 	return {
-		gruss: `${gruss()}, ${AKTUELLE_PERSON.name.split(' ')[0]}`,
+		gruss: `${gruss()}, ${konto.name.split(' ')[0]}`,
 		zahlen: {
 			geplant: anzahlDieseWoche('geplant'),
 			inArbeit: anzahlDieseWoche('in_arbeit'),
@@ -70,7 +72,7 @@ export async function load({ url }) {
 		neuesteIdeen: ideen.slice(0, 3), // kommen schon neueste zuerst aus der DB
 		// Nur Ideen lassen sich einplanen; eine unbekannte ID schliesst das Panel einfach
 		einplanen: ideen.find((idee) => idee.id === url.searchParams.get('einplanen')) ?? null,
-		toast: toastAusAdresse(url, posts)
+		toast: toastAusAdresse(url, posts, team.name)
 	};
 }
 
@@ -78,14 +80,17 @@ const ALLGEMEINER_FEHLER = 'Der Post konnte nicht eingeplant werden. Versuch es 
 
 export const actions = {
 	// Panel «Post einplanen»: aus einer Idee wird ein Post mit Datum, Uhrzeit, Person und Plattform
-	einplanen: async ({ request }) => {
+	einplanen: async ({ request, locals }) => {
+		const { team } = imTeam(locals);
 		const formData = await request.formData();
 		const id = String(formData.get('id') ?? '');
 		const eingabe = leseFormular(formData);
 
 		let idee;
+		let personen;
 		try {
-			idee = await postLaden(id);
+			idee = await postLaden(id, team.id);
+			personen = await mitgliederIds(team.id);
 		} catch (err) {
 			console.error('Idee laden fehlgeschlagen:', err);
 			return fail(500, { id, werte: eingabe, fehler: { allgemein: ALLGEMEINER_FEHLER } });
@@ -96,7 +101,7 @@ export const actions = {
 
 		// Kategorie und Notiz stehen nicht im Panel: die gespeicherten Werte der Idee behalten
 		const werte = { ...eingabe, kategorie: idee.kategorie, notiz: idee.notiz };
-		const fehler = pruefePost(werte);
+		const fehler = pruefePost(werte, personen);
 		// Im Panel sind nur «In Arbeit» und «Geplant» wählbar
 		if (!STATUS_EINPLANEN.some((s) => s.id === werte.status)) {
 			fehler.status = 'Wähle einen Status.';
@@ -106,7 +111,7 @@ export const actions = {
 		}
 
 		try {
-			await postSpeichern(id, werte);
+			await postSpeichern(id, team.id, werte);
 		} catch (err) {
 			console.error('Einplanen fehlgeschlagen:', err);
 			return fail(500, { id, werte, fehler: { allgemein: ALLGEMEINER_FEHLER } });
@@ -117,7 +122,8 @@ export const actions = {
 	},
 
 	// Knopf «Rückgängig» im Toast (kommt vom Dashboard oder vom Board)
-	rueckgaengig: async ({ request }) => {
+	rueckgaengig: async ({ request, locals }) => {
+		const { team } = imTeam(locals);
 		const formData = await request.formData();
 		const id = String(formData.get('id') ?? '');
 		const art = String(formData.get('art') ?? '');
@@ -132,11 +138,11 @@ export const actions = {
 
 		let meldung = 'rueckgaengig-fehler';
 		try {
-			const post = await postLaden(id);
+			const post = await postLaden(id, team.id);
 			// Nur zurücksetzen, wenn der Post noch so dasteht wie nach der Aktion (sonst nicht doppelt)
 			if (post && post.status === erwartet) {
 				if (art === 'einplanen' && STATUS_EINPLANEN.some((s) => s.id === post.status)) {
-					await postSpeichern(id, {
+					await postSpeichern(id, team.id, {
 						...post,
 						status: 'idee',
 						datum: '',
@@ -147,7 +153,7 @@ export const actions = {
 					meldung = 'zurueck-idee';
 				} else if (art === 'status' && vorher !== post.status && STATUS_EINGEPLANT.some((s) => s.id === vorher)) {
 					// Zurück auf den Status vor «Weiter zu …» bzw. vor dem Ziehen (nie zurück zur Idee)
-					await statusSetzen(id, vorher);
+					await statusSetzen(id, team.id, vorher);
 					meldung = 'zurueck-status';
 				}
 			}

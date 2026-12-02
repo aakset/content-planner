@@ -5,8 +5,8 @@
 	import Sidebar from '#lib/components/Sidebar.svelte';
 	import Toast from '#lib/components/Toast.svelte';
 
-	/** @type {{children: import('svelte').Snippet}} */
-	let { children } = $props();
+	/** @type {import('./$types').LayoutProps} */
+	let { data, children } = $props();
 
 	// Seiten, die einen Toast zeigen, geben ihn in ihren Daten mit (Dashboard und Board)
 	const toast = $derived(/** @type {import('#lib/toast.js').Toast | null | undefined} */ (page.data.toast));
@@ -17,12 +17,18 @@
 	<title>Planer</title>
 </svelte:head>
 
-<div class="app">
-	<Sidebar />
-	<main>
-		{@render children()}
-	</main>
-</div>
+{#if data.team}
+	<!-- Angemeldet und im Team: Seitenleiste + Inhalt -->
+	<div class="app">
+		<Sidebar />
+		<main>
+			{@render children()}
+		</main>
+	</div>
+{:else}
+	<!-- Login, Registrieren und Team wählen bringen ihr eigenes Layout mit (Mockup S. 1–2) -->
+	{@render children()}
+{/if}
 
 {#if toast}
 	<!-- key: bei einer neuen Meldung wird der Toast neu aufgebaut (Screenreader lesen ihn vor) -->

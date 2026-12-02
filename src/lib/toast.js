@@ -19,21 +19,28 @@ const EINFACH = {
 	neu: 'Idee notiert.',
 	gespeichert: 'Post gespeichert.',
 	geloescht: 'Post gelöscht.',
-	'zurueck-idee': 'Rückgängig gemacht: Die Idee ist wieder in der Ablage.'
+	'zurueck-idee': 'Rückgängig gemacht: Die Idee ist wieder in der Ablage.',
+	'team-erstellt': 'Team erstellt. Den Einladungscode findest du unter «Team».',
+	abgemeldet: 'Du bist abgemeldet.'
 };
 
 /**
  * Liest `meldung` und `id` aus der Adresse und baut den Toast.
  * @param {URL} url
  * @param {import('#lib/server/posts.js').Post[]} posts  alle Posts (für Datum, Uhrzeit und aktuellen Status)
+ * @param {string} [teamName]  für «Willkommen im Team …»
  * @returns {Toast | null}
  */
-export function toastAusAdresse(url, posts) {
+export function toastAusAdresse(url, posts, teamName = '') {
 	const meldung = url.searchParams.get('meldung') ?? '';
 	const post = posts.find((p) => p.id === url.searchParams.get('id'));
 
 	if (EINFACH[meldung]) {
 		return { text: EINFACH[meldung], art: 'erfolg' };
+	}
+
+	if (meldung === 'willkommen') {
+		return { text: `Willkommen im Team ${teamName}.`, art: 'erfolg' };
 	}
 
 	if (meldung === 'rueckgaengig-fehler') {

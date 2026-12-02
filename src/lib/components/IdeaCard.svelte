@@ -1,4 +1,5 @@
 <script>
+	import { page } from '$app/state';
 	import { findePerson } from '#lib/config.js';
 	import { erstelltText } from '#lib/datum.js';
 
@@ -14,7 +15,7 @@
 	);
 
 	// Nur der Vorname, wie im Mockup («von Lea»)
-	const von = $derived(findePerson(post.erstelltVon)?.name.split(' ')[0] ?? 'unbekannt');
+	const von = $derived(findePerson(post.erstelltVon, page.data.mitglieder)?.name.split(' ')[0] ?? 'unbekannt');
 </script>
 
 <article class="karte">

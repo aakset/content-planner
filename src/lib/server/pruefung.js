@@ -1,5 +1,5 @@
 // Serverseitige Prüfung der Formulare «Idee notieren» und «Post einplanen/bearbeiten».
-import { KATEGORIEN, PERSONEN, PLATTFORMEN, STATUS } from '#lib/config.js';
+import { KATEGORIEN, PLATTFORMEN, STATUS } from '#lib/config.js';
 
 /**
  * Alle Felder eines Posts, wie sie aus dem Formular kommen (immer Text).
@@ -65,9 +65,10 @@ export function pruefeIdee(werte) {
  * Prüft einen ganzen Post. Ab Status «In Arbeit» sind Datum, Uhrzeit,
  * Zuständig und Plattform Pflicht; bei «Idee» dürfen sie leer sein.
  * @param {PostWerte} werte
+ * @param {string[]} personen  IDs der Team-Mitglieder (nur sie können zuständig sein)
  * @returns {Fehler}
  */
-export function pruefePost(werte) {
+export function pruefePost(werte, personen) {
 	const fehler = pruefeIdee(werte);
 	const pflicht = werte.status !== 'idee';
 
@@ -80,7 +81,7 @@ export function pruefePost(werte) {
 	if ((pflicht || werte.uhrzeit) && !/^([01]\d|2[0-3]):[0-5]\d$/.test(werte.uhrzeit)) {
 		fehler.uhrzeit = 'Wähle eine Uhrzeit.';
 	}
-	if ((pflicht || werte.zustaendig) && !PERSONEN.some((p) => p.id === werte.zustaendig)) {
+	if ((pflicht || werte.zustaendig) && !personen.includes(werte.zustaendig)) {
 		fehler.zustaendig = 'Wähle, wer zuständig ist.';
 	}
 	if ((pflicht || werte.plattform) && !PLATTFORMEN.some((p) => p.id === werte.plattform)) {
@@ -98,4 +99,31 @@ function istDatum(text) {
 	const [jahr, monat, tag] = text.split('-').map(Number);
 	const d = new Date(Date.UTC(jahr, monat - 1, tag));
 	return d.getUTCFullYear() === jahr && d.getUTCMonth() === monat - 1 && d.getUTCDate() === tag;
+}
+
+/**
+ * Fehlermeldungen für Registrieren und Login, pro Feld.
+ * @typedef {Partial<Record<'name' | 'email' | 'passwort' | 'allgemein', string>>} KontoFehler
+ */
+
+/**
+ * Prüft die Angaben beim Registrieren.
+ * @param {{ name: string, email: string, passwort: string }} angaben
+ * @returns {KontoFehler}
+ */
+export function pruefeKonto({ name, email, passwort }) {
+	/** @type {KontoFehler} */
+	const fehler = {};
+	if (name === '') {
+		fehler.name = 'Gib deinen Namen ein.';
+	} else if (name.length > 60) {
+		fehler.name = 'Der Name darf höchstens 60 Zeichen lang sein.';
+	}
+	if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+		fehler.email = 'Gib eine gültige E-Mail-Adresse ein.';
+	}
+	if (passwort.length < 8) {
+		fehler.passwort = 'Das Passwort muss mindestens 8 Zeichen lang sein.';
+	}
+	return fehler;
 }

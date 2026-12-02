@@ -3,7 +3,6 @@
 	import WochenPost from '#lib/components/WochenPost.svelte';
 	import IdeaCard from '#lib/components/IdeaCard.svelte';
 	import EinplanenPanel from '#lib/components/EinplanenPanel.svelte';
-	import { AKTUELLE_PERSON } from '#lib/config.js';
 
 	/** @type {import('./$types').PageProps} */
 	let { data, form } = $props();
@@ -16,7 +15,7 @@
 			(data.einplanen && {
 				...data.einplanen,
 				status: 'in_arbeit',
-				zustaendig: AKTUELLE_PERSON.id
+				zustaendig: data.konto?.id ?? ''
 			})
 	);
 

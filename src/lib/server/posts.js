@@ -12,9 +12,9 @@ import { posts } from './db.js';
  * @property {string} status  idee | in_arbeit | geplant | veroeffentlicht
  * @property {string} datum  JJJJ-MM-TT oder leer
  * @property {string} uhrzeit  HH:MM oder leer
- * @property {string} zustaendig  ID einer Person aus config.js oder leer
+ * @property {string} zustaendig  ID eines Kontos aus dem Team oder leer
  * @property {string} plattform  instagram | tiktok oder leer
- * @property {string} erstelltVon  ID einer Person aus config.js
+ * @property {string} erstelltVon  ID des Kontos, das die Idee notiert hat
  * @property {Date} erstelltAm
  */
 
@@ -48,30 +48,35 @@ function zuObjectId(id) {
 	return ObjectId.isValid(id) ? new ObjectId(id) : null;
 }
 
+// Jede Funktion bekommt die ID des eigenen Teams: Posts anderer Teams sind so nie lesbar
+// oder änderbar, auch nicht mit einer fremden Post-ID in der Adresse.
+
 /**
- * Alle Posts, die neuesten zuerst.
+ * Alle Posts eines Teams, die neuesten zuerst.
+ * @param {string} teamId
  * @returns {Promise<Post[]>}
  */
-export async function allePosts() {
-	const docs = await posts().find().sort({ erstelltAm: -1 }).toArray();
+export async function allePosts(teamId) {
+	const docs = await posts().find({ teamId }).sort({ erstelltAm: -1 }).toArray();
 	return docs.map(zuPost);
 }
 
 /**
- * Ein einzelner Post oder `null`, wenn es ihn nicht gibt.
+ * Ein einzelner Post des Teams oder `null`, wenn es ihn (im Team) nicht gibt.
  * @param {string} id
+ * @param {string} teamId
  * @returns {Promise<Post | null>}
  */
-export async function postLaden(id) {
+export async function postLaden(id, teamId) {
 	const _id = zuObjectId(id);
 	if (!_id) return null;
-	const doc = await posts().findOne({ _id });
+	const doc = await posts().findOne({ _id, teamId });
 	return doc ? zuPost(doc) : null;
 }
 
 /**
  * Speichert eine neue Idee (Status «idee», noch ohne Datum).
- * @param {{ titel: string, kategorie: string, notiz: string, erstelltVon: string }} idee
+ * @param {{ titel: string, kategorie: string, notiz: string, erstelltVon: string, teamId: string }} idee
  * @returns {Promise<string>} die ID der neuen Idee
  */
 export async function ideeErstellen(idee) {
@@ -81,22 +86,24 @@ export async function ideeErstellen(idee) {
 		notiz: idee.notiz,
 		status: 'idee',
 		erstelltVon: idee.erstelltVon,
+		teamId: idee.teamId,
 		erstelltAm: new Date()
 	});
 	return ergebnis.insertedId.toString();
 }
 
 /**
- * Ändert einen bestehenden Post (Einplanen oder Bearbeiten).
+ * Ändert einen bestehenden Post des Teams (Einplanen oder Bearbeiten).
  * @param {string} id
+ * @param {string} teamId
  * @param {import('./pruefung.js').PostWerte} werte  bereits geprüfte Werte
- * @returns {Promise<boolean>} `false`, wenn es den Post nicht gibt
+ * @returns {Promise<boolean>} `false`, wenn es den Post (im Team) nicht gibt
  */
-export async function postSpeichern(id, werte) {
+export async function postSpeichern(id, teamId, werte) {
 	const _id = zuObjectId(id);
 	if (!_id) return false;
 	const ergebnis = await posts().updateOne(
-		{ _id },
+		{ _id, teamId },
 		{
 			$set: {
 				titel: werte.titel,
@@ -114,24 +121,26 @@ export async function postSpeichern(id, werte) {
 }
 
 /**
- * Ändert nur den Status eines Posts (Knopf «Weiter zu …» im Board).
+ * Ändert nur den Status eines Posts des Teams («Weiter zu …», Ziehen, «Rückgängig»).
  * @param {string} id
+ * @param {string} teamId
  * @param {string} status  bereits geprüfter Status
- * @returns {Promise<boolean>} `false`, wenn es den Post nicht gibt
+ * @returns {Promise<boolean>} `false`, wenn es den Post (im Team) nicht gibt
  */
-export async function statusSetzen(id, status) {
+export async function statusSetzen(id, teamId, status) {
 	const _id = zuObjectId(id);
 	if (!_id) return false;
-	const ergebnis = await posts().updateOne({ _id }, { $set: { status } });
+	const ergebnis = await posts().updateOne({ _id, teamId }, { $set: { status } });
 	return ergebnis.matchedCount === 1;
 }
 
 /**
- * Löscht einen Post endgültig.
+ * Löscht einen Post des Teams endgültig.
  * @param {string} id
+ * @param {string} teamId
  */
-export async function postLoeschen(id) {
+export async function postLoeschen(id, teamId) {
 	const _id = zuObjectId(id);
 	if (!_id) return;
-	await posts().deleteOne({ _id });
+	await posts().deleteOne({ _id, teamId });
 }

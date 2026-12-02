@@ -1,11 +1,12 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { ideeErstellen } from '#lib/server/posts.js';
 import { leseFormular, pruefeIdee } from '#lib/server/pruefung.js';
-import { AKTUELLE_PERSON } from '#lib/config.js';
+import { imTeam } from '#lib/server/konten.js';
 
 export const actions = {
 	// Wird beim Absenden des Formulars auf dem Server ausgeführt.
-	default: async ({ request }) => {
+	default: async ({ request, locals }) => {
+		const { konto, team } = imTeam(locals);
 		const werte = leseFormular(await request.formData());
 
 		// Serverseitige Prüfung: bei Fehlern Formular mit den eingegebenen Werten wieder anzeigen
@@ -19,7 +20,8 @@ export const actions = {
 				titel: werte.titel,
 				kategorie: werte.kategorie,
 				notiz: werte.notiz,
-				erstelltVon: AKTUELLE_PERSON.id
+				erstelltVon: konto.id,
+				teamId: team.id
 			});
 		} catch (err) {
 			console.error('Idee speichern fehlgeschlagen:', err);

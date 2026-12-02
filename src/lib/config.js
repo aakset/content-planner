@@ -1,7 +1,8 @@
 // Feste Werte der App an einem Ort.
-// Solange es kein Login und keine Teams gibt, sind Team und Personen hier fest eingetragen.
+// Teams und Personen stehen seit AP11 in der Datenbank (siehe src/lib/server/konten.js).
 
 /**
+ * Eine Person, wie sie Avatare und Auswahllisten brauchen (ein Konto ohne E-Mail und Team).
  * @typedef {object} Person
  * @property {string} id
  * @property {string} name
@@ -9,26 +10,30 @@
  * @property {string} farbe  Hintergrundfarbe des Avatars
  */
 
-export const TEAM_NAME = 'TV Musterhausen';
-
-/** @type {Person[]} */
-export const PERSONEN = [
-	{ id: 'lea', name: 'Lea Mustermann', initialen: 'LM', farbe: '#F14D67' },
-	{ id: 'tim', name: 'Tim', initialen: 'T', farbe: '#2C6FF7' },
-	{ id: 'sara', name: 'Sara', initialen: 'S', farbe: '#67C553' },
-	{ id: 'oli', name: 'Oli', initialen: 'O', farbe: '#8B5CF6' }
-];
-
-/** Die fest eingestellte Person (ersetzt später das Login). */
-export const AKTUELLE_PERSON = PERSONEN[0];
+/** Farben für Avatare; ein neues Konto bekommt zufällig eine davon. */
+export const AVATAR_FARBEN = ['#F14D67', '#2C6FF7', '#67C553', '#8B5CF6', '#E59E40', '#0E9F8E'];
 
 /**
- * Sucht eine Person anhand ihrer ID.
+ * Initialen aus dem Namen, z. B. «Lea Mustermann» → «LM», «Tim» → «T».
+ * @param {string} name
+ */
+export function initialen(name) {
+	return name
+		.trim()
+		.split(/\s+/)
+		.slice(0, 2)
+		.map((teil) => teil[0]?.toUpperCase() ?? '')
+		.join('');
+}
+
+/**
+ * Sucht eine Person anhand ihrer ID in einer Liste (meist den Mitgliedern des eigenen Teams).
  * @param {string | null | undefined} id
+ * @param {Person[] | undefined} personen
  * @returns {Person | undefined}
  */
-export function findePerson(id) {
-	return PERSONEN.find((p) => p.id === id);
+export function findePerson(id, personen) {
+	return personen?.find((p) => p.id === id);
 }
 
 export const PLATTFORMEN = [

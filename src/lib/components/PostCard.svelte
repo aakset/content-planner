@@ -1,5 +1,6 @@
 <script>
 	import { enhance } from '$app/forms';
+	import { page } from '$app/state';
 	import Avatar from '#lib/components/Avatar.svelte';
 	import { findePerson, naechsterStatus, PLATTFORMEN } from '#lib/config.js';
 	import { kurzDatum } from '#lib/datum.js';
@@ -27,7 +28,8 @@
 	}
 
 	const plattform = $derived(PLATTFORMEN.find((p) => p.id === post.plattform));
-	const person = $derived(findePerson(post.zustaendig));
+	// Mitglieder des Teams kommen aus +layout.server.js
+	const person = $derived(findePerson(post.zustaendig, page.data.mitglieder));
 	const naechster = $derived(naechsterStatus(post.status));
 </script>
 

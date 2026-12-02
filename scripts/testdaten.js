@@ -1,0 +1,120 @@
+// Demo-Team «TV Musterhausen» mit vier Testkonten und Beispielposts neu anlegen.
+//
+// Aufruf:  npm run testdaten   (liest DB_URI und TESTDATEN_PASSWORT aus .env)
+//
+// - Das Demo-Team (Code TV-22390) behält seine ID; seine Posts werden durch die Beispielposts
+//   der aktuellen Woche ersetzt, die vier Demo-Konten bekommen das Passwort aus .env.
+// - Gelöscht werden: Testkonten der KI (E-Mail endet auf @test.invalid) samt ihren Teams und
+//   Posts sowie alte Posts ohne Team (aus der Zeit vor dem Login, AP1–AP10).
+// - Andere Teams und Konten bleiben unberührt.
+// - Legt ausserdem die Indizes an (E-Mail und Code eindeutig, abgelaufene Sitzungen löschen).
+//
+// Vor jeder Testperson der Evaluation ausführen, damit alle mit denselben Daten starten.
+
+import { MongoClient } from 'mongodb';
+import { passwortHash } from '../src/lib/server/passwort.js';
+import { heuteText, montagDerWoche, tageVerschieben } from '../src/lib/datum.js';
+
+const { DB_URI, TESTDATEN_PASSWORT } = process.env;
+if (!DB_URI) {
+	console.error('DB_URI fehlt in .env.');
+	process.exit(1);
+}
+if (!TESTDATEN_PASSWORT || TESTDATEN_PASSWORT.length < 8) {
+	console.error('TESTDATEN_PASSWORT fehlt in .env oder hat weniger als 8 Zeichen.');
+	process.exit(1);
+}
+
+const DEMO_CODE = 'TV-22390';
+const DEMO_TEAM = 'TV Musterhausen';
+const PERSONEN = {
+	lea: { name: 'Lea Mustermann', email: 'lea@musterhausen.test', farbe: '#F14D67' },
+	tim: { name: 'Tim Keller', email: 'tim@musterhausen.test', farbe: '#2C6FF7' },
+	sara: { name: 'Sara Brunner', email: 'sara@musterhausen.test', farbe: '#67C553' },
+	oli: { name: 'Oli Meier', email: 'oli@musterhausen.test', farbe: '#8B5CF6' }
+};
+
+const client = new MongoClient(DB_URI, { serverSelectionTimeoutMS: 10000 });
+
+try {
+	const db = client.db('content_planner');
+	const benutzer = db.collection('benutzer');
+	const teams = db.collection('teams');
+	const posts = db.collection('posts');
+	const sitzungen = db.collection('sitzungen');
+
+	// Indizes (mehrfaches Anlegen schadet nicht)
+	await benutzer.createIndex({ email: 1 }, { unique: true });
+	await teams.createIndex({ code: 1 }, { unique: true });
+	await sitzungen.createIndex({ token: 1 }, { unique: true });
+	await sitzungen.createIndex({ ablauf: 1 }, { expireAfterSeconds: 0 });
+
+	// 1. Testkonten der KI mit ihren Teams, Posts und Sitzungen entfernen
+	const testkonten = await benutzer.find({ email: /@test\.invalid$/ }).toArray();
+	const testkontoIds = testkonten.map((k) => k._id.toString());
+	const testteams = await teams.find({ adminId: { $in: testkontoIds }, code: { $ne: DEMO_CODE } }).toArray();
+	const testteamIds = testteams.map((t) => t._id.toString());
+	const geloeschtePosts = await posts.deleteMany({ teamId: { $in: testteamIds } });
+	await teams.deleteMany({ _id: { $in: testteams.map((t) => t._id) } });
+	await sitzungen.deleteMany({ benutzerId: { $in: testkontoIds } });
+	await benutzer.deleteMany({ _id: { $in: testkonten.map((k) => k._id) } });
+
+	// 2. Alte Posts ohne Team (vor AP11) entfernen
+	const altePosts = await posts.deleteMany({ teamId: { $exists: false } });
+
+	// 3. Demo-Team suchen oder anlegen (die ID bleibt gleich, beigetretene Konten bleiben drin)
+	let team = await teams.findOne({ code: DEMO_CODE });
+	if (!team) {
+		const neu = { name: DEMO_TEAM, code: DEMO_CODE, adminId: '', erstelltAm: new Date() };
+		const ergebnis = await teams.insertOne(neu);
+		team = { _id: ergebnis.insertedId, ...neu };
+	}
+	const teamId = team._id.toString();
+
+	// 4. Demo-Konten anlegen bzw. zurücksetzen (Name, Farbe, Passwort, Team)
+	/** @type {Record<string, string>} */
+	const ids = {};
+	for (const [schluessel, person] of Object.entries(PERSONEN)) {
+		const passwort = await passwortHash(TESTDATEN_PASSWORT);
+		const ergebnis = await benutzer.findOneAndUpdate(
+			{ email: person.email },
+			{
+				$set: { name: person.name, farbe: person.farbe, passwortHash: passwort, teamId },
+				$setOnInsert: { email: person.email, erstelltAm: new Date() }
+			},
+			{ upsert: true, returnDocument: 'after' }
+		);
+		ids[schluessel] = String(ergebnis?._id);
+	}
+	await teams.updateOne({ _id: team._id }, { $set: { name: DEMO_TEAM, adminId: ids.lea } });
+
+	// 5. Beispielposts der aktuellen Woche (Daten relativ zum Montag, damit die Demo immer passt)
+	await posts.deleteMany({ teamId });
+	const montag = montagDerWoche(heuteText());
+	const tag = (/** @type {number} */ n) => tageVerschieben(montag, n);
+	const jetzt = Date.now();
+	const vor = (/** @type {number} */ minuten) => new Date(jetzt - minuten * 60 * 1000);
+	const eingeplant = (/** @type {Record<string, unknown>} */ p) => ({ notiz: '', teamId, ...p });
+
+	await posts.insertMany([
+		eingeplant({ titel: 'Rückblick Herbstlauf', kategorie: 'Event', notiz: 'Fotos von Sara, 5 Bilder als Karussell.', status: 'veroeffentlicht', datum: tag(0), uhrzeit: '19:00', zustaendig: ids.oli, plattform: 'instagram', erstelltVon: ids.sara, erstelltAm: vor(9000) }),
+		eingeplant({ titel: 'Neue Trainingszeiten im Winter', kategorie: 'Werbung', notiz: 'Halle ab Januar dienstags erst ab 19 Uhr.', status: 'in_arbeit', datum: tag(3), uhrzeit: '18:00', zustaendig: ids.sara, plattform: 'instagram', erstelltVon: ids.lea, erstelltAm: vor(8000) }),
+		eingeplant({ titel: 'Chlausturnier: Anmeldung offen', kategorie: 'Event', notiz: 'Link zur Anmeldung in die Bio.', status: 'geplant', datum: tag(4), uhrzeit: '17:00', zustaendig: ids.lea, plattform: 'instagram', erstelltVon: ids.lea, erstelltAm: vor(7000) }),
+		eingeplant({ titel: 'Trainings-Challenge', kategorie: 'Fun', status: 'geplant', datum: tag(5), uhrzeit: '12:00', zustaendig: ids.tim, plattform: 'tiktok', erstelltVon: ids.tim, erstelltAm: vor(6000) }),
+		{ titel: 'Danke an unseren Sponsor', kategorie: 'Sponsoring', notiz: 'Neue Trikots, Foto mit dem ganzen Team.', status: 'idee', erstelltVon: ids.tim, teamId, erstelltAm: vor(3000) },
+		{ titel: 'Blick hinter die Kulissen im Training', kategorie: 'Fun', notiz: '', status: 'idee', erstelltVon: ids.sara, teamId, erstelltAm: vor(2000) },
+		{ titel: 'Mitglied des Monats vorstellen', kategorie: 'Mitglieder', notiz: 'Kurzinterview mit 3 Fragen.', status: 'idee', erstelltVon: ids.lea, teamId, erstelltAm: vor(1000) }
+	]);
+
+	console.log(`Demo-Team «${DEMO_TEAM}» (Code ${DEMO_CODE}) bereit: 4 Konten, 7 Beispielposts in der Woche ab ${montag}.`);
+	console.log('Anmelden z. B. mit lea@musterhausen.test und dem Passwort aus TESTDATEN_PASSWORT.');
+	console.log(`Entfernt: ${testkonten.length} Testkonten der KI (${testteams.length} Teams, ${geloeschtePosts.deletedCount} Posts), ${altePosts.deletedCount} alte Posts ohne Team.`);
+} catch (err) {
+	console.error('Testdaten konnten nicht angelegt werden:', err instanceof Error ? err.message : err);
+	if (String(err).includes('querySrv')) {
+		console.error('Hinweis: Der DNS-Server dieses Netzwerks (z. B. Handy-Hotspot) findet die Atlas-Adresse nicht. Versuch es in einem anderen WLAN.');
+	}
+	process.exitCode = 1;
+} finally {
+	await client.close();
+}

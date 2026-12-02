@@ -1,4 +1,5 @@
 <script>
+	import { page } from '$app/state';
 	import Avatar from '#lib/components/Avatar.svelte';
 	import { findePerson, PLATTFORMEN, STATUS } from '#lib/config.js';
 
@@ -11,7 +12,7 @@
 
 	const plattform = $derived(PLATTFORMEN.find((p) => p.id === post.plattform));
 	const status = $derived(STATUS.find((s) => s.id === post.status));
-	const person = $derived(findePerson(post.zustaendig));
+	const person = $derived(findePerson(post.zustaendig, page.data.mitglieder));
 </script>
 
 <a

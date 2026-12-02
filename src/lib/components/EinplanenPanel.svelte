@@ -1,8 +1,9 @@
 <script>
 	import { enhance } from '$app/forms';
+	import { page } from '$app/state';
 	import ChipAuswahl from '#lib/components/ChipAuswahl.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
-	import { findePerson, PERSONEN, PLATTFORMEN, STATUS_EINPLANEN } from '#lib/config.js';
+	import { findePerson, PLATTFORMEN, STATUS_EINPLANEN } from '#lib/config.js';
 	import { erstelltText } from '#lib/datum.js';
 
 	/**
@@ -19,7 +20,7 @@
 	 */
 	let { idee, werte, fehler, woche, ondatum } = $props();
 
-	const von = $derived(findePerson(idee.erstelltVon)?.name.split(' ')[0] ?? 'unbekannt');
+	const von = $derived(findePerson(idee.erstelltVon, page.data.mitglieder)?.name.split(' ')[0] ?? 'unbekannt');
 </script>
 
 <section class="panel" id="einplanen" aria-labelledby="einplanen-titel">
@@ -92,7 +93,7 @@
 				aria-describedby={fehler.zustaendig ? 'zustaendig-fehler' : undefined}
 			>
 				<option value="">–</option>
-				{#each PERSONEN as person (person.id)}
+				{#each page.data.mitglieder as person (person.id)}
 					<option value={person.id}>{person.name}</option>
 				{/each}
 			</select>

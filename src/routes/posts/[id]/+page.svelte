@@ -2,14 +2,7 @@
 	import { enhance } from '$app/forms';
 	import ChipAuswahl from '#lib/components/ChipAuswahl.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
-	import {
-		AKTUELLE_PERSON,
-		KATEGORIEN,
-		naechsterStatus,
-		PERSONEN,
-		PLATTFORMEN,
-		STATUS
-	} from '#lib/config.js';
+	import { KATEGORIEN, naechsterStatus, PLATTFORMEN, STATUS } from '#lib/config.js';
 
 	/** @type {import('./$types').PageProps} */
 	let { data, form } = $props();
@@ -24,7 +17,7 @@
 		form?.werte ?? {
 			...data.post,
 			status: istIdee ? 'in_arbeit' : data.post.status,
-			zustaendig: data.post.zustaendig || AKTUELLE_PERSON.id
+			zustaendig: data.post.zustaendig || (data.konto?.id ?? '')
 		}
 	);
 	const fehler = $derived(form?.fehler ?? {});
@@ -100,7 +93,7 @@
 				aria-describedby={fehler.zustaendig ? 'zustaendig-fehler' : undefined}
 			>
 				<option value="">–</option>
-				{#each PERSONEN as person (person.id)}
+				{#each data.mitglieder as person (person.id)}
 					<option value={person.id}>{person.name}</option>
 				{/each}
 			</select>

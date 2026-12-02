@@ -1,15 +1,17 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { allePosts, postLaden, statusSetzen } from '#lib/server/posts.js';
 import { pruefePost } from '#lib/server/pruefung.js';
+import { imTeam, mitgliederIds } from '#lib/server/konten.js';
 import { naechsterStatus, STATUS, STATUS_EINGEPLANT } from '#lib/config.js';
 import { toastAusAdresse } from '#lib/toast.js';
 
 const STATUS_FEHLER = 'Der Status konnte nicht geändert werden. Versuch es nochmals.';
 
-export async function load({ url }) {
+export async function load({ url, locals }) {
+	const { team } = imTeam(locals);
 	let posts;
 	try {
-		posts = await allePosts();
+		posts = await allePosts(team.id);
 	} catch (err) {
 		console.error('Board laden fehlgeschlagen:', err);
 		error(503, 'Das Board konnte nicht geladen werden. Versuch es später nochmals.');
@@ -26,17 +28,20 @@ export async function load({ url }) {
 	});
 
 	// Toast nach dem Speichern, Löschen oder Weiterschalten (?meldung=… in der Adresse)
-	return { spalten, toast: toastAusAdresse(url, posts) };
+	return { spalten, toast: toastAusAdresse(url, posts, team.name) };
 }
 
 export const actions = {
 	// Knopf «Weiter zu …» auf einer Karte: Status eine Stufe weiter
-	weiter: async ({ request }) => {
+	weiter: async ({ request, locals }) => {
+		const { team } = imTeam(locals);
 		const id = String((await request.formData()).get('id') ?? '');
 
 		let post;
+		let personen;
 		try {
-			post = await postLaden(id);
+			post = await postLaden(id, team.id);
+			personen = await mitgliederIds(team.id);
 		} catch (err) {
 			console.error('Post laden fehlgeschlagen:', err);
 			return fail(500, { fehler: STATUS_FEHLER });
@@ -48,13 +53,13 @@ export const actions = {
 		}
 
 		// Sicherheitshalber: ab «In Arbeit» müssen Datum, Uhrzeit, Person und Plattform stimmen
-		const fehler = pruefePost({ ...post, status: naechster.id });
+		const fehler = pruefePost({ ...post, status: naechster.id }, personen);
 		if (Object.keys(fehler).length > 0) {
 			return fail(400, { fehler: STATUS_FEHLER });
 		}
 
 		try {
-			await statusSetzen(id, naechster.id);
+			await statusSetzen(id, team.id, naechster.id);
 		} catch (err) {
 			console.error('Status ändern fehlgeschlagen:', err);
 			return fail(500, { fehler: STATUS_FEHLER });
@@ -64,14 +69,17 @@ export const actions = {
 	},
 
 	// Karte per Drag & Drop in eine andere Spalte gezogen (In Arbeit, Geplant, Veröffentlicht)
-	status: async ({ request }) => {
+	status: async ({ request, locals }) => {
+		const { team } = imTeam(locals);
 		const formData = await request.formData();
 		const id = String(formData.get('id') ?? '');
 		const ziel = String(formData.get('status') ?? '');
 
 		let post;
+		let personen;
 		try {
-			post = await postLaden(id);
+			post = await postLaden(id, team.id);
+			personen = await mitgliederIds(team.id);
 		} catch (err) {
 			console.error('Post laden fehlgeschlagen:', err);
 			return fail(500, { fehler: STATUS_FEHLER });
@@ -86,13 +94,13 @@ export const actions = {
 			redirect(303, '/board'); // in dieselbe Spalte gezogen: nichts zu tun
 		}
 
-		const fehler = pruefePost({ ...post, status: ziel });
+		const fehler = pruefePost({ ...post, status: ziel }, personen);
 		if (Object.keys(fehler).length > 0) {
 			return fail(400, { fehler: STATUS_FEHLER });
 		}
 
 		try {
-			await statusSetzen(id, ziel);
+			await statusSetzen(id, team.id, ziel);
 		} catch (err) {
 			console.error('Status ändern fehlgeschlagen:', err);
 			return fail(500, { fehler: STATUS_FEHLER });
