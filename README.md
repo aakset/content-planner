@@ -67,7 +67,6 @@ Beschreibt die Lösungsidee.
   Diese Annahmen werden in der Evaluation geprüft ([Kap. 3.5](#35-validate)).
 - **Abgrenzung [Optional]:** Der Prototyp deckt den Hauptworkflow ab: Idee notieren → einplanen (Datum, Uhrzeit, zuständige Person, Plattform) → in der Wochenansicht sehen → Status bis «Veröffentlicht» weiterschalten. Nicht umgesetzt sind (Stand 02.12.2026):
   - **Login und Teams mit Einladungscode** (Mockup S. 1–2). Bis dahin sind Team («TV Musterhausen») und Personen (Lea Mustermann, Tim, Sara, Oli) fest im Code eingetragen; Lea ist die angemeldete Person. Geplant als Erweiterung ([#7](https://github.com/aakset/content-planner/issues/7)).
-  - **Einplanen als Panel im Dashboard** (Mockup S. 4) und **Toast mit «Rückgängig»** (Mockup S. 5). Eingeplant wird auf einer eigenen Seite, danach erscheint eine Erfolgsmeldung ohne Rückgängig. Geplant als Erweiterung ([#2](https://github.com/aakset/content-planner/issues/2)).
   - **Handy-Version nur zum Notieren** (Quick-Note aus den Skizzen). Der Prototyp passt sich schmalen Bildschirmen an, eine eigene Handy-Ansicht gibt es nicht.
   - **Kalender mit Drag & Drop** (Crazy 8s) zum Einplanen und zum Ändern des Status.
   - **«Für dich diese/nächste Woche»** (Mockup S. 3–5): eine persönliche Übersicht der eigenen Aufgaben.
@@ -169,24 +168,30 @@ Beschreibt die Gestaltung und Interaktion.
 
 - **Informationsarchitektur:**
   - Eine **Seitenleiste** ist auf allen Seiten sichtbar: Team-Name, Navigation «Dashboard» und «Ideen-Board», der gelbe Knopf «+ Idee notieren» und unten die angemeldete Person. Auf schmalen Bildschirmen (unter 800 px) wird sie zu einer Leiste oben.
-  - **Dashboard** (`/`): Einstieg. Begrüssung mit Zahlen zur aktuellen Woche, Wochenraster Montag bis Sonntag, Ideen-Ablage mit den drei neuesten Ideen.
+  - **Dashboard** (`/`): Einstieg. Begrüssung mit Zahlen zur aktuellen Woche, Wochenraster Montag bis Sonntag, Ideen-Ablage mit den drei neuesten Ideen. Ein Klick auf «Einplanen» (in der Ablage oder im Board) öffnet an Stelle der Ablage das Panel «Post einplanen»; die Woche bleibt sichtbar.
   - **Ideen-Board** (`/board`): alle Posts in vier Spalten nach Status (Ideen, In Arbeit, Geplant, Veröffentlicht).
   - **Idee notieren** (`/ideen/neu`): kurzes Formular für eine neue Idee.
-  - **Einplanen / Bearbeiten** (`/posts/[id]`): eine Seite für alle Angaben eines Posts; erreichbar über jede Karte im Dashboard und im Board.
-  - Nach jedem Speichern, Weiterschalten oder Löschen landet man im Board und sieht eine Erfolgsmeldung.
+  - **Bearbeiten** (`/posts/[id]`): eine Seite für alle Angaben eines eingeplanten Posts; erreichbar über jede Post-Karte im Dashboard und im Board.
+  - Nach jeder Aktion erscheint unten ein **Toast** mit der Bestätigung; nach dem Einplanen und nach «Weiter zu …» mit «Rückgängig».
 - **User Interface Design:**
 
   ![Dashboard](docs/screenshots/dashboard.png)  
   *Dashboard:* Begrüssung nach Tageszeit mit den Zahlen der aktuellen Woche. Im Wochenraster ist der heutige Tag hervorgehoben; jeder Post zeigt Plattform (farbiger Streifen: Instagram rosa, TikTok grün), Titel, zuständige Person und Status. Mit «‹ Vorherige Woche» und «Nächste Woche ›» wechselt man die Woche, «Zur aktuellen Woche» führt zurück. Rechts die Ideen-Ablage.
 
   ![Ideen-Board](docs/screenshots/board.png)  
-  *Ideen-Board:* Ideen sind gelbe Zettel mit dem Knopf «Einplanen». Eingeplante Posts haben den Knopf «Weiter zu …», mit dem der Status eine Stufe weiterspringt. Veröffentlichte Posts sind blasser.
+  *Ideen-Board:* Ideen sind gelbe Zettel mit dem Knopf «Einplanen» (führt ins Panel im Dashboard). Eingeplante Posts haben den Knopf «Weiter zu …», mit dem der Status eine Stufe weiterspringt; der Toast unten bietet «Rückgängig» an. Veröffentlichte Posts sind blasser.
 
   ![Idee notieren](docs/screenshots/idee-neu.png)  
   *Idee notieren:* nur Titel, Kategorie und eine optionale Notiz, damit eine Idee in wenigen Sekunden festgehalten ist. Wer sie notiert hat und wann, setzt die App.
 
-  ![Einplanen](docs/screenshots/einplanen.png)  
-  *Einplanen / Bearbeiten:* Datum, Uhrzeit, zuständige Person, Plattform und Status. Fehlt eine Angabe, erscheint die Meldung direkt beim Feld (z. B. «Wähle ein Datum.»). Daneben «Weiter zu …» (speichert alles und schaltet den Status weiter) und «Löschen» mit Rückfrage.
+  ![Einplanen im Dashboard](docs/screenshots/einplanen.png)  
+  *Einplanen im Dashboard:* Das Panel ersetzt die Ideen-Ablage. Oben die Idee, darunter Titel, Datum, Uhrzeit, zuständige Person (mit der angemeldeten Person vorausgefüllt), Plattform und Status (In Arbeit oder Geplant). Sobald ein Datum gewählt ist, zeigt «Post landet hier» den Tag im Raster. Fehlt eine Angabe, erscheint die Meldung direkt beim Feld (z. B. «Wähle ein Datum.»).
+
+  ![Toast nach dem Einplanen](docs/screenshots/toast.png)  
+  *Nach dem Einplanen:* Das Dashboard springt in die Woche des Posts, unten bestätigt der Toast Tag und Uhrzeit. «Rückgängig» macht aus dem Post wieder eine Idee, × schliesst den Toast.
+
+  ![Bearbeiten](docs/screenshots/bearbeiten.png)  
+  *Bearbeiten:* alle Angaben eines eingeplanten Posts, inklusive Kategorie und Notiz. «Weiter zu …» speichert alles und schaltet den Status weiter, «Löschen» fragt vorher nach.
 
 - **Designentscheidungen:**
   - **Eine Idee ist ein Post ohne Datum.** Einplanen ändert nur Felder; dadurch gibt es keinen Bruch zwischen «Idee» und «Post», und das Board zeigt den ganzen Weg von der Idee bis zur Veröffentlichung.
@@ -194,6 +199,8 @@ Beschreibt die Gestaltung und Interaktion.
   - **Farben aus dem Mockup** (Pixelwerte aus dem PDF gemessen): Gelb für Ideen, Rosa für Instagram, Grün für TikTok, farbige Statuspunkte (In Arbeit orange, Geplant grün, Veröffentlicht dunkel).
   - **Texte in Schweizer Hochdeutsch und Du-Form**, Fehlermeldungen als Handlungsaufforderung («Wähle eine Uhrzeit.»).
   - **Begrüssung nach Tageszeit** und Zahlen immer zur aktuellen Woche, auch wenn eine andere Woche angezeigt wird.
+  - **Einplanen im Dashboard** (wie Mockup S. 4): Woche und Formular sind gleichzeitig sichtbar, ein Platzhalter zeigt den Zieltag. Im Panel sind nur «In Arbeit» und «Geplant» wählbar, denn wer eine Idee einplant, will sie weder als Idee lassen noch sofort als veröffentlicht markieren.
+  - **Toast für alle Bestätigungen** (wie Mockup S. 5), einheitlich auf allen Seiten. Er bleibt stehen, bis man ihn schliesst oder weiterklickt, damit genug Zeit für «Rückgängig» bleibt (auch mit Screenreader). «Rückgängig» gibt es dort, wo sich eine Aktion sicher zurücknehmen lässt: Einplanen und «Weiter zu …».
   - **Schriften:** vorläufig Systemschrift, weil die Schriftnamen nicht im PDF-Export enthalten sind. _[TODO Aakash: Schriften aus Figma nennen oder diesen Punkt begründen]_
   - _[TODO Aakash: Begründungen prüfen und ergänzen]_
   - **Abweichungen vom Mockup:** Die Oberfläche ist vom Mockup ([Kap. 3.3](#33-decide)) abgeleitet: Seitenleiste, Dashboard mit Begrüssung, Wochenraster und Ideen-Ablage, gelbe Ideen-Karten, Posts mit Plattform-Streifen und Statuspunkt sowie das Ideen-Board nach Status sind übernommen. Bewusste Abweichungen:
@@ -201,8 +208,8 @@ Beschreibt die Gestaltung und Interaktion.
     | Im Mockup | Im Prototyp | Grund |
     |---|---|---|
     | Login und Team beitreten (S. 1–2) | Fehlt; Lea Mustermann ist fest eingestellt | Zuerst der Hauptworkflow; geplant als Erweiterung ([#7](https://github.com/aakset/content-planner/issues/7)) |
-    | Einplanen als Panel im Dashboard mit Platzhalter (S. 4) | Eigene Seite `/posts/[id]` | Einfacher umzusetzen und auf schmalen Bildschirmen besser bedienbar; Panel geplant ([#2](https://github.com/aakset/content-planner/issues/2)) |
-    | Bestätigung mit «Rückgängig» (S. 5) | Erfolgsmeldung im Board, ohne Rückgängig | Geplant ([#2](https://github.com/aakset/content-planner/issues/2)) |
+    | Einplanen im Panel mit Datum als Text («Fr, 27. Nov») | Datum- und Uhrzeit-Auswahl des Browsers | Verhindert ungültige Eingaben; auf dem Handy mit Kalender |
+    | «Rückgängig» nur nach dem Einplanen (S. 5) | Toast auf allen Seiten, «Rückgängig» auch nach «Weiter zu …» | Einheitliches Feedback für alle Aktionen |
     | «Für dich diese/nächste Woche» (S. 3–5) | Fehlt | Nicht Teil des Hauptworkflows |
     | Status im Formular: In Arbeit, Geplant | Alle vier Status wählbar | Auch Ideen zurücksetzen und Fehler korrigieren |
     | Kein Weg zu «Veröffentlicht» | Knopf «Weiter zu …» im Board und auf der Bearbeiten-Seite | Der Workflow soll bis «erledigt» gehen; der nächste Schritt ist ein Klick |
@@ -222,20 +229,20 @@ Fasst die technische Realisierung zusammen.
 
   | Route | Datei | Inhalt |
   |---|---|---|
-  | `/` | [src/routes/+page.server.js](src/routes/+page.server.js), [+page.svelte](src/routes/+page.svelte) | Dashboard; Woche über `?woche=JJJJ-MM-TT` |
+  | `/` | [src/routes/+page.server.js](src/routes/+page.server.js), [+page.svelte](src/routes/+page.svelte) | Dashboard; Woche über `?woche=JJJJ-MM-TT`, Panel über `?einplanen=<id>`; Form Actions `einplanen` und `rueckgaengig` |
   | `/board` | [src/routes/board/](src/routes/board/) | Ideen-Board; Form Action `weiter` |
   | `/ideen/neu` | [src/routes/ideen/neu/](src/routes/ideen/neu/) | Idee notieren; Form Action `default` |
-  | `/posts/[id]` | [src/routes/posts/[id]/](src/routes/posts/%5Bid%5D/) | Einplanen/Bearbeiten; Form Actions `speichern`, `weiter`, `loeschen` |
+  | `/posts/[id]` | [src/routes/posts/[id]/](src/routes/posts/%5Bid%5D/) | Bearbeiten; Form Actions `speichern`, `weiter`, `loeschen` |
 
-  Komponenten in [src/lib/components/](src/lib/components/): `Sidebar`, `Avatar`, `Meldung` (Erfolgs- und Fehlermeldung), `BoardSpalte`, `IdeaCard`, `PostCard`, `ChipAuswahl` (Auswahl als Chips für Plattform und Status), `WochenTag`, `WochenPost`.
+  Komponenten in [src/lib/components/](src/lib/components/): `Sidebar`, `Avatar`, `Meldung` (Erfolgs- und Fehlermeldung), `BoardSpalte`, `IdeaCard`, `PostCard`, `ChipAuswahl` (Auswahl als Chips für Plattform und Status), `WochenTag` (mit Platzhalter «Post landet hier»), `WochenPost`, `EinplanenPanel`, `Toast`.
 
-  Hilfsdateien: [src/lib/config.js](src/lib/config.js) (Team, Personen, Plattformen, Kategorien, Status-Reihenfolge und `naechsterStatus`), [src/lib/datum.js](src/lib/datum.js) (Datumstexte, Wochen, Kalenderwoche, Begrüssung; alles in Schweizer Zeit).
+  Hilfsdateien: [src/lib/config.js](src/lib/config.js) (Team, Personen, Plattformen, Kategorien, Status-Reihenfolge, `naechsterStatus` und `vorherigerStatus`), [src/lib/toast.js](src/lib/toast.js) (Text des Toasts aus `?meldung=…&id=…`), [src/lib/datum.js](src/lib/datum.js) (Datumstexte, Wochen, Kalenderwoche, Begrüssung; alles in Schweizer Zeit).
 
   Es gibt keine Stores: Jede Seite bekommt ihre Daten aus der `load`-Funktion, Änderungen laufen über Form Actions mit `use:enhance`. Die Formulare funktionieren deshalb auch ohne JavaScript.
 - **Daten & Schnittstellen:**
   - Datenbank `content_planner` in MongoDB Atlas, eine Collection `posts`. Felder: `titel`, `kategorie`, `notiz`, `status` (`idee` | `in_arbeit` | `geplant` | `veroeffentlicht`), `erstelltVon`, `erstelltAm`, `datum` («JJJJ-MM-TT»), `uhrzeit` («HH:MM»), `zustaendig`, `plattform` (`instagram` | `tiktok`). Bei Status `idee` sind die letzten vier optional, sonst Pflicht.
   - Alle Datenbankzugriffe liegen in [src/lib/server/](src/lib/server/): [db.js](src/lib/server/db.js) (Verbindung, wird wiederverwendet), [posts.js](src/lib/server/posts.js) (`allePosts`, `postLaden`, `ideeErstellen`, `postSpeichern`, `statusSetzen`, `postLoeschen`), [pruefung.js](src/lib/server/pruefung.js) (Prüfung der Formulare).
-  - Eingaben werden nur auf dem Server geprüft. Bei Fehlern kommt das Formular mit den eingegebenen Werten und einer Meldung pro Feld zurück; bei Erfolg folgt eine Weiterleitung mit `?meldung=…` für die Erfolgsmeldung.
+  - Eingaben werden nur auf dem Server geprüft. Bei Fehlern kommt das Formular mit den eingegebenen Werten und einer Meldung pro Feld zurück; bei Erfolg folgt eine Weiterleitung mit `?meldung=…&id=…`; daraus baut [toast.js](src/lib/toast.js) den Toast, der im Layout angezeigt wird.
   - Die Verbindungsadresse kommt aus der Umgebungsvariable `DB_URI` (lokal `.env`, auf Netlify in den Umgebungsvariablen; Vorlage `.env.example`). In SvelteKit 3 ist sie in [src/env.js](src/env.js) deklariert.
 - **Deployment:** Link siehe «Aktuelle App» in der [Projektübersicht](#projektübersicht--zugänge). Netlify baut bei jedem Push auf `main` automatisch ([netlify.toml](netlify.toml): `npm run build`, Ordner `build`, Node 24).
 - **Besondere Entscheidungen:**
@@ -244,7 +251,9 @@ Fasst die technische Realisierung zusammen.
   - **Schweizer Zeit:** Der Server auf Netlify läuft in UTC; «heute», die aktuelle Woche und die Begrüssung werden deshalb ausdrücklich in `Europe/Zurich` berechnet.
   - **Woche in der Adresse** (`/?woche=…`): Die Wochenwahl funktioniert ohne JavaScript und eine Woche lässt sich als Link teilen.
   - **Weiterschalten prüft nochmals alle Pflichtfelder**, damit kein unvollständiger Post auf «Geplant» oder «Veröffentlicht» landet.
-  - **Vereinfachungen:** Ideen erscheinen nur in der Ablage, nicht im Wochenraster. Zurückschalten des Status nur über die Auswahl auf der Bearbeiten-Seite. Löschen ist endgültig (Rückfrage im Browser).
+  - **Panel und Toast stehen in der Adresse** (`?einplanen=…`, `?meldung=…&id=…`): Sie funktionieren ohne JavaScript, und nach einem Fehler bleibt das Panel offen.
+  - **«Rückgängig» prüft den aktuellen Stand:** Der Server setzt nur zurück, wenn der Post noch so dasteht wie nach der Aktion. Ein zweiter Klick oder eine veraltete Seite führt zu «Das konnte nicht rückgängig gemacht werden …» statt zu einem doppelten Zurücksetzen.
+  - **Vereinfachungen:** Ideen erscheinen nur in der Ablage, nicht im Wochenraster. «Rückgängig» nach dem Einplanen setzt Datum, Uhrzeit, Person und Plattform zurück, aber nicht einen im Panel geänderten Titel; nach «Weiter zu …» auf der Bearbeiten-Seite nur den Status. Ein vollständiges Rückgängig bräuchte einen gespeicherten Vorher-Stand im Datenmodell. Löschen ist endgültig (Rückfrage im Browser).
 
 ### 3.5 Validate
 
@@ -274,14 +283,31 @@ Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erwe
 ### 4.1 Software-Erweiterungen
 Hierzu gehören zusätzliche Funktionen und technische Verbesserungen am Prototyp.
 
-_[TODO Aakash: prüfen, ob Funktionen über den Mindestumfang hinausgehen (z. B. Wochenwahl, «Weiter zu …», Löschen) und sie hier nach dem Schema beschreiben; sonst Unterkapitel leer lassen]_
+#### 4.1.1 Einplanen im Dashboard und Toast mit «Rückgängig»
+- **Beschreibung & Nutzen:** Eine Idee wird direkt im Dashboard eingeplant: Das Panel «Post einplanen» ersetzt die Ideen-Ablage, die Woche bleibt daneben sichtbar, und ein gestrichelter Platzhalter «Post landet hier» zeigt schon beim Ausfüllen den Zieltag. Nach dem Speichern springt das Dashboard in die Woche des Posts, und ein Toast bestätigt «Post eingeplant für Fr, 4. Dez, 17:00». Alle Aktionen der App bestätigen sich über denselben Toast; nach dem Einplanen und nach «Weiter zu …» lässt sich die Aktion mit «Rückgängig» zurücknehmen. Nutzen: Man plant mit Blick auf die Woche (freie Tage, Doppelbelegungen) statt blind auf einer eigenen Seite, sieht sofort, dass es geklappt hat, und kann einen Fehlklick ohne Umweg korrigieren. Damit sind die Mockup-Seiten 4 und 5 und der Workflow 2 vollständig umgesetzt.
+- **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt eine Seite zum Erfassen oder Bearbeiten und sichtbares Feedback; beides war mit der Bearbeiten-Seite und einer Erfolgsmeldung erfüllt. Darüber hinaus gehen: das Einplanen ohne Seitenwechsel neben der Woche, die Live-Vorschau des Zieltags, ein einheitlicher Toast für alle Aktionen und «Rückgängig» mit serverseitiger Prüfung des aktuellen Stands.
+- **Umsetzung:**
+  - Panel: Komponente [EinplanenPanel.svelte](https://github.com/aakset/content-planner/blob/main/src/lib/components/EinplanenPanel.svelte); im Dashboard über `/?einplanen=<id>` geöffnet ([+page.server.js, Z. 72](https://github.com/aakset/content-planner/blob/main/src/routes/%2Bpage.server.js#L72)), alle «Einplanen»-Knöpfe führen dorthin ([IdeaCard.svelte, Z. 12](https://github.com/aakset/content-planner/blob/main/src/lib/components/IdeaCard.svelte#L12)).
+  - Form Action `einplanen` mit Prüfung (nur «In Arbeit»/«Geplant», Kategorie und Notiz bleiben): [+page.server.js, Z. 81–117](https://github.com/aakset/content-planner/blob/main/src/routes/%2Bpage.server.js#L81-L117).
+  - Platzhalter: Das Panel meldet das gewählte Datum an das Dashboard ([+page.svelte, Z. 25](https://github.com/aakset/content-planner/blob/main/src/routes/%2Bpage.svelte#L25)), `WochenTag` zeigt den Kasten ([WochenTag.svelte](https://github.com/aakset/content-planner/blob/main/src/lib/components/WochenTag.svelte)).
+  - Toast: Text aus der Adresse in [toast.js](https://github.com/aakset/content-planner/blob/main/src/lib/toast.js#L31-L69), Anzeige in [Toast.svelte](https://github.com/aakset/content-planner/blob/main/src/lib/components/Toast.svelte) über das Layout ([+layout.svelte](https://github.com/aakset/content-planner/blob/main/src/routes/%2Blayout.svelte)).
+  - Form Action `rueckgaengig`: setzt nur zurück, wenn der Post noch im erwarteten Zustand ist, und leitet nur auf Adressen innerhalb der App weiter ([+page.server.js, Z. 120–160](https://github.com/aakset/content-planner/blob/main/src/routes/%2Bpage.server.js#L120-L160)); `vorherigerStatus` in [config.js](https://github.com/aakset/content-planner/blob/main/src/lib/config.js).
+  - Plan und Entscheidungen: [docs/plans/AP9-toast-einplanen.md](docs/plans/AP9-toast-einplanen.md), Issue [#2](https://github.com/aakset/content-planner/issues/2).
+- **Nachweise:**
 
-#### 4.1.1 [Titel der Erweiterung]
-- **Beschreibung & Nutzen:** _[Was wurde erweitert und welchen Mehrwert bietet es?]_
-- **Abgrenzung zum Mindestumfang:** _[Was geht konkret über die verbindlichen Anforderungen hinaus?]_
-- **Umsetzung:** _[Wie und wo wurde die Erweiterung umgesetzt?]_
-- **Nachweise:** _[Screenshot(s) mit Erläuterung; Referenzen auf die relevanten Codestellen; gegebenenfalls weitere Belege]_
-- **Bezug zur Evaluation:** _[Wurde die Erweiterung aus der Evaluation abgeleitet? Falls ja: auf die betreffende Beobachtung bzw. das Issue verweisen. Andernfalls: «Nein».]_
+  ![Panel mit Platzhalter](docs/screenshots/einplanen.png)  
+  *Panel an Stelle der Ideen-Ablage; Datum Sa, 5. Dez gewählt, der Platzhalter «Post landet hier» steht im Samstag.*
+
+  ![Toast nach dem Einplanen](docs/screenshots/toast.png)  
+  *Nach «Post einplanen»: Woche des Posts, Toast mit Tag und Uhrzeit, «Rückgängig» und ×.*
+
+  ![Toast im Board](docs/screenshots/board.png)  
+  *Nach «Weiter zu Geplant» im Board: Toast «Status geändert: Geplant.» mit «Rückgängig».*
+
+  Geprüft mit 25 automatisierten Anfragen an die Form Actions (u. a. Fehler ohne Datum, Status «Veröffentlicht» im Panel abgelehnt, zweites «Rückgängig» abgelehnt, fremde Zieladresse abgelehnt) und einem Klicktest im Browser mit eigener Testidee; siehe [KI-Protokoll](docs/ki-einsatz.md).
+- **Bezug zur Evaluation:** Nein. Die Erweiterung setzt das Mockup um (S. 4–5, Workflow 2) und wurde vor der Evaluation fertiggestellt, damit die getestete Version dem Mockup entspricht.
+
+_[TODO Aakash: Eintrag prüfen]_
 
 ### 4.2 Weitere Erweiterungen
 Hierzu gehören beispielsweise zusätzliche Methoden, Planungs- und Analyseartefakte, Verbesserungen der Projektorganisation oder Anpassungen eines KI-Agenten-Workflows.

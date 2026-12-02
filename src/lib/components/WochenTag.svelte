@@ -2,9 +2,10 @@
 	/**
 	 * Eine Tag-Spalte im Wochenraster: Wochentag, Tag im Monat und darunter die Posts.
 	 * Der heutige Tag ist hellblau hinterlegt.
-	 * @type {{ wochentag: string, tag: number, heute: boolean, children?: import('svelte').Snippet }}
+	 * `platzhalter`: gestrichelter Kasten «Post landet hier» beim Einplanen (Mockup S. 4).
+	 * @type {{ wochentag: string, tag: number, heute: boolean, platzhalter?: boolean, children?: import('svelte').Snippet }}
 	 */
-	let { wochentag, tag, heute, children } = $props();
+	let { wochentag, tag, heute, platzhalter = false, children } = $props();
 </script>
 
 <section class="tag" class:heute aria-current={heute ? 'date' : undefined}>
@@ -14,6 +15,9 @@
 	</h3>
 	<div class="posts">
 		{@render children?.()}
+		{#if platzhalter}
+			<div class="platzhalter">Post landet hier</div>
+		{/if}
 	</div>
 </section>
 
@@ -55,6 +59,15 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.5rem;
+	}
+
+	.platzhalter {
+		padding: 1.2rem 0.5rem;
+		border: 1.5px dashed var(--c-rand);
+		border-radius: var(--radius);
+		color: var(--c-text-grau);
+		font-size: 0.8rem;
+		text-align: center;
 	}
 
 	/* Schmale Bildschirme (mit Seitenleiste wird es unter 1000px zu eng): Tage untereinander */

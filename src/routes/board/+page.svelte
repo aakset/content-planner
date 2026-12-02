@@ -14,10 +14,9 @@
 
 <h1>Ideen-Board</h1>
 
+<!-- Erfolgsmeldungen erscheinen als Toast unten (siehe +layout.svelte) -->
 {#if form?.fehler}
 	<Meldung art="fehler">{form.fehler}</Meldung>
-{:else if data.meldung}
-	<Meldung art="erfolg">{data.meldung}</Meldung>
 {/if}
 
 <div class="board">

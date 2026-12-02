@@ -2,16 +2,7 @@ import { error, fail, redirect } from '@sveltejs/kit';
 import { allePosts, postLaden, statusSetzen } from '#lib/server/posts.js';
 import { pruefePost } from '#lib/server/pruefung.js';
 import { naechsterStatus, STATUS } from '#lib/config.js';
-
-// Erfolgsmeldungen nach dem Speichern/Löschen (?meldung=… in der Adresse)
-/** @type {Record<string, string>} */
-const MELDUNGEN = {
-	neu: 'Idee notiert.',
-	gespeichert: 'Post gespeichert.',
-	geloescht: 'Post gelöscht.',
-	'status-geplant': 'Status geändert: Geplant.',
-	'status-veroeffentlicht': 'Status geändert: Veröffentlicht.'
-};
+import { toastAusAdresse } from '#lib/toast.js';
 
 const STATUS_FEHLER = 'Der Status konnte nicht geändert werden. Versuch es nochmals.';
 
@@ -34,8 +25,8 @@ export async function load({ url }) {
 		return { id: status.id, titel: status.spalte, posts: inSpalte };
 	});
 
-	const meldung = MELDUNGEN[url.searchParams.get('meldung') ?? ''] ?? '';
-	return { spalten, meldung };
+	// Toast nach dem Speichern, Löschen oder Weiterschalten (?meldung=… in der Adresse)
+	return { spalten, toast: toastAusAdresse(url, posts) };
 }
 
 export const actions = {
@@ -69,6 +60,6 @@ export const actions = {
 			return fail(500, { fehler: STATUS_FEHLER });
 		}
 
-		redirect(303, `/board?meldung=status-${naechster.id}`);
+		redirect(303, `/board?meldung=status-${naechster.id}&id=${id}`);
 	}
 };

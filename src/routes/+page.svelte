@@ -2,9 +2,29 @@
 	import WochenTag from '#lib/components/WochenTag.svelte';
 	import WochenPost from '#lib/components/WochenPost.svelte';
 	import IdeaCard from '#lib/components/IdeaCard.svelte';
+	import EinplanenPanel from '#lib/components/EinplanenPanel.svelte';
+	import { AKTUELLE_PERSON } from '#lib/config.js';
 
 	/** @type {import('./$types').PageProps} */
-	let { data } = $props();
+	let { data, form } = $props();
+
+	// Panel «Post einplanen»: nach einem Fehler die eingegebenen Werte, sonst die Idee
+	// mit «In Arbeit» und der angemeldeten Person vorgewählt (wie im Mockup)
+	const panelForm = $derived(form?.id === data.einplanen?.id ? form : null);
+	const panelWerte = $derived(
+		panelForm?.werte ??
+			(data.einplanen && {
+				...data.einplanen,
+				status: 'in_arbeit',
+				zustaendig: AKTUELLE_PERSON.id
+			})
+	);
+
+	// Platzhalter «Post landet hier»: das Datum, das gerade im Panel steht
+	let eingabe = $state({ id: '', datum: '' });
+	const platzhalterDatum = $derived(
+		!data.einplanen ? '' : eingabe.id === data.einplanen.id ? eingabe.datum : (panelWerte?.datum ?? '')
+	);
 
 	// Einzahl/Mehrzahl, z. B. «1 Post» und «3 Posts»
 	const z = $derived(data.zahlen);
@@ -36,7 +56,12 @@
 
 		<div class="raster">
 			{#each data.tage as tag (tag.datum)}
-				<WochenTag wochentag={tag.wochentag} tag={tag.tag} heute={tag.heute}>
+				<WochenTag
+					wochentag={tag.wochentag}
+					tag={tag.tag}
+					heute={tag.heute}
+					platzhalter={tag.datum === platzhalterDatum}
+				>
 					{#each tag.posts as post (post.id)}
 						<WochenPost {post} />
 					{/each}
@@ -45,19 +70,30 @@
 		</div>
 	</div>
 
-	<aside class="ablage">
-		<h2>Ideen-Ablage</h2>
-		{#each data.neuesteIdeen as idee (idee.id)}
-			<IdeaCard post={idee} />
-		{:else}
-			<p class="leer">Noch keine Ideen in der Ablage.</p>
-		{/each}
-		{#if z.ideen > 1}
-			<a class="knopf knopf-hell alle" href="/board">Alle {z.ideen} Ideen ansehen</a>
-		{:else if z.ideen === 1}
-			<a class="knopf knopf-hell alle" href="/board">Zum Ideen-Board</a>
-		{/if}
-	</aside>
+	{#if data.einplanen && panelWerte}
+		<!-- Das Panel ersetzt die Ideen-Ablage, solange eine Idee eingeplant wird (Mockup S. 4) -->
+		<EinplanenPanel
+			idee={data.einplanen}
+			werte={panelWerte}
+			fehler={panelForm?.fehler ?? {}}
+			woche={data.woche.montag}
+			ondatum={(datum) => (eingabe = { id: data.einplanen?.id ?? '', datum })}
+		/>
+	{:else}
+		<aside class="ablage">
+			<h2>Ideen-Ablage</h2>
+			{#each data.neuesteIdeen as idee (idee.id)}
+				<IdeaCard post={idee} woche={data.woche.montag} />
+			{:else}
+				<p class="leer">Noch keine Ideen in der Ablage.</p>
+			{/each}
+			{#if z.ideen > 1}
+				<a class="knopf knopf-hell alle" href="/board">Alle {z.ideen} Ideen ansehen</a>
+			{:else if z.ideen === 1}
+				<a class="knopf knopf-hell alle" href="/board">Zum Ideen-Board</a>
+			{/if}
+		</aside>
+	{/if}
 </div>
 
 <style>

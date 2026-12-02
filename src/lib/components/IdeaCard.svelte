@@ -3,10 +3,15 @@
 	import { erstelltText } from '#lib/datum.js';
 
 	/**
-	 * Gelbe Karte für eine Idee im Board.
-	 * @type {{ post: import('#lib/server/posts.js').Post }}
+	 * Gelbe Karte für eine Idee (Board und Ideen-Ablage).
+	 * «Einplanen» öffnet das Panel im Dashboard; `woche` behält die angezeigte Woche bei.
+	 * @type {{ post: import('#lib/server/posts.js').Post, woche?: string }}
 	 */
-	let { post } = $props();
+	let { post, woche = '' } = $props();
+
+	const einplanenLink = $derived(
+		`/?einplanen=${post.id}${woche ? `&woche=${woche}` : ''}#einplanen`
+	);
 
 	// Nur der Vorname, wie im Mockup («von Lea»)
 	const von = $derived(findePerson(post.erstelltVon)?.name.split(' ')[0] ?? 'unbekannt');
@@ -15,7 +20,7 @@
 <article class="karte">
 	<h3>{post.titel}</h3>
 	<p class="meta">{post.kategorie}, von {von}, {erstelltText(post.erstelltAm)}</p>
-	<a class="einplanen" href="/posts/{post.id}">Einplanen</a>
+	<a class="einplanen" href={einplanenLink}>Einplanen</a>
 </article>
 
 <style>

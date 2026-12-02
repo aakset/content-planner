@@ -1,6 +1,8 @@
-import { error } from '@sveltejs/kit';
-import { allePosts } from '#lib/server/posts.js';
-import { AKTUELLE_PERSON } from '#lib/config.js';
+import { error, fail, redirect } from '@sveltejs/kit';
+import { allePosts, postLaden, postSpeichern, statusSetzen } from '#lib/server/posts.js';
+import { leseFormular, pruefePost } from '#lib/server/pruefung.js';
+import { AKTUELLE_PERSON, STATUS_EINPLANEN, vorherigerStatus } from '#lib/config.js';
+import { toastAusAdresse } from '#lib/toast.js';
 import {
 	gruss,
 	heuteText,
@@ -12,7 +14,10 @@ import {
 } from '#lib/datum.js';
 
 // Dashboard: Begrüssung mit Zahlen, Wochenraster und Ideen-Ablage.
-// Welche Woche angezeigt wird, steht in der Adresse: /?woche=2026-12-07 (irgendein Tag der Woche).
+// Die Adresse bestimmt, was zu sehen ist:
+//   /?woche=2026-12-07   welche Woche (irgendein Tag der Woche)
+//   /?einplanen=<id>     Panel «Post einplanen» für diese Idee an Stelle der Ablage
+//   /?meldung=…&id=…     Toast nach einer Aktion (siehe toast.js)
 export async function load({ url }) {
 	let posts;
 	try {
@@ -55,12 +60,102 @@ export async function load({ url }) {
 			ideen: ideen.length
 		},
 		woche: {
+			montag,
 			titel: wochenTitel(montag),
 			vorher: tageVerschieben(montag, -7),
 			nachher: tageVerschieben(montag, 7),
 			istAktuell: montag === aktuellerMontag
 		},
 		tage,
-		neuesteIdeen: ideen.slice(0, 3) // kommen schon neueste zuerst aus der DB
+		neuesteIdeen: ideen.slice(0, 3), // kommen schon neueste zuerst aus der DB
+		// Nur Ideen lassen sich einplanen; eine unbekannte ID schliesst das Panel einfach
+		einplanen: ideen.find((idee) => idee.id === url.searchParams.get('einplanen')) ?? null,
+		toast: toastAusAdresse(url, posts)
 	};
 }
+
+const ALLGEMEINER_FEHLER = 'Der Post konnte nicht eingeplant werden. Versuch es nochmals.';
+
+export const actions = {
+	// Panel «Post einplanen»: aus einer Idee wird ein Post mit Datum, Uhrzeit, Person und Plattform
+	einplanen: async ({ request }) => {
+		const formData = await request.formData();
+		const id = String(formData.get('id') ?? '');
+		const eingabe = leseFormular(formData);
+
+		let idee;
+		try {
+			idee = await postLaden(id);
+		} catch (err) {
+			console.error('Idee laden fehlgeschlagen:', err);
+			return fail(500, { id, werte: eingabe, fehler: { allgemein: ALLGEMEINER_FEHLER } });
+		}
+		if (!idee || idee.status !== 'idee') {
+			return fail(400, { id, werte: eingabe, fehler: { allgemein: ALLGEMEINER_FEHLER } });
+		}
+
+		// Kategorie und Notiz stehen nicht im Panel: die gespeicherten Werte der Idee behalten
+		const werte = { ...eingabe, kategorie: idee.kategorie, notiz: idee.notiz };
+		const fehler = pruefePost(werte);
+		// Im Panel sind nur «In Arbeit» und «Geplant» wählbar
+		if (!STATUS_EINPLANEN.some((s) => s.id === werte.status)) {
+			fehler.status = 'Wähle einen Status.';
+		}
+		if (Object.keys(fehler).length > 0) {
+			return fail(400, { id, werte, fehler });
+		}
+
+		try {
+			await postSpeichern(id, werte);
+		} catch (err) {
+			console.error('Einplanen fehlgeschlagen:', err);
+			return fail(500, { id, werte, fehler: { allgemein: ALLGEMEINER_FEHLER } });
+		}
+
+		// In die Woche des gewählten Datums, damit man den Post gleich sieht
+		redirect(303, `/?woche=${werte.datum}&meldung=eingeplant&id=${id}`);
+	},
+
+	// Knopf «Rückgängig» im Toast (kommt vom Dashboard oder vom Board)
+	rueckgaengig: async ({ request }) => {
+		const formData = await request.formData();
+		const id = String(formData.get('id') ?? '');
+		const art = String(formData.get('art') ?? '');
+		const erwartet = String(formData.get('status') ?? '');
+		const zurueck = String(formData.get('zurueck') ?? '/');
+
+		// Nur Adressen innerhalb der App (verhindert Weiterleitungen auf fremde Seiten)
+		const ziel = zurueck.startsWith('/') && !zurueck.startsWith('//') ? zurueck : '/';
+		/** @param {string} meldung */
+		const mitMeldung = (meldung) => `${ziel}${ziel.includes('?') ? '&' : '?'}meldung=${meldung}&id=${id}`;
+
+		let meldung = 'rueckgaengig-fehler';
+		try {
+			const post = await postLaden(id);
+			// Nur zurücksetzen, wenn der Post noch so dasteht wie nach der Aktion (sonst nicht doppelt)
+			if (post && post.status === erwartet) {
+				if (art === 'einplanen' && STATUS_EINPLANEN.some((s) => s.id === post.status)) {
+					await postSpeichern(id, {
+						...post,
+						status: 'idee',
+						datum: '',
+						uhrzeit: '',
+						zustaendig: '',
+						plattform: ''
+					});
+					meldung = 'zurueck-idee';
+				} else if (art === 'status') {
+					const vorher = vorherigerStatus(post.status);
+					if (vorher) {
+						await statusSetzen(id, vorher.id);
+						meldung = 'zurueck-status';
+					}
+				}
+			}
+		} catch (err) {
+			console.error('Rückgängig fehlgeschlagen:', err);
+		}
+
+		redirect(303, mitMeldung(meldung));
+	}
+};
