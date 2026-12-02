@@ -5,13 +5,13 @@
 | Angabe | Inhalt |
 |---|---|
 | Projekttitel | Content-Planer für kleine Social-Media-Teams |
-| Verfasser/in | Aakash Sethi, _[TODO Aakash: Klasse]_ |
+| Verfasser/in | Aakash Sethi, WIN.25HS.VZBISa |
 | GitHub-Repository | https://github.com/aakset/content-planner |
 | Aktuelle App | https://contentplannnner.netlify.app |
 | Getestete Version | _[TODO Aakash: Link auf das separate Deployment der getesteten Version; Commit/Tag]_ |
 | Testzugänge | Nicht erforderlich (kein Login; eine Person, «Lea Mustermann», ist fest eingestellt) |
-| Figma / Referenz-Mockup | _[TODO Aakash: direkter Figma-Link]_; PDF-Export im Repository: [Content-Planer Mockup.pdf](Content-Planer%20Mockup.pdf) |
-| Weitere Artefakte [Optional] | Arbeitspaket-Pläne: [docs/plans/](docs/plans/) · KI-Protokoll: [docs/ki-einsatz.md](docs/ki-einsatz.md) |
+| Figma / Referenz-Mockup | [Figma-Prototyp (klickbar)](https://www.figma.com/proto/tQ42FcbI6El99cKelcj09L/Content-Planer-Mockup?node-id=1-7&p=f&viewport=-211%2C239%2C0.1&t=KktlcfWTkZNC5a1k-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A3&page-id=0%3A1) · PDF-Export: [Content-Planer Mockup.pdf](Content-Planer%20Mockup.pdf) |
+| Weitere Artefakte [Optional] | Skizzieren (Proto-Personas, Crazy 8s, Skizzen, User Journey Map): [docs/artefakte/skizzieren.pdf](docs/artefakte/skizzieren.pdf) · UI-Prototyp Woche 10 (Workflows, Designentscheide): [docs/artefakte/ui-prototyp-woche10.pdf](docs/artefakte/ui-prototyp-woche10.pdf) · Projektboard: [Issues](https://github.com/aakset/content-planner/issues) und [Meilensteine](https://github.com/aakset/content-planner/milestones) · Arbeitspaket-Pläne: [docs/plans/](docs/plans/) · KI-Protokoll: [docs/ki-einsatz.md](docs/ki-einsatz.md) |
 
 > **Zugriff:** Stellt sicher, dass alle Dozierenden auf das Repository, die App und die verlinkten Artefakte zugreifen können.
 
@@ -38,46 +38,129 @@
 > **Hinweis:** Massgeblich sind die im **Unterricht** und auf **Moodle** kommunizierten Anforderungen.
 
 ## 1. Ausgangslage
-_[TODO Aakash: Kapitel ausfüllen]_
-
 Kurz beschreiben, welches Problem adressiert wird und welches Ergebnis angestrebt ist. Wem nützt die Lösung, wer ist beteiligt oder betroffen?
-- **Problem:** _[Das Problem ist identifiziert, verständlich beschrieben und optional mit Beispielen illustriert]_  
-- **Ziele:** _[stichwortartig oder einige Sätze]_  
-- **Primäre Zielgruppe:** _[kurz beschreiben]_  
-- **Weitere Stakeholder [Optional]:** _[z. B. Verwaltung, Geschäftsleitung]_  
+
+_[TODO Aakash: Kapitel 1 bis 3.3 hat die KI aus deinen Abgaben «Skizzieren» und «UI-Prototyp Woche 10» zusammengestellt. Bitte prüfen und wo nötig in deinen Worten anpassen.]_
+
+- **Problem:** In kleinen Teams wie Vereinen oder KMU läuft Social Media nebenbei, oft ehrenamtlich. Ideen für Posts entstehen spontan und landen an verschiedenen Orten: in Handy-Notizen, im Vereins-Chat, im Teams-Chat oder in Google Docs. Dort gehen sie unter oder werden vergessen. Weil es keinen gemeinsamen Plan gibt, merkt man oft erst kurz vor einem Event, dass nichts vorbereitet ist, und muss improvisieren. Beispiel: Lea betreut neben Lehre und Training den Instagram-Account ihres Turnvereins; ihre Ideen liegen verstreut in Handy-Notizen, und kurz vor einem Event merkt sie, dass nichts geplant ist.
+- **Ziele:**
+  - Alle Ideen eines Teams an einem Ort sammeln, in wenigen Sekunden notiert.
+  - Aus einer Idee mit wenigen Klicks einen geplanten Post machen (Datum, Uhrzeit, zuständige Person, Plattform).
+  - Auf einen Blick sehen, was diese Woche kommt und wo noch Lücken sind.
+  - Den Stand jedes Posts bis «Veröffentlicht» nachverfolgen.
+- **Primäre Zielgruppe:** Kleine Social-Media-Teams (etwa 2–5 Personen) in Vereinen und KMU, die Instagram und TikTok betreuen und dafür kein eigenes Tool haben. Stellvertretend dafür stehen die Proto-Personas Lea und Oliver ([Kap. 3.1](#31-understand--define)).
+- **Weitere Stakeholder [Optional]:** Vorstand bzw. Geschäftsleitung (verantwortlich für den Auftritt gegen aussen), Mitglieder und Mitarbeitende, die Ideen liefern, und die Follower als Publikum. _[TODO Aakash: prüfen]_
 
 
 ## 2. Lösungsidee
 Beschreibt die Lösungsidee.
-- **Kernfunktionalität:** _[TODO Aakash: Workflows kurz nennen und optional illustrieren]_  
-- **Annahmen [Optional]:** _[welche Hypothesen werden geprüft?]_
-- **Abgrenzung [Optional]:** Der Prototyp deckt nur den Hauptworkflow ab: Idee notieren → einplanen (Datum, Uhrzeit, zuständige Person, Plattform) → in der Wochenansicht sehen → Status bis «Veröffentlicht» weiterschalten. Nicht umgesetzt sind:
-  - **Login und Teams mit Einladungscode** (Mockup S. 1–2). Bis dahin sind Team («TV Musterhausen») und Personen (Lea Mustermann, Tim, Sara, Oli) fest im Code eingetragen; Lea ist die angemeldete Person.
-  - **Einplanen als Panel im Dashboard** (Mockup S. 4). Eingeplant wird auf einer eigenen Seite.
-  - **Toast mit «Rückgängig»** (Mockup S. 5). Es gibt eine Erfolgsmeldung ohne Rückgängig.
-  - **Drag & Drop** zum Einplanen im Wochenraster und zum Ändern des Status im Board.
-  - **«Für dich diese/nächste Woche»**: eine persönliche Übersicht der eigenen Aufgaben.
-  - **«Weiter zu …» direkt auf den Karten im Dashboard** (heute nur im Board und auf der Bearbeiten-Seite).
+- **Kernfunktionalität:** Ein Content-Planer, der am Laptop die Woche zeigt und Ideen und Posts im ganzen Team sichtbar macht. Die Workflows stammen aus dem Mockup ([Kap. 3.3](#33-decide)):
+  - **Hauptworkflow «Idee festhalten und einplanen»:** Idee notieren (Titel, Kategorie, optionale Notiz) → in der Ideen-Ablage des Dashboards auf «Einplanen» → Datum, Uhrzeit, zuständige Person, Plattform und Status wählen → der Post erscheint in der Wochenansicht → Status mit «Weiter zu …» bis «Veröffentlicht» weiterschalten.
+  - **Einplanen über das Ideen-Board:** Im Board sind alle Ideen und Posts nach Stand sortiert (Ideen, In Arbeit, Geplant, Veröffentlicht); von dort lässt sich jede Idee einplanen und jeder Post bearbeiten.
+  - **Anmelden und Team beitreten** (Mockup-Workflow 1): im Prototyp noch nicht umgesetzt, geplant als Erweiterung ([#7](https://github.com/aakset/content-planner/issues/7)).
+- **Annahmen [Optional]:** Aus den Proto-Personas und den offenen Fragen der Nutzerforschung:
+  - Kleine Teams nutzen heute kein eigenes Tool, sondern Chats und Notizen.
+  - Ein gemeinsamer Ort für Ideen und Wochenplan verhindert vergessene Ideen und Posts in letzter Minute.
+  - Geplant wird am Laptop; notieren muss in wenigen Sekunden gehen, deshalb sind beim Notieren nur Titel und Kategorie Pflicht.
+  - Der Status wird nachgeführt, wenn das Weiterschalten nur einen Klick braucht.
+
+  Diese Annahmen werden in der Evaluation geprüft ([Kap. 3.5](#35-validate)).
+- **Abgrenzung [Optional]:** Der Prototyp deckt den Hauptworkflow ab: Idee notieren → einplanen (Datum, Uhrzeit, zuständige Person, Plattform) → in der Wochenansicht sehen → Status bis «Veröffentlicht» weiterschalten. Nicht umgesetzt sind (Stand 02.12.2026):
+  - **Login und Teams mit Einladungscode** (Mockup S. 1–2). Bis dahin sind Team («TV Musterhausen») und Personen (Lea Mustermann, Tim, Sara, Oli) fest im Code eingetragen; Lea ist die angemeldete Person. Geplant als Erweiterung ([#7](https://github.com/aakset/content-planner/issues/7)).
+  - **Einplanen als Panel im Dashboard** (Mockup S. 4) und **Toast mit «Rückgängig»** (Mockup S. 5). Eingeplant wird auf einer eigenen Seite, danach erscheint eine Erfolgsmeldung ohne Rückgängig. Geplant als Erweiterung ([#2](https://github.com/aakset/content-planner/issues/2)).
+  - **Handy-Version nur zum Notieren** (Quick-Note aus den Skizzen). Der Prototyp passt sich schmalen Bildschirmen an, eine eigene Handy-Ansicht gibt es nicht.
+  - **Kalender mit Drag & Drop** (Crazy 8s) zum Einplanen und zum Ändern des Status.
+  - **«Für dich diese/nächste Woche»** (Mockup S. 3–5): eine persönliche Übersicht der eigenen Aufgaben.
+  - **Team-Seite**, Suche und Filter.
+  - **«Weiter zu …» direkt auf den Karten im Dashboard** (heute im Board und auf der Bearbeiten-Seite).
   - Tatsächliches Veröffentlichen auf Instagram oder TikTok: Der Planer verfolgt nur den Status.
 
 ## 3. Vorgehen & Artefakte
 Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse je Phase.
 
 ### 3.1 Understand & Define
-_[TODO Aakash: Kapitel ausfüllen]_
-- **Zielgruppenverständnis:** _[Problemraumanalyse, Recherche, (Proto-)Personas]_
-- **Wesentliche Erkenntnisse:** _[Stichpunkte]_
+- **Zielgruppenverständnis:** Zwei Proto-Personas halten die Annahmen über die Zielgruppe fest. Sie unterscheiden sich vor allem darin, woher die Ideen kommen: Oliver bekommt sie von anderen und muss sie ordnen, Lea hat sie selbst, aber spontan und unterwegs. Die Personas sind Annahmen und werden in der Evaluation mit echten Nutzenden überprüft. Quelle: [Skizzieren, S. 1](docs/artefakte/skizzieren.pdf).
+
+  | | **Lea**, 19, Lernende, Vorstand eines Turnvereins | **Oliver**, 22, Branding Head in einem KMU |
+  |---|---|---|
+  | Umfeld | Unterwegs (Training, Zug, Pause), Absprachen im Vereins-Chat, wenig Zeit neben Lehre und Training; betreut den Instagram-Account ehrenamtlich | Büro und Laptop; Ideen kommen von Mitarbeitenden per Teams-Chat und Google Docs; verantwortlich für das Bild der Firma |
+  | Ziele | Regelmässig posten, neue Mitglieder gewinnen, möglichst wenig Aufwand | Einheitlicher Auftritt, alle Content-Ideen an einem Ort, wissen, was wann gepostet wird |
+  | Aufgaben | Account betreuen, Ideen sammeln, Posts zu Events rechtzeitig planen | Social-Media-Präsenz leiten, Ideen sichten und bestätigen, Posts planen und verteilen |
+  | Frustpunkte | Ideen landen in Handy-Notizen und gehen vergessen; merkt kurz vor einem Event, dass nichts geplant ist; muss improvisieren | Ideen kommen in verschiedenen Formaten an; muss sie manuell ordnen oder suchen; gute Ideen gehen im Chat unter |
+
+  Zur Ideenfindung (Woche 8) gibt es kein separates Artefakt. _[TODO Aakash: optional ein bis zwei Sätze, wie die Projektidee entstanden ist]_
+- **Wesentliche Erkenntnisse:**
+  - Ideen entstehen spontan und unterwegs, Planen braucht dagegen Überblick und Ruhe. Daraus folgt die Aufteilung: planen am Laptop, notieren schnell (später auch am Handy).
+  - Das Hauptproblem ist nicht das Posten, sondern dass Ideen verstreut sind und nicht rechtzeitig zu einem Plan werden.
+  - Notieren muss in Sekunden gehen, sonst bricht man unterwegs ab.
+  - Social Media ist Teamarbeit: Ideen kommen von mehreren Personen, Posts werden verteilt. Deshalb braucht es zuständige Personen und später Teams.
+  - Offene Fragen für die Nutzerforschung: Nutzen kleine Teams wirklich kein Tool? Reicht am Handy das Notieren, oder wollen sie dort auch die Woche sehen? Wie viele Ideen sammeln sie pro Monat?
 
 ### 3.2 Sketch
-_[TODO Aakash: Kapitel ausfüllen]_
-- **Variantenüberblick:** _[kurz]_
-- **Skizzen:** _[Mehrere Varianten; Unterschiede kurz dokumentieren.]_
+- **Variantenüberblick:** Mit der Methode Crazy 8s entstanden acht Skizzen für unterschiedliche Lösungsansätze: Login mit E-Mail und Passwort, Team erstellen oder mit Invite-Code beitreten, Dashboard mit Kennzahlen und Wochenübersicht, Ideen-Board mit Spalten nach Status, Quick-Note als Handy-Extension nur zum Notieren, Kalender mit Drag & Drop von Ideen auf einen Tag, Post bearbeiten, Team-Seite mit Invite-Code und Mitgliedern. Die wesentlichen Unterschiede liegen darin, **wo eingeplant wird** (Dashboard mit Formular, Kalender per Drag & Drop oder Board nach Status) und **auf welchem Gerät notiert wird** (Laptop oder Handy). Quelle: [Skizzieren, S. 2–5](docs/artefakte/skizzieren.pdf).
+- **Skizzen:**
+
+  ![Crazy 8s](docs/artefakte/crazy8s.jpg)  
+  *Crazy 8s (überarbeitete Version):* oben Login und Team erstellen/beitreten; Mitte links Dashboard mit Kennzahlen und Woche, rechts Ideen-Board nach Status; darunter Quick-Note am Handy und Kalender mit Drag & Drop; unten Post bearbeiten und Team-Seite.
+
+  **Feedback aus dem Unterricht und Änderungen:** Die erste Version der Crazy 8s wurde in der Kleinklasse besprochen. Die Kommentare: Das Login war zu schwach (es fehlte, ein Team anzulegen und andere per Invite-Code einzuladen), einige Seiten wirkten leer, und es war unklar, ob die App fürs Handy oder den Laptop gedacht ist. Daraufhin wurden die Skizzen neu gezeichnet: Teams mit Invite-Code (Schritte 2 und 8), ein Dashboard mit Kennzahlen, Woche und Ideen auf einer Seite (Schritt 3) und eine klare Aufteilung «planen am Laptop, Quick-Note am Handy» (Schritt 5).
+
+  ![Ausgearbeitete Skizze, Teil 1](docs/artefakte/skizze-1.jpg)  
+  *Ausgearbeitete Skizze, Teil 1:* Lea erstellt ein Konto, tritt mit dem Invite-Code dem Team ihres Turnvereins bei und notiert später im Training eine Idee am Handy.
+
+  ![Ausgearbeitete Skizze, Teil 2](docs/artefakte/skizze-2.jpg)  
+  *Ausgearbeitete Skizze, Teil 2:* Zuhause öffnet Lea das Dashboard mit Kennzahlen und Wochenübersicht, rechts die neuesten Ideen. Bei einer Idee klickt sie auf «einplanen», wählt im Formular Datum, zuständige Person, Plattform und Status, und der Post erscheint in der Woche.
 
 ### 3.3 Decide
-_[TODO Aakash: Kapitel ausfüllen]_
-- **Gewählte Variante & Begründung:** _[Entscheidkriterien nennen]_  
-- **End-to-End-Ablauf:** _[Beschreibung inkl. User Journey Map]_  
-- **Mockup:** Link siehe «Figma / Referenz-Mockup» in der [Projektübersicht](#projektübersicht--zugänge). _[Screenshots mit kurzen Beschreibungen]_
+- **Gewählte Variante & Begründung:** Die Planung findet am Laptop statt, mit einem Dashboard, das die Woche und die neuen Ideen nebeneinander zeigt; dazu ist eine kleine Handy-Version nur zum Notieren vorgesehen. Entscheidkriterien:
+  - **Überblick:** Planen braucht die ganze Woche auf einen Blick; auf dem Handy würde das unübersichtlich.
+  - **Wenig Aufwand:** Der Weg von der Idee zum Post ist ein Klick, und man sieht sofort, an welchen Tagen nichts geplant ist (passt zu Leas Ziel «möglichst wenig Aufwand»).
+  - **Passung zu den Personas:** Ideen entstehen unterwegs (Lea), kommen von mehreren Personen (Oliver) und müssen an einem Ort landen.
+  - **Feedback:** Teams mit Invite-Code, keine leeren Seiten, klare Rolle der Geräte.
+
+  Die Designentscheide aus dem Mockup ([UI-Prototyp Woche 10, S. 2–3](docs/artefakte/ui-prototyp-woche10.pdf)):
+
+  | Entscheid | Begründung |
+  |---|---|
+  | Laptop als Hauptplattform | Planen braucht Überblick über die Woche; eine Handy-Version ist nur zum schnellen Notieren geplant. |
+  | Teams mit Invite-Code | Aus dem Feedback: ohne Teams fehlte der Bezug zu Firma oder Verein; mit Code kommen neue Leute schnell dazu. |
+  | Dashboard als Startseite | Woche und Ideen nebeneinander; von der Idee zum Post ist es ein Klick. |
+  | Ideen gelb, Posts weiss | Ideen sehen aus wie Notizzettel, Posts wie Karten mit Farbstreifen; man erkennt sofort, was schon geplant ist. |
+  | Status als farbiger Punkt | Orange für In Arbeit, Grün für Geplant; braucht wenig Platz auf den kleinen Karten. |
+  | Einplanen im Dashboard | Das Formular öffnet sich anstelle der Ideen-Ablage; die Woche bleibt sichtbar, ein Platzhalter zeigt, wo der Post landet. |
+  | Bestätigung mit «Rückgängig» | Man sieht sofort, dass es geklappt hat, und kann einen Fehler mit einem Klick zurücknehmen. |
+
+- **End-to-End-Ablauf:** Die User Journey Map (SOLL) beschreibt den Ablauf «Idee festhalten und einplanen» aus Sicht von Lea ([Skizzieren, S. 6](docs/artefakte/skizzieren.pdf)):
+
+  | | 1) Team beitreten | 2) Idee unterwegs notieren (Handy) | 3) Idee einplanen (Laptop) | 4) Überblick und abhaken |
+  |---|---|---|---|---|
+  | **Ziel** | Schnell im Team des Vereins sein und alles sehen | Idee in wenigen Sekunden speichern | Aus der Idee einen Post mit Datum und Person machen | Sehen, was diese Woche kommt, und Erledigtes abhaken |
+  | **Aktionen** | Konto erstellen → «Mit Code beitreten» → Code eingeben → Dashboard | Handy-Version öffnen → Idee eintippen → optional Kategorie → «Idee speichern» | Dashboard → bei «Neue Ideen» auf «einplanen» → Datum, Person, Plattform, Status → «Post einplanen» | Wochenübersicht → Post öffnen → nach dem Posten Status «veröffentlicht» |
+  | **Touchpoints** | Registrierung, «Team wählen» | Handy: «Neue Idee» | Dashboard, Formular «Post einplanen» | Dashboard, Post-Details |
+  | **Emotion** | «Bin drin und sehe alles vom Team» | «Ging schnell, ist gespeichert» | Kontrolle, «passt in die Woche» | Erleichterung, nichts vergessen |
+  | **Risiko** | Code falsch oder abgelaufen | Zu viele Felder → Abbruch; Idee im falschen Team | Zwei Posts am gleichen Tag; Person vergessen | Status wird nicht nachgeführt |
+  | **Mitigation** | Klare Fehlermeldung; Admin findet den Code auf der Team-Seite | Nur wenige Pflichtfelder; aktuelles Team steht oben | Hinweis bei belegtem Tag; Person vorausgefüllt | Vergangene Posts ohne Status hervorheben |
+
+  Aus der Journey wurden im Mockup drei Workflows (Flowcharts in draw.io, [UI-Prototyp Woche 10, S. 1–2](docs/artefakte/ui-prototyp-woche10.pdf)):
+
+  ![Workflow 1: Anmelden und Team beitreten](docs/artefakte/workflow-1-anmelden.png)  
+  *Workflow 1 – Anmelden und Team beitreten:* Lea meldet sich an, tritt mit dem Code ihres Team-Admins dem Team bei und landet im Dashboard.
+
+  ![Workflow 2: Idee einplanen](docs/artefakte/workflow-2-einplanen.png)  
+  *Workflow 2 – Idee einplanen (Hauptworkflow):* Im Dashboard bei einer Idee «Einplanen», im Formular Datum, Uhrzeit, Person, Plattform und Status wählen, «Post einplanen»; der Post steht in der Woche, eine Bestätigung mit «Rückgängig» erscheint.
+
+  ![Workflow 3: Über das Ideen-Board einplanen](docs/artefakte/workflow-3-board.png)  
+  *Workflow 3 – Über das Ideen-Board einplanen:* Lea startet im Ideen-Board, sieht alle Ideen nach Stand und plant von dort ein.
+
+- **Mockup:** Link siehe «Figma / Referenz-Mockup» in der [Projektübersicht](#projektübersicht--zugänge). Das Mockup zeigt die Desktop-Version mit sechs Seiten:
+
+  | | |
+  |---|---|
+  | ![Login](docs/artefakte/mockup-1-login.png) *1 Login:* mit E-Mail und Passwort anmelden. | ![Team beitreten](docs/artefakte/mockup-2-team-beitreten.png) *2 Team beitreten:* mit Invite-Code beitreten oder ein neues Team erstellen. |
+  | ![Dashboard](docs/artefakte/mockup-3-dashboard.png) *3 Dashboard:* Begrüssung mit Zahlen, Woche mit allen Posts, rechts die Ideen-Ablage, unten «Für dich diese/nächste Woche». | ![Einplanen](docs/artefakte/mockup-4-einplanen.png) *4 Einplanen:* Das Formular ersetzt die Ideen-Ablage, ein gestrichelter Platzhalter zeigt den Zieltag. |
+  | ![Eingeplant](docs/artefakte/mockup-5-eingeplant.png) *5 Eingeplant:* Der Post steht in der Woche, unten erscheint die Bestätigung mit «Rückgängig». | ![Ideen-Board](docs/artefakte/mockup-6-ideen-board.png) *6 Ideen-Board:* alle Ideen und Posts des Teams als Kanban nach Status. |
+
+  Wie der Prototyp vom Mockup abweicht und warum, steht in [Kap. 3.4.1](#341-entwurf-design) unter «Designentscheidungen».
 
 ### 3.4 Prototype
 
@@ -108,17 +191,32 @@ Beschreibt die Gestaltung und Interaktion.
 - **Designentscheidungen:**
   - **Eine Idee ist ein Post ohne Datum.** Einplanen ändert nur Felder; dadurch gibt es keinen Bruch zwischen «Idee» und «Post», und das Board zeigt den ganzen Weg von der Idee bis zur Veröffentlichung.
   - **Fester Ablauf mit vier Status** (Idee → In Arbeit → Geplant → Veröffentlicht) und ein Knopf «Weiter zu …», damit der nächste Schritt immer mit einem Klick erreichbar ist. Auf der Bearbeiten-Seite sind trotzdem alle vier Status wählbar, um Fehler zu korrigieren.
-  - **Einplanen auf einer eigenen Seite** statt als Panel im Dashboard wie im Mockup: einfacher umzusetzen und auf dem Handy besser bedienbar.
   - **Farben aus dem Mockup** (Pixelwerte aus dem PDF gemessen): Gelb für Ideen, Rosa für Instagram, Grün für TikTok, farbige Statuspunkte (In Arbeit orange, Geplant grün, Veröffentlicht dunkel).
   - **Texte in Schweizer Hochdeutsch und Du-Form**, Fehlermeldungen als Handlungsaufforderung («Wähle eine Uhrzeit.»).
   - **Begrüssung nach Tageszeit** und Zahlen immer zur aktuellen Woche, auch wenn eine andere Woche angezeigt wird.
   - **Schriften:** vorläufig Systemschrift, weil die Schriftnamen nicht im PDF-Export enthalten sind. _[TODO Aakash: Schriften aus Figma nennen oder diesen Punkt begründen]_
   - _[TODO Aakash: Begründungen prüfen und ergänzen]_
+  - **Abweichungen vom Mockup:** Die Oberfläche ist vom Mockup ([Kap. 3.3](#33-decide)) abgeleitet: Seitenleiste, Dashboard mit Begrüssung, Wochenraster und Ideen-Ablage, gelbe Ideen-Karten, Posts mit Plattform-Streifen und Statuspunkt sowie das Ideen-Board nach Status sind übernommen. Bewusste Abweichungen:
+
+    | Im Mockup | Im Prototyp | Grund |
+    |---|---|---|
+    | Login und Team beitreten (S. 1–2) | Fehlt; Lea Mustermann ist fest eingestellt | Zuerst der Hauptworkflow; geplant als Erweiterung ([#7](https://github.com/aakset/content-planner/issues/7)) |
+    | Einplanen als Panel im Dashboard mit Platzhalter (S. 4) | Eigene Seite `/posts/[id]` | Einfacher umzusetzen und auf schmalen Bildschirmen besser bedienbar; Panel geplant ([#2](https://github.com/aakset/content-planner/issues/2)) |
+    | Bestätigung mit «Rückgängig» (S. 5) | Erfolgsmeldung im Board, ohne Rückgängig | Geplant ([#2](https://github.com/aakset/content-planner/issues/2)) |
+    | «Für dich diese/nächste Woche» (S. 3–5) | Fehlt | Nicht Teil des Hauptworkflows |
+    | Status im Formular: In Arbeit, Geplant | Alle vier Status wählbar | Auch Ideen zurücksetzen und Fehler korrigieren |
+    | Kein Weg zu «Veröffentlicht» | Knopf «Weiter zu …» im Board und auf der Bearbeiten-Seite | Der Workflow soll bis «erledigt» gehen; der nächste Schritt ist ein Klick |
+    | Wochenwechsel «noch nicht verlinkt» | «‹ Vorherige Woche», «Nächste Woche ›», «Zur aktuellen Woche» | Ohne Wochenwechsel sieht man nur die laufende Woche |
+    | «+ Idee notieren» ohne eigene Seite | Seite «Idee notieren» mit Titel, Kategorie, Notiz | Der erste Schritt des Workflows braucht ein Formular |
+    | Kein Löschen | «Löschen» mit Rückfrage auf der Bearbeiten-Seite | Fehlerhafte Einträge entfernen |
+    | Team-Auswahl mit Pfeil | Nur Team-Name | Es gibt noch keine Teams zum Wechseln |
+    | Gewählter Plattform-Chip mit farbigem Rand | Gewählte Chips dunkel hinterlegt | Einheitlich für Plattform und Status |
+    | Schrift aus Figma | Systemschrift | Schriftnamen sind nicht im PDF-Export ([#9](https://github.com/aakset/content-planner/issues/9)) |
 
 #### 3.4.2. Umsetzung (Technik)
 Fasst die technische Realisierung zusammen.
 - **Technologie-Stack:** SvelteKit 3 (verbindliche Vorgabe) mit Svelte 5 (Runes-Modus), JavaScript mit JSDoc-Typen (`strict`), MongoDB Atlas über den offiziellen Treiber `mongodb`, Deployment mit `@sveltejs/adapter-netlify`. Eigenes CSS (globale CSS-Variablen in [src/app.css](src/app.css) und scoped Styles in den Komponenten), keine UI-Bibliothek.
-- **Tooling:** _[TODO Aakash: IDE/Erweiterungen]_, npm, Git/GitHub, Netlify (automatisches Deployment bei jedem Push auf `main`), MongoDB Atlas. Prüfung mit `npm run check` (`svelte-kit sync` + `svelte-check`) und `npm run build`. Zum Einsatz von KI siehe [Kapitel 6](#6-ki-deklaration).
+- **Tooling:** Visual Studio Code (Code lesen und prüfen; ab 02.12.2026 mit der Erweiterung Claude Code) _[TODO Aakash: weitere VS-Code-Erweiterungen ergänzen, z. B. Svelte for VS Code]_, Figma (Mockup), draw.io (Flowcharts), npm, Git/GitHub, Netlify (automatisches Deployment bei jedem Push auf `main`), MongoDB Atlas. Prüfung mit `npm run check` (`svelte-kit sync` + `svelte-check`) und `npm run build`. Zum Einsatz von KI siehe [Kapitel 6](#6-ki-deklaration).
 - **Vorgehen bei der Implementierung:** Die Umsetzung war in sieben Arbeitspakete aufgeteilt: AP1 Deployment & DB · AP2 Layout & Design · AP3 Idee notieren + Ideen-Board · AP4 Einplanen/Bearbeiten · AP5 Wochenansicht · AP6 Status weiterschalten · AP7 Abschluss. Jedes Paket begann mit einem kurzen Plan (Ziel, Schritte, sichtbare Texte, Browser-Test), den ich freigegeben habe; die Pläne liegen in [docs/plans/](docs/plans/). Umgesetzt hat der KI-Agent Claude Code, nach jedem Schritt mit Typ-Prüfung und Build, danach Commit und Push. Am Ende jedes Pakets habe ich höchstens drei konkrete Tests im Browser (meist auf Netlify) gemacht; erst nach bestandenem Test ging es weiter. Details zur Aufgabenteilung mit der KI in [Kapitel 6](#6-ki-deklaration).
 - **Struktur & Komponenten:**
 
@@ -205,8 +303,8 @@ _[TODO Aakash: Entwurf prüfen und entscheiden, ob du dafür Punkte beanspruchst
 
 > **Hinweis:** Verbesserungen der Projektorganisation, für die Erweiterungspunkte beansprucht werden, müssen nach dem Schema in Kap. 4.2 dokumentiert werden. Verweist dort bei Bedarf auf die Beschreibung in diesem Kapitel, um Wiederholungen zu vermeiden.
 
-- **Repository & Struktur:** Repository-Link siehe [Projektübersicht](#projektübersicht--zugänge). Code in `src/` (Seiten in `src/routes/`, Komponenten in `src/lib/components/`, Datenbankzugriff nur in `src/lib/server/`), Dokumentation in `docs/` (Pläne, KI-Protokoll, Screenshots).
-- **Issue-Management:** _[TODO Aakash: falls verwendet; sonst: Arbeitspakete mit Plänen in docs/plans/ statt Issues]_  
+- **Repository & Struktur:** Repository-Link siehe [Projektübersicht](#projektübersicht--zugänge). Code in `src/` (Seiten in `src/routes/`, Komponenten in `src/lib/components/`, Datenbankzugriff nur in `src/lib/server/`), Dokumentation in `docs/`: `plans/` (Pläne pro Arbeitspaket, Roadmap), `artefakte/` (Abgaben und Bilder aus Sketch und Decide, Mockup-Seiten), `screenshots/` (Prototyp), `ki-einsatz.md` (KI-Protokoll).
+- **Issue-Management:** Bis zur Zwischenabgabe liefen die Arbeitspakete AP1–AP7 über freigegebene Pläne in [docs/plans/](docs/plans/). Für die Finalabgabe gibt es [GitHub-Issues](https://github.com/aakset/content-planner/issues) in vier [Meilensteinen](https://github.com/aakset/content-planner/milestones) (Doku & Organisation, Evaluation, Erweiterungen, Abgabe), mit den Labels `enhancement`, `documentation`, `evaluation` und `aakash` (Aufgaben, die nur ich erledigen kann). Commits verweisen auf die Issue-Nummer, z. B. «… (#1)». Die Gesamtplanung steht in [docs/plans/roadmap-finalabgabe.md](docs/plans/roadmap-finalabgabe.md).  
 - **Commit-Praxis:** Kleine Commits mit kurzen deutschen Nachrichten, die sagen, was sich geändert hat (z. B. «Knopf «Weiter zu …» im Board und auf der Bearbeiten-Seite»). Vor jedem Commit laufen Typ-Prüfung und Build.
 
 ## 6. KI-Deklaration
@@ -217,9 +315,9 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
 _[TODO Aakash: Entwurf der KI prüfen und in deinen eigenen Worten bestätigen oder korrigieren]_
 
 ### 6.1 KI-Tools
-- **Eingesetzte Tools**: Claude Code (Desktop-App, Modell Claude Opus 5.5) als KI-Agent für die Implementierung. _[TODO Aakash: weitere Tools, z. B. für Recherche, Mockup oder Texte in den Kapiteln 1–3]_
-- **Zweck & Umfang**: Der Agent hat den Code des Prototyps geschrieben (alle Dateien in `src/`, Konfiguration, Netlify-Anbindung), ihn geprüft (Typ-Prüfung, Build, eigene Tests per HTTP und im Browser), Commits erstellt und gepusht, die Pläne für die Arbeitspakete vorgeschlagen und die Dokumentation entworfen: [AGENTS.md](AGENTS.md), [docs/ki-einsatz.md](docs/ki-einsatz.md), [docs/plans/](docs/plans/) und in dieser README die Kapitel 3.4, 4.2.1, 5 und 6 sowie die Abgrenzung in Kapitel 2. Die Screenshots in Kapitel 3.4.1 hat der Agent erstellt. _[TODO Aakash: ergänzen]_
-- **Eigene Leistung (Abgrenzung):** Idee, Problemverständnis und Mockup in Figma _[TODO Aakash: prüfen]_; Arbeitspakete und Umfang festgelegt; jeden Plan geprüft und freigegeben; alle Entscheidungen zu Design, Datenmodell, Umfang und sichtbaren Texten getroffen (insgesamt rund 20 Rückfragen des Agenten mit Optionen beantwortet); Datenbank (MongoDB Atlas) und Netlify eingerichtet; jedes Arbeitspaket im Browser getestet und abgenommen; Kapitel _[TODO Aakash]_ selbst geschrieben. _[TODO Aakash: ergänzen, was du am Code selbst geändert oder nachvollzogen hast]_
+- **Eingesetzte Tools**: Claude (Chat, Modell Claude Opus 5.5) in den Phasen Sketch und Decide für Textentwürfe; Claude Code (Modell Claude Opus 5.5) als KI-Agent für die Implementierung und die Dokumentation, zuerst in der Desktop-App, ab 02.12.2026 als Erweiterung in VS Code. _[TODO Aakash: weitere Tools ergänzen, falls verwendet]_
+- **Zweck & Umfang**: In den frühen Phasen hat Claude auf Basis meiner Angaben die Texte der Reflexion und der User Journey Map entworfen (Abgabe Skizzieren) und das Dokument zum UI-Prototyp überarbeitet und korrigiert (Abgabe Woche 10); bei den Skizzen für den UI-Prototyp hat Claude unterstützt. Die Kapitel 1 bis 3.3 dieser README hat der Agent aus diesen beiden Abgaben zusammengestellt. In der Umsetzung hat der Agent den Code des Prototyps geschrieben (alle Dateien in `src/`, Konfiguration, Netlify-Anbindung), ihn geprüft (Typ-Prüfung, Build, eigene Tests per HTTP und im Browser), Commits erstellt und gepusht, die Pläne für die Arbeitspakete vorgeschlagen und die Dokumentation entworfen: [AGENTS.md](AGENTS.md), [docs/ki-einsatz.md](docs/ki-einsatz.md), [docs/plans/](docs/plans/) und in dieser README die Kapitel 3.4, 4.2.1, 5 und 6 sowie die Abgrenzung in Kapitel 2. Die Screenshots in Kapitel 3.4.1 hat der Agent erstellt. _[TODO Aakash: ergänzen]_
+- **Eigene Leistung (Abgrenzung):** Projektidee, Personas als Annahmen, Feedback aus dem Unterricht und die Entscheidungen zum Konzept (Teams mit Invite-Code, Laptop plus Handy-Version); die handgezeichneten Crazy 8s und Skizzen; das Mockup in Figma; die Flowcharts in draw.io _[TODO Aakash: prüfen]_; Arbeitspakete und Umfang festgelegt; jeden Plan geprüft und freigegeben; alle Entscheidungen zu Design, Datenmodell, Umfang und sichtbaren Texten getroffen (insgesamt rund 20 Rückfragen des Agenten mit Optionen beantwortet); Datenbank (MongoDB Atlas) und Netlify eingerichtet; jedes Arbeitspaket im Browser getestet und abgenommen; Kapitel _[TODO Aakash]_ selbst geschrieben. _[TODO Aakash: ergänzen, was du am Code selbst geändert oder nachvollzogen hast]_
 
 ### 6.2 Vorgehen mit KI
 - **Arbeitsablauf & Aufgabenverteilung:** Pro Arbeitspaket lief es gleich ab: (1) Der Agent schlägt einen kurzen Plan mit Schritten, sichtbaren Texten und Browser-Tests vor und stellt offene Fragen mit 2–3 Optionen und einer Empfehlung. (2) Ich beantworte die Fragen und gebe den Plan frei. (3) Der Agent setzt um, prüft nach jedem Schritt mit `npm run check` und `npm run build` und testet selbst (per HTTP-Anfragen, im Browser, mit kleinen Einzeltests für Datumsfunktionen). (4) Er committet und pusht. (5) Ich mache höchstens drei konkrete Tests im Browser und gebe das Paket ab. Der Agent durfte selbständig Code schreiben, Pakete installieren, Befehle ausführen, committen und pushen. Nicht erlaubt waren: die Datei `.env` lesen, Zugangsdaten in Dateien schreiben, über Design, Daten, Umfang oder Texte selbst entscheiden. Was nur ich tun konnte (Zugangsdaten in `.env`, Netlify, Freigabe in Atlas), hat der Agent als Schritt-für-Schritt-Anleitung geliefert.
@@ -228,7 +326,7 @@ _[TODO Aakash: Entwurf der KI prüfen und in deinen eigenen Worten bestätigen o
   - [AGENTS.md](AGENTS.md): Projektinfos und Arbeitsregeln für den Agenten; [CLAUDE.md](CLAUDE.md) verweist darauf.
   - [.claude/settings.json](.claude/settings.json): Sperre `Read(./.env)` und `Read(./.env.*)`.
   - [docs/plans/](docs/plans/) und [docs/ki-einsatz.md](docs/ki-einsatz.md): freigegebene Pläne und Protokoll.
-  - Werkzeuge des Agenten: Terminal (npm, git, curl), Browser-Fenster der Desktop-App für Klicktests und Bildschirmfotos.
+  - Werkzeuge des Agenten: Terminal (npm, git, curl, GitHub CLI `gh` für Issues und Meilensteine), Browser-Fenster der Desktop-App für Klicktests und Bildschirmfotos, Chrome im Headless-Modus für die Screenshots.
 - **Prüfung & Überarbeitung:**
   - Automatisch nach jedem Schritt: `svelte-check` (Typen) und Produktions-Build.
   - Tests durch den Agenten: alle Fehlerfälle der Formulare, Speichern, Löschen, ungültige IDs, Handybreite; für die Datums- und Wochenfunktionen 20 Einzeltests mit Grenzfällen (Jahreswechsel, Woche 53, Sommerzeit). Diese Tests fanden einen Fehler in der Begrüssung, bevor er sichtbar wurde.

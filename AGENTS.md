@@ -55,6 +55,7 @@ docs/
   ki-einsatz.md      Protokoll des KI-Einsatzes (nach jedem Arbeitspaket)
   plans/             freigegebene Arbeitspaket-Pläne (APx-name.md)
   screenshots/       Bildschirmfotos für die README (Headless-Chrome, 1440 px breit)
+  artefakte/         Abgaben von Aakash (skizzieren.pdf, ui-prototyp-woche10.pdf) und Bilder daraus, Mockup-Seiten als PNG
 Content-Planer Mockup.pdf   Figma-Mockup (Design-Vorlage)
 ```
 
@@ -97,7 +98,7 @@ Login, Teams mit Einladungscode, «Für dich diese/nächste Woche», Toast mit �
 2. **Fragen statt raten:** Bei Design, Datenmodell, Umfang, sichtbaren Texten und neuen Bibliotheken fragt der Agent nach, mit 2 bis 3 Optionen und einer Empfehlung. Kleine technische Details entscheidet der Agent selbst und hält sie in `docs/ki-einsatz.md` fest.
 3. **Arbeitspakete:** Jedes Arbeitspaket beginnt mit einem kurzen Plan, den Aakash freigibt, bevor Code geschrieben wird. Freigegebene Pläne liegen in `docs/plans/APx-name.md`.
 4. **Prüfen:** Nach jedem Schritt `npm run check` (= sync + `svelte-check`) und `npm run build`. Am Ende jedes Arbeitspakets höchstens 3 Dinge nennen, die Aakash im Browser testen soll, und auf sein OK warten.
-5. **Git:** Nach jedem funktionierenden Schritt committen und pushen. Kleine Commits mit kurzen deutschen Nachrichten, die sagen, was sich geändert hat.
+5. **Git:** Nach jedem funktionierenden Schritt committen und pushen. Kleine Commits mit kurzen deutschen Nachrichten, die sagen, was sich geändert hat. Ab AP8 verweist jede Commit-Nachricht auf das passende GitHub-Issue («… (#Nummer)»); Issues und Meilensteine mit `gh` pflegen, ein Issue erst nach Aakashs OK schliessen.
 6. **Sicherheit:** `.env` nie lesen oder ausgeben, keine Zugangsdaten in Dateien. `.claude/settings.json` verbietet `Read(./.env)` und `Read(./.env.*)`. Datenbankzugriffe nur in `src/lib/server/`.
 7. **Code:** Form Actions mit serverseitiger Prüfung und verständlichen Fehler- und Erfolgsmeldungen. Texte in der App auf Deutsch (Schweiz, «ss» statt «ß»), Du-Form. Einfach halten, sodass Aakash den Code erklären kann.
 
