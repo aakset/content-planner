@@ -9,7 +9,7 @@
 | GitHub-Repository | https://github.com/aakset/content-planner |
 | Aktuelle App | https://contentplannnner.netlify.app |
 | Getestete Version | _[TODO Aakash: Link auf das separate Deployment der getesteten Version; Commit/Tag]_ |
-| Testzugänge | Nicht erforderlich (kein Login; eine Person, «Lea Mustermann», ist fest eingestellt) |
+| Testzugänge | Demo-Team «TV Musterhausen» mit vier Testkonten (Lea Mustermann als Admin, Tim, Sara, Oli), z. B. `lea@musterhausen.test`. Das Passwort steht bewusst nicht im öffentlichen Repository; es wird bei der Abgabe auf Moodle mitgeliefert. Alternativ ein eigenes Konto registrieren und ein Team erstellen. |
 | Figma / Referenz-Mockup | [Figma-Prototyp (klickbar)](https://www.figma.com/proto/tQ42FcbI6El99cKelcj09L/Content-Planer-Mockup?node-id=1-7&p=f&viewport=-211%2C239%2C0.1&t=KktlcfWTkZNC5a1k-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A3&page-id=0%3A1) · PDF-Export: [Content-Planer Mockup.pdf](Content-Planer%20Mockup.pdf) |
 | Weitere Artefakte [Optional] | Skizzieren (Proto-Personas, Crazy 8s, Skizzen, User Journey Map): [docs/artefakte/skizzieren.pdf](docs/artefakte/skizzieren.pdf) · UI-Prototyp Woche 10 (Workflows, Designentscheide): [docs/artefakte/ui-prototyp-woche10.pdf](docs/artefakte/ui-prototyp-woche10.pdf) · Projektboard: [Issues](https://github.com/aakset/content-planner/issues) und [Meilensteine](https://github.com/aakset/content-planner/milestones) · Arbeitspaket-Pläne: [docs/plans/](docs/plans/) · KI-Protokoll: [docs/ki-einsatz.md](docs/ki-einsatz.md) |
 
@@ -57,7 +57,7 @@ Beschreibt die Lösungsidee.
 - **Kernfunktionalität:** Ein Content-Planer, der am Laptop die Woche zeigt und Ideen und Posts im ganzen Team sichtbar macht. Die Workflows stammen aus dem Mockup ([Kap. 3.3](#33-decide)):
   - **Hauptworkflow «Idee festhalten und einplanen»:** Idee notieren (Titel, Kategorie, optionale Notiz) → in der Ideen-Ablage des Dashboards auf «Einplanen» → Datum, Uhrzeit, zuständige Person, Plattform und Status wählen → der Post erscheint in der Wochenansicht → Status mit «Weiter zu …» bis «Veröffentlicht» weiterschalten.
   - **Einplanen über das Ideen-Board:** Im Board sind alle Ideen und Posts nach Stand sortiert (Ideen, In Arbeit, Geplant, Veröffentlicht); von dort lässt sich jede Idee einplanen und jeder Post bearbeiten.
-  - **Anmelden und Team beitreten** (Mockup-Workflow 1): im Prototyp noch nicht umgesetzt, geplant als Erweiterung ([#7](https://github.com/aakset/content-planner/issues/7)).
+  - **Anmelden und Team beitreten** (Mockup-Workflow 1): Konto erstellen → einem Team mit Einladungscode beitreten oder ein neues Team erstellen → Dashboard des Teams. Umgesetzt als Erweiterung ([Kap. 4.1.3](#413-login-und-teams-mit-einladungscode)).
 - **Annahmen [Optional]:** Aus den Proto-Personas und den offenen Fragen der Nutzerforschung:
   - Kleine Teams nutzen heute kein eigenes Tool, sondern Chats und Notizen.
   - Ein gemeinsamer Ort für Ideen und Wochenplan verhindert vergessene Ideen und Posts in letzter Minute.
@@ -66,7 +66,7 @@ Beschreibt die Lösungsidee.
 
   Diese Annahmen werden in der Evaluation geprüft ([Kap. 3.5](#35-validate)).
 - **Abgrenzung [Optional]:** Der Prototyp deckt den Hauptworkflow ab: Idee notieren → einplanen (Datum, Uhrzeit, zuständige Person, Plattform) → in der Wochenansicht sehen → Status bis «Veröffentlicht» weiterschalten. Nicht umgesetzt sind (Stand 02.12.2026):
-  - **Login und Teams mit Einladungscode** (Mockup S. 1–2). Bis dahin sind Team («TV Musterhausen») und Personen (Lea Mustermann, Tim, Sara, Oli) fest im Code eingetragen; Lea ist die angemeldete Person. Geplant als Erweiterung ([#7](https://github.com/aakset/content-planner/issues/7)).
+  - **Rund ums Konto:** Passwort vergessen, E-Mail-Adresse bestätigen, Team wechseln oder verlassen, Mitglieder entfernen, mehrere Teams pro Person.
   - **Handy-Version nur zum Notieren** (Quick-Note aus den Skizzen). Der Prototyp passt sich schmalen Bildschirmen an, eine eigene Handy-Ansicht gibt es nicht.
   - **Kalender mit Drag & Drop** (Crazy 8s): Ideen per Ziehen auf einen Tag einplanen. Umgesetzt ist Drag & Drop nur für den Status im Board ([Kap. 4.1.2](#412-karten-im-board-per-drag--drop-verschieben)).
   - **«Für dich diese/nächste Woche»** (Mockup S. 3–5): eine persönliche Übersicht der eigenen Aufgaben.
@@ -167,13 +167,24 @@ Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse
 Beschreibt die Gestaltung und Interaktion.
 
 - **Informationsarchitektur:**
-  - Eine **Seitenleiste** ist auf allen Seiten sichtbar: Team-Name, Navigation «Dashboard» und «Ideen-Board», der gelbe Knopf «+ Idee notieren» und unten die angemeldete Person. Auf schmalen Bildschirmen (unter 800 px) wird sie zu einer Leiste oben.
+  - **Ohne Anmeldung** gibt es nur **Anmelden** (`/login`) und **Konto erstellen** (`/registrieren`). Nach der Registrierung folgt **Team wählen** (`/team/beitreten`): mit Einladungscode beitreten oder ein Team erstellen. Erst danach sind die übrigen Seiten erreichbar.
+  - Eine **Seitenleiste** ist auf allen Seiten im Team sichtbar: Team-Name, Navigation «Dashboard», «Ideen-Board» und «Team», der gelbe Knopf «+ Idee notieren» und unten die angemeldete Person mit «Abmelden». Auf schmalen Bildschirmen (unter 800 px) wird sie zu einer Leiste oben.
+  - **Team** (`/team`): Mitglieder mit Rolle (Admin/Mitglied); nur der Admin sieht den Einladungscode.
   - **Dashboard** (`/`): Einstieg. Begrüssung mit Zahlen zur aktuellen Woche, Wochenraster Montag bis Sonntag, Ideen-Ablage mit den drei neuesten Ideen. Ein Klick auf «Einplanen» (in der Ablage oder im Board) öffnet an Stelle der Ablage das Panel «Post einplanen»; die Woche bleibt sichtbar.
   - **Ideen-Board** (`/board`): alle Posts in vier Spalten nach Status (Ideen, In Arbeit, Geplant, Veröffentlicht).
   - **Idee notieren** (`/ideen/neu`): kurzes Formular für eine neue Idee.
   - **Bearbeiten** (`/posts/[id]`): eine Seite für alle Angaben eines eingeplanten Posts; erreichbar über jede Post-Karte im Dashboard und im Board.
   - Nach jeder Aktion erscheint unten ein **Toast** mit der Bestätigung; nach dem Einplanen und nach «Weiter zu …» mit «Rückgängig».
 - **User Interface Design:**
+
+  ![Anmelden](docs/screenshots/login.png)  
+  *Anmelden (wie Mockup S. 1):* links der Slogan, rechts E-Mail und Passwort. Bei falschen Angaben erscheint «E-Mail oder Passwort stimmt nicht.». «Konto erstellen» führt zur Registrierung mit Name, E-Mail und Passwort.
+
+  ![Team wählen](docs/screenshots/team-beitreten.png)  
+  *Team wählen (wie Mockup S. 2):* direkt nach der Registrierung. Links mit dem Einladungscode einem Team beitreten (hervorgehoben, weil das der häufigere Weg ist), rechts ein neues Team erstellen und damit Admin werden.
+
+  ![Team-Seite](docs/screenshots/team.png)  
+  *Team:* Der Admin sieht den Einladungscode zum Weitergeben, alle sehen die Mitglieder mit Rolle.
 
   ![Dashboard](docs/screenshots/dashboard.png)  
   *Dashboard:* Begrüssung nach Tageszeit mit den Zahlen der aktuellen Woche. Im Wochenraster ist der heutige Tag hervorgehoben; jeder Post zeigt Plattform (farbiger Streifen: Instagram rosa, TikTok grün), Titel, zuständige Person und Status. Mit «‹ Vorherige Woche» und «Nächste Woche ›» wechselt man die Woche, «Zur aktuellen Woche» führt zurück. Rechts die Ideen-Ablage.
@@ -197,7 +208,8 @@ Beschreibt die Gestaltung und Interaktion.
   - **Eine Idee ist ein Post ohne Datum.** Einplanen ändert nur Felder; dadurch gibt es keinen Bruch zwischen «Idee» und «Post», und das Board zeigt den ganzen Weg von der Idee bis zur Veröffentlichung.
   - **Fester Ablauf mit vier Status** (Idee → In Arbeit → Geplant → Veröffentlicht) und ein Knopf «Weiter zu …», damit der nächste Schritt immer mit einem Klick erreichbar ist. Auf der Bearbeiten-Seite sind trotzdem alle vier Status wählbar, um Fehler zu korrigieren.
   - **Farben aus dem Mockup** (Pixelwerte aus dem PDF gemessen): Gelb für Ideen, Rosa für Instagram, Grün für TikTok, farbige Statuspunkte (In Arbeit orange, Geplant grün, Veröffentlicht dunkel).
-  - **Texte in Schweizer Hochdeutsch und Du-Form**, Fehlermeldungen als Handlungsaufforderung («Wähle eine Uhrzeit.»).
+  - **Texte in Schweizer Hochdeutsch und Du-Form**, Fehlermeldungen als Handlungsaufforderung («Wähle eine Uhrzeit.»). «Invite-Code» aus dem Mockup heisst in der App «Einladungscode».
+  - **Teams mit Einladungscode und zwei Rollen** (aus dem Feedback zu den Crazy 8s): Wer ein Team erstellt, ist Admin und sieht den Code; Mitglieder treten mit dem Code bei. Alle Mitglieder dürfen alle Posts des Teams bearbeiten, weil kleine Teams eng zusammenarbeiten. Eine Person ist in genau einem Team (passt zu den Personas und hält die Bedienung einfach).
   - **Begrüssung nach Tageszeit** und Zahlen immer zur aktuellen Woche, auch wenn eine andere Woche angezeigt wird.
   - **Einplanen im Dashboard** (wie Mockup S. 4): Woche und Formular sind gleichzeitig sichtbar, ein Platzhalter zeigt den Zieltag. Im Panel sind nur «In Arbeit» und «Geplant» wählbar, denn wer eine Idee einplant, will sie weder als Idee lassen noch sofort als veröffentlicht markieren.
   - **Toast für alle Bestätigungen** (wie Mockup S. 5), einheitlich auf allen Seiten. Er bleibt stehen, bis man ihn schliesst oder weiterklickt, damit genug Zeit für «Rückgängig» bleibt (auch mit Screenreader). «Rückgängig» gibt es dort, wo sich eine Aktion sicher zurücknehmen lässt: Einplanen und «Weiter zu …».
@@ -207,7 +219,8 @@ Beschreibt die Gestaltung und Interaktion.
 
     | Im Mockup | Im Prototyp | Grund |
     |---|---|---|
-    | Login und Team beitreten (S. 1–2) | Fehlt; Lea Mustermann ist fest eingestellt | Zuerst der Hauptworkflow; geplant als Erweiterung ([#7](https://github.com/aakset/content-planner/issues/7)) |
+    | Login mit «Passwort vergessen?» (S. 1) | Login ohne «Passwort vergessen?»; zusätzlich eine Seite «Konto erstellen» | Passwort zurücksetzen bräuchte E-Mail-Versand; Registrieren fehlte im Mockup |
+    | Team beitreten: Text «Trete das Team deiner Firma bei» (S. 2) | «Tritt dem Team deines Vereins oder deiner Firma bei, oder erstelle ein neues.» | Sprachlich korrigiert, Vereine ergänzt |
     | Einplanen im Panel mit Datum als Text («Fr, 27. Nov») | Datum- und Uhrzeit-Auswahl des Browsers | Verhindert ungültige Eingaben; auf dem Handy mit Kalender |
     | «Rückgängig» nur nach dem Einplanen (S. 5) | Toast auf allen Seiten, «Rückgängig» auch nach «Weiter zu …» | Einheitliches Feedback für alle Aktionen |
     | «Für dich diese/nächste Woche» (S. 3–5) | Fehlt | Nicht Teil des Hauptworkflows |
@@ -216,7 +229,7 @@ Beschreibt die Gestaltung und Interaktion.
     | Wochenwechsel «noch nicht verlinkt» | «‹ Vorherige Woche», «Nächste Woche ›», «Zur aktuellen Woche» | Ohne Wochenwechsel sieht man nur die laufende Woche |
     | «+ Idee notieren» ohne eigene Seite | Seite «Idee notieren» mit Titel, Kategorie, Notiz | Der erste Schritt des Workflows braucht ein Formular |
     | Kein Löschen | «Löschen» mit Rückfrage auf der Bearbeiten-Seite | Fehlerhafte Einträge entfernen |
-    | Team-Auswahl mit Pfeil | Nur Team-Name | Es gibt noch keine Teams zum Wechseln |
+    | Team-Auswahl mit Pfeil | Nur Team-Name; eigene Seite «Team» mit Mitgliedern und Code | Eine Person ist in genau einem Team |
     | Gewählter Plattform-Chip mit farbigem Rand | Gewählte Chips dunkel hinterlegt | Einheitlich für Plattform und Status |
     | Schrift aus Figma | Systemschrift | Schriftnamen sind nicht im PDF-Export ([#9](https://github.com/aakset/content-planner/issues/9)) |
 
@@ -229,24 +242,39 @@ Fasst die technische Realisierung zusammen.
 
   | Route | Datei | Inhalt |
   |---|---|---|
+  | `/login`, `/registrieren` | [src/routes/login/](src/routes/login/), [src/routes/registrieren/](src/routes/registrieren/) | Anmelden, Konto erstellen (ohne Anmeldung erreichbar) |
+  | `/team/beitreten` | [src/routes/team/beitreten/](src/routes/team/beitreten/) | Team wählen; Form Actions `beitreten` und `erstellen` |
+  | `/team` | [src/routes/team/](src/routes/team/) | Mitglieder mit Rolle, Einladungscode für den Admin |
+  | `/abmelden` | [src/routes/abmelden/](src/routes/abmelden/) | Form Action zum Abmelden |
   | `/` | [src/routes/+page.server.js](src/routes/+page.server.js), [+page.svelte](src/routes/+page.svelte) | Dashboard; Woche über `?woche=JJJJ-MM-TT`, Panel über `?einplanen=<id>`; Form Actions `einplanen` und `rueckgaengig` |
   | `/board` | [src/routes/board/](src/routes/board/) | Ideen-Board; Form Actions `weiter` und `status` (Drag & Drop) |
   | `/ideen/neu` | [src/routes/ideen/neu/](src/routes/ideen/neu/) | Idee notieren; Form Action `default` |
   | `/posts/[id]` | [src/routes/posts/[id]/](src/routes/posts/%5Bid%5D/) | Bearbeiten; Form Actions `speichern`, `weiter`, `loeschen` |
 
-  Komponenten in [src/lib/components/](src/lib/components/): `Sidebar`, `Avatar`, `Meldung` (Erfolgs- und Fehlermeldung), `BoardSpalte`, `IdeaCard`, `PostCard`, `ChipAuswahl` (Auswahl als Chips für Plattform und Status), `WochenTag` (mit Platzhalter «Post landet hier»), `WochenPost`, `EinplanenPanel`, `Toast`.
+  Komponenten in [src/lib/components/](src/lib/components/): `Sidebar`, `Avatar`, `Meldung` (Erfolgs- und Fehlermeldung), `BoardSpalte`, `IdeaCard`, `PostCard`, `ChipAuswahl` (Auswahl als Chips für Plattform und Status), `WochenTag` (mit Platzhalter «Post landet hier»), `WochenPost`, `EinplanenPanel`, `Toast`, `AnmeldeRahmen` (Layout von Anmelden und Registrieren).
 
-  Hilfsdateien: [src/lib/config.js](src/lib/config.js) (Team, Personen, Plattformen, Kategorien, Status-Reihenfolge, `naechsterStatus`, `STATUS_EINGEPLANT` für Drag & Drop und «Rückgängig», `STATUS_EINPLANEN` für das Panel), [src/lib/toast.js](src/lib/toast.js) (Text des Toasts aus `?meldung=…&id=…`), [src/lib/datum.js](src/lib/datum.js) (Datumstexte, Wochen, Kalenderwoche, Begrüssung; alles in Schweizer Zeit).
+  Anmeldung: [src/hooks.server.js](src/hooks.server.js) läuft vor jeder Anfrage, liest das Sitzungs-Cookie und leitet weiter (ohne Anmeldung zu `/login`, ohne Team zu `/team/beitreten`). [+layout.server.js](src/routes/%2Blayout.server.js) gibt allen Seiten Konto, Team und Mitglieder mit; das Layout zeigt die Seitenleiste nur im Team.
+
+  Hilfsdateien: [src/lib/config.js](src/lib/config.js) (Avatar-Farben, Initialen, Plattformen, Kategorien, Status-Reihenfolge, `naechsterStatus`, `STATUS_EINGEPLANT` für Drag & Drop und «Rückgängig», `STATUS_EINPLANEN` für das Panel), [src/lib/toast.js](src/lib/toast.js) (Text des Toasts aus `?meldung=…&id=…`), [src/lib/datum.js](src/lib/datum.js) (Datumstexte, Wochen, Kalenderwoche, Begrüssung; alles in Schweizer Zeit).
 
   Es gibt keine Stores: Jede Seite bekommt ihre Daten aus der `load`-Funktion, Änderungen laufen über Form Actions mit `use:enhance`. Die Formulare funktionieren deshalb auch ohne JavaScript.
 - **Daten & Schnittstellen:**
-  - Datenbank `content_planner` in MongoDB Atlas, eine Collection `posts`. Felder: `titel`, `kategorie`, `notiz`, `status` (`idee` | `in_arbeit` | `geplant` | `veroeffentlicht`), `erstelltVon`, `erstelltAm`, `datum` («JJJJ-MM-TT»), `uhrzeit` («HH:MM»), `zustaendig`, `plattform` (`instagram` | `tiktok`). Bei Status `idee` sind die letzten vier optional, sonst Pflicht.
-  - Alle Datenbankzugriffe liegen in [src/lib/server/](src/lib/server/): [db.js](src/lib/server/db.js) (Verbindung, wird wiederverwendet), [posts.js](src/lib/server/posts.js) (`allePosts`, `postLaden`, `ideeErstellen`, `postSpeichern`, `statusSetzen`, `postLoeschen`), [pruefung.js](src/lib/server/pruefung.js) (Prüfung der Formulare).
+  - Datenbank `content_planner` in MongoDB Atlas mit vier Collections:
+
+    | Collection | Felder | Zweck |
+    |---|---|---|
+    | `posts` | `titel`, `kategorie`, `notiz`, `status` (`idee` \| `in_arbeit` \| `geplant` \| `veroeffentlicht`), `datum` («JJJJ-MM-TT»), `uhrzeit` («HH:MM»), `zustaendig`, `plattform` (`instagram` \| `tiktok`), `erstelltVon`, `erstelltAm`, `teamId` | Ideen und Posts eines Teams; bei `idee` sind Datum, Uhrzeit, Zuständig und Plattform optional |
+    | `benutzer` | `name`, `email` (eindeutig), `passwortHash`, `farbe`, `teamId`, `erstelltAm` | Konten; `zustaendig` und `erstelltVon` verweisen hierher |
+    | `teams` | `name`, `code` (eindeutig), `adminId`, `erstelltAm` | Teams mit Einladungscode |
+    | `sitzungen` | `token`, `benutzerId`, `ablauf` | Anmeldungen; abgelaufene löscht MongoDB selbst (TTL-Index) |
+  - Alle Datenbankzugriffe liegen in [src/lib/server/](src/lib/server/): [db.js](src/lib/server/db.js) (Verbindung, wird wiederverwendet), [posts.js](src/lib/server/posts.js) (`allePosts`, `postLaden`, `ideeErstellen`, `postSpeichern`, `statusSetzen`, `postLoeschen`; alle mit der Team-ID), [konten.js](src/lib/server/konten.js) (Konten, Teams, Sitzungen), [passwort.js](src/lib/server/passwort.js) (Passwort-Hash), [pruefung.js](src/lib/server/pruefung.js) (Prüfung der Formulare).
+  - Startdaten: `npm run testdaten` ([scripts/testdaten.js](scripts/testdaten.js)) legt das Demo-Team mit vier Konten und Beispielposts der aktuellen Woche neu an und entfernt Testkonten; das Passwort der Demo-Konten kommt aus `.env` (`TESTDATEN_PASSWORT`). Vor jeder Testperson der Evaluation ausgeführt, damit alle mit denselben Daten starten.
   - Eingaben werden nur auf dem Server geprüft. Bei Fehlern kommt das Formular mit den eingegebenen Werten und einer Meldung pro Feld zurück; bei Erfolg folgt eine Weiterleitung mit `?meldung=…&id=…`; daraus baut [toast.js](src/lib/toast.js) den Toast, der im Layout angezeigt wird.
   - Die Verbindungsadresse kommt aus der Umgebungsvariable `DB_URI` (lokal `.env`, auf Netlify in den Umgebungsvariablen; Vorlage `.env.example`). In SvelteKit 3 ist sie in [src/env.js](src/env.js) deklariert.
 - **Deployment:** Link siehe «Aktuelle App» in der [Projektübersicht](#projektübersicht--zugänge). Netlify baut bei jedem Push auf `main` automatisch ([netlify.toml](netlify.toml): `npm run build`, Ordner `build`, Node 24).
 - **Besondere Entscheidungen:**
-  - **Kein Login:** Eine Person ist fest eingestellt (`AKTUELLE_PERSON` in `config.js`). Login und Teams sind die nächste Ausbaustufe.
+  - **Sicherheit beim Login:** Passwörter nur als Hash (`scrypt` mit zufälligem Salt, in Node eingebaut, keine zusätzliche Bibliothek); Sitzungs-Cookie mit zufälligem Schlüssel, `httpOnly` und `sameSite=lax`; dieselbe Meldung bei falscher E-Mail und falschem Passwort; Abmelden nur per Formular. Jede Datenbankabfrage für Posts enthält die Team-ID, so sind fremde Posts auch mit ihrer ID in der Adresse weder lesbar noch änderbar.
+  - **Zugangsdaten nicht im Repository:** Das Passwort der Demo-Konten steht nur in `.env`, weil das Repository öffentlich ist.
   - **Datum und Uhrzeit als Text** («2026-12-03», «18:00») statt als Date-Objekt: einfach zu prüfen, zu sortieren und ohne Zeitzonenfehler.
   - **Schweizer Zeit:** Der Server auf Netlify läuft in UTC; «heute», die aktuelle Woche und die Begrüssung werden deshalb ausdrücklich in `Europe/Zurich` berechnet.
   - **Woche in der Adresse** (`/?woche=…`): Die Wochenwahl funktioniert ohne JavaScript und eine Woche lässt sich als Link teilen.
@@ -329,6 +357,32 @@ _[TODO Aakash: Eintrag prüfen]_
 
   Geprüft mit 13 Anfragen an die Form Actions (u. a. Sprung In Arbeit → Veröffentlicht und genau zurück, rückwärts Veröffentlicht → Geplant, Ziel «Ideen» abgelehnt, Idee nicht ziehbar, zweites «Rückgängig» abgelehnt) und einem Zieh-Test in Chrome über das DevTools-Protokoll mit eigenem Testpost; siehe [KI-Protokoll](docs/ki-einsatz.md).
 - **Bezug zur Evaluation:** Nein. Wunsch des Autors nach AP9; umgesetzt vor der Evaluation, damit die Testpersonen die fertige Bedienung des Boards testen.
+
+_[TODO Aakash: Eintrag prüfen]_
+
+#### 4.1.3 Login und Teams mit Einladungscode
+- **Beschreibung & Nutzen:** Statt einer fest eingestellten Person gibt es echte Konten und Teams: Man erstellt ein Konto (Name, E-Mail, Passwort), tritt danach mit einem Einladungscode dem Team seines Vereins oder seiner Firma bei oder erstellt ein neues Team und wird dessen Admin. Jedes Team sieht nur seine eigenen Ideen und Posts; «Zuständig» bietet die Mitglieder des eigenen Teams an. Auf der Team-Seite sieht der Admin den Einladungscode zum Weitergeben, alle sehen die Mitglieder mit Rolle. Nutzen: Mehrere Personen arbeiten gemeinsam am selben Plan (Oliver bekommt Ideen von mehreren Mitarbeitenden, Lea plant im Vorstand), neue Leute kommen ohne Aufwand für den Admin dazu, und verschiedene Vereine oder Firmen können die App gleichzeitig nutzen, ohne die Daten der anderen zu sehen. Damit ist auch Workflow 1 des Mockups (S. 1–2) umgesetzt, der im Feedback zu den Crazy 8s gefordert wurde ([Kap. 3.2](#32-sketch)).
+- **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt einen Hauptworkflow mit Daten aus MongoDB; ein Login gehört nicht dazu, bis AP10 war eine Person fest eingestellt. Darüber hinaus gehen: Registrierung und Anmeldung mit gehashten Passwörtern und Sitzungen, Teams mit Einladungscode, zwei Rollen (Admin sieht den Code, Mitglied nicht), die Trennung aller Daten nach Team und drei zusätzliche Collections. Aus der Liste möglicher Erweiterungen in Übung 11 sind das «Umsetzung weiterer Workflows», «Rollenunterschiede (z. B. User/Admin)» und «Komplexe Datenverwaltung».
+- **Umsetzung:**
+  - Anmeldung zentral in [hooks.server.js](https://github.com/aakset/content-planner/blob/main/src/hooks.server.js#L14-L42): Sitzungs-Cookie lesen, Konto und Team in `locals`, Weiterleitung ohne Anmeldung bzw. ohne Team.
+  - Konten, Teams, Sitzungen und Einladungscode: [konten.js](https://github.com/aakset/content-planner/blob/main/src/lib/server/konten.js) (u. a. `kontoErstellen`, `kontoPruefen`, `sitzungLaden`, `teamErstellen`, `teamBeitreten`, `teamMitglieder`); Passwort-Hash mit `scrypt`: [passwort.js](https://github.com/aakset/content-planner/blob/main/src/lib/server/passwort.js).
+  - Daten pro Team: jede Funktion in [posts.js](https://github.com/aakset/content-planner/blob/main/src/lib/server/posts.js) filtert nach `teamId`; «Zuständig» wird gegen die Team-Mitglieder geprüft ([pruefung.js](https://github.com/aakset/content-planner/blob/main/src/lib/server/pruefung.js), `pruefePost`).
+  - Seiten: [login](https://github.com/aakset/content-planner/blob/main/src/routes/login/%2Bpage.server.js), [registrieren](https://github.com/aakset/content-planner/blob/main/src/routes/registrieren/%2Bpage.server.js), [team/beitreten](https://github.com/aakset/content-planner/blob/main/src/routes/team/beitreten/%2Bpage.server.js) (Actions `beitreten`, `erstellen`), [team](https://github.com/aakset/content-planner/blob/main/src/routes/team/%2Bpage.server.js) (Code nur für den Admin), [abmelden](https://github.com/aakset/content-planner/blob/main/src/routes/abmelden/%2Bpage.server.js); Layout von Anmelden und Registrieren in [AnmeldeRahmen.svelte](https://github.com/aakset/content-planner/blob/main/src/lib/components/AnmeldeRahmen.svelte).
+  - Demo-Team und Startdaten: [scripts/testdaten.js](https://github.com/aakset/content-planner/blob/main/scripts/testdaten.js) (`npm run testdaten`).
+  - Plan und Entscheidungen: [docs/plans/AP11-login-teams.md](docs/plans/AP11-login-teams.md), Issue [#7](https://github.com/aakset/content-planner/issues/7).
+- **Nachweise:**
+
+  ![Anmelden](docs/screenshots/login.png)  
+  *Anmelden nach Mockup S. 1.*
+
+  ![Team wählen](docs/screenshots/team-beitreten.png)  
+  *Team wählen nach Mockup S. 2: beitreten mit Einladungscode oder neues Team erstellen.*
+
+  ![Team-Seite mit Code](docs/screenshots/team.png)  
+  *Team-Seite aus Sicht des Admins: Einladungscode und Mitglieder mit Rolle. Ein Mitglied sieht statt des Codes den Hinweis, dass der Admin ihn hat.*
+
+  Geprüft mit 35 Anfragen an die Seiten und Form Actions, mit drei eigenen Testkonten in zwei Teams: u. a. jede Seite ohne Anmeldung → Login, Registrieren mit drei Fehlermeldungen, doppelte E-Mail abgelehnt, falscher Code abgelehnt, Beitreten mit klein geschriebenem Code, Mitglied sieht den Code nicht, fremde Person als «Zuständig» abgelehnt, ein anderes Team kann fremde Posts weder sehen noch per Adresse öffnen, ziehen oder löschen, gleiche Meldung bei falscher E-Mail und falschem Passwort, nach dem Abmelden gilt die alte Sitzung nicht mehr. Dazu ein Regressionstest der Funktionen aus AP3–AP10 mit Anmeldung; siehe [KI-Protokoll](docs/ki-einsatz.md).
+- **Bezug zur Evaluation:** Nein. Workflow 1 aus dem Mockup; umgesetzt vor der Evaluation, damit die Testpersonen den ganzen Ablauf von der Registrierung bis «Veröffentlicht» testen können.
 
 _[TODO Aakash: Eintrag prüfen]_
 
