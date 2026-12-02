@@ -38,8 +38,8 @@ Stand 02.12.2026 (nach AP9 neu nummeriert, weil Drag & Drop dazukam). Issues sie
 1. **AP8 Doku & Organisation** (#1) – erledigt.
 2. **AP9 Einplanen im Dashboard + Toast mit «Rückgängig»** (#2) – erledigt.
 3. **AP10 Drag & Drop im Board** (#15) – Wunsch von Aakash, vor der Evaluation.
-4. **AP13 Login + Teams mit Einladungscode** (#7) – Aakash will es vor der Evaluation sehen; Plan mit Rückfragen nach AP10.
-5. **AP11 Evaluation vorbereiten** (#3): nach Aufgabenblatt Woche 14 (legt Aakash ab); Reset-Skript `npm run testdaten`; getestete Version mit Git-Tag.
+4. **AP11 Login + Teams mit Einladungscode** (#7) – Aakash will es vor der Evaluation sehen; Plan mit Rückfragen nach AP10.
+5. **AP12 Evaluation vorbereiten** (#3): nach Aufgabenblatt Woche 14 (legt Aakash ab); Reset-Skript `npm run testdaten`; getestete Version mit Git-Tag.
 6. **Evaluation (Aakash, Woche 14)** (#4), danach Auswertung und Kap. 3.5 (#5).
-7. **AP12 Verbesserungen aus der Evaluation** (#6).
+7. **AP13 Verbesserungen aus der Evaluation** (#6).
 8. **AP14 Abschluss** (#10): Screenshots, Drehbuch fürs Video (Aakash nimmt selbst auf), README final, Zip.
