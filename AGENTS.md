@@ -76,6 +76,8 @@ Ordner, die es noch nicht gibt, entstehen mit dem ersten Arbeitspaket, das sie b
 - **AP6 (30.11.2026):** «Weiter zu …» im Board (Karten In Arbeit und Geplant) und auf der Bearbeiten-Seite (speichert alle Eingaben mit); Meldung «Status geändert: …». Ideen behalten «Einplanen».
 - **AP7 (01.12.2026):** README nach der Moodle-Vorlage (`VORLAGE_README.md`); nicht umgesetzte Ideen in Kap. 2 «Abgrenzung», Kap. 4 nur für Umgesetztes; Kap. 4.2.1 «Agenten-Workflow» als Entwurf; Testdaten gelöscht und durch Beispielposts eines Vereins ersetzt (bleiben für Dozierende stehen).
 
+- **Finalabgabe (02.12.2026):** Ziel Note 6. Roadmap, Bewertungsraster und Entscheidungen in `docs/plans/roadmap-finalabgabe.md` (dort zuerst lesen). Erweiterungen: Login + Teams mit Einladungscode, Toast + Einplanen im Dashboard. GitHub-Issues mit Meilensteinen ab AP8. Aakash arbeitet mit VS Code und der Claude-Code-Extension.
+
 ### Nicht umgesetzt (README Kapitel 2, «Abgrenzung»)
 
 Login, Teams mit Einladungscode, «Für dich diese/nächste Woche», Toast mit «Rückgängig», Drag & Drop (Einplanen und Status), Einplanen als Panel im Dashboard (wie Mockup S. 4), «Weiter zu …» direkt auf den Karten im Dashboard.
