@@ -68,7 +68,7 @@ Beschreibt die Lösungsidee.
 - **Abgrenzung [Optional]:** Der Prototyp deckt den Hauptworkflow ab: Idee notieren → einplanen (Datum, Uhrzeit, zuständige Person, Plattform) → in der Wochenansicht sehen → Status bis «Veröffentlicht» weiterschalten. Nicht umgesetzt sind (Stand 02.12.2026):
   - **Login und Teams mit Einladungscode** (Mockup S. 1–2). Bis dahin sind Team («TV Musterhausen») und Personen (Lea Mustermann, Tim, Sara, Oli) fest im Code eingetragen; Lea ist die angemeldete Person. Geplant als Erweiterung ([#7](https://github.com/aakset/content-planner/issues/7)).
   - **Handy-Version nur zum Notieren** (Quick-Note aus den Skizzen). Der Prototyp passt sich schmalen Bildschirmen an, eine eigene Handy-Ansicht gibt es nicht.
-  - **Kalender mit Drag & Drop** (Crazy 8s) zum Einplanen und zum Ändern des Status.
+  - **Kalender mit Drag & Drop** (Crazy 8s): Ideen per Ziehen auf einen Tag einplanen. Umgesetzt ist Drag & Drop nur für den Status im Board ([Kap. 4.1.2](#412-karten-im-board-per-drag--drop-verschieben)).
   - **«Für dich diese/nächste Woche»** (Mockup S. 3–5): eine persönliche Übersicht der eigenen Aufgaben.
   - **Team-Seite**, Suche und Filter.
   - **«Weiter zu …» direkt auf den Karten im Dashboard** (heute im Board und auf der Bearbeiten-Seite).
@@ -179,7 +179,7 @@ Beschreibt die Gestaltung und Interaktion.
   *Dashboard:* Begrüssung nach Tageszeit mit den Zahlen der aktuellen Woche. Im Wochenraster ist der heutige Tag hervorgehoben; jeder Post zeigt Plattform (farbiger Streifen: Instagram rosa, TikTok grün), Titel, zuständige Person und Status. Mit «‹ Vorherige Woche» und «Nächste Woche ›» wechselt man die Woche, «Zur aktuellen Woche» führt zurück. Rechts die Ideen-Ablage.
 
   ![Ideen-Board](docs/screenshots/board.png)  
-  *Ideen-Board:* Ideen sind gelbe Zettel mit dem Knopf «Einplanen» (führt ins Panel im Dashboard). Eingeplante Posts haben den Knopf «Weiter zu …», mit dem der Status eine Stufe weiterspringt; der Toast unten bietet «Rückgängig» an. Veröffentlichte Posts sind blasser.
+  *Ideen-Board:* Ideen sind gelbe Zettel mit dem Knopf «Einplanen» (führt ins Panel im Dashboard). Eingeplante Posts lassen sich per Drag & Drop in eine andere Spalte ziehen oder mit «Weiter zu …» eine Stufe weiterschalten; der Toast unten bietet «Rückgängig» an. Veröffentlichte Posts sind blasser.
 
   ![Idee notieren](docs/screenshots/idee-neu.png)  
   *Idee notieren:* nur Titel, Kategorie und eine optionale Notiz, damit eine Idee in wenigen Sekunden festgehalten ist. Wer sie notiert hat und wann, setzt die App.
@@ -212,7 +212,7 @@ Beschreibt die Gestaltung und Interaktion.
     | «Rückgängig» nur nach dem Einplanen (S. 5) | Toast auf allen Seiten, «Rückgängig» auch nach «Weiter zu …» | Einheitliches Feedback für alle Aktionen |
     | «Für dich diese/nächste Woche» (S. 3–5) | Fehlt | Nicht Teil des Hauptworkflows |
     | Status im Formular: In Arbeit, Geplant | Alle vier Status wählbar | Auch Ideen zurücksetzen und Fehler korrigieren |
-    | Kein Weg zu «Veröffentlicht» | Knopf «Weiter zu …» im Board und auf der Bearbeiten-Seite | Der Workflow soll bis «erledigt» gehen; der nächste Schritt ist ein Klick |
+    | Kein Weg zu «Veröffentlicht» | Knopf «Weiter zu …» im Board und auf der Bearbeiten-Seite; Karten im Board per Drag & Drop zwischen den Spalten verschieben | Der Workflow soll bis «erledigt» gehen; der nächste Schritt ist ein Klick |
     | Wochenwechsel «noch nicht verlinkt» | «‹ Vorherige Woche», «Nächste Woche ›», «Zur aktuellen Woche» | Ohne Wochenwechsel sieht man nur die laufende Woche |
     | «+ Idee notieren» ohne eigene Seite | Seite «Idee notieren» mit Titel, Kategorie, Notiz | Der erste Schritt des Workflows braucht ein Formular |
     | Kein Löschen | «Löschen» mit Rückfrage auf der Bearbeiten-Seite | Fehlerhafte Einträge entfernen |
@@ -230,13 +230,13 @@ Fasst die technische Realisierung zusammen.
   | Route | Datei | Inhalt |
   |---|---|---|
   | `/` | [src/routes/+page.server.js](src/routes/+page.server.js), [+page.svelte](src/routes/+page.svelte) | Dashboard; Woche über `?woche=JJJJ-MM-TT`, Panel über `?einplanen=<id>`; Form Actions `einplanen` und `rueckgaengig` |
-  | `/board` | [src/routes/board/](src/routes/board/) | Ideen-Board; Form Action `weiter` |
+  | `/board` | [src/routes/board/](src/routes/board/) | Ideen-Board; Form Actions `weiter` und `status` (Drag & Drop) |
   | `/ideen/neu` | [src/routes/ideen/neu/](src/routes/ideen/neu/) | Idee notieren; Form Action `default` |
   | `/posts/[id]` | [src/routes/posts/[id]/](src/routes/posts/%5Bid%5D/) | Bearbeiten; Form Actions `speichern`, `weiter`, `loeschen` |
 
   Komponenten in [src/lib/components/](src/lib/components/): `Sidebar`, `Avatar`, `Meldung` (Erfolgs- und Fehlermeldung), `BoardSpalte`, `IdeaCard`, `PostCard`, `ChipAuswahl` (Auswahl als Chips für Plattform und Status), `WochenTag` (mit Platzhalter «Post landet hier»), `WochenPost`, `EinplanenPanel`, `Toast`.
 
-  Hilfsdateien: [src/lib/config.js](src/lib/config.js) (Team, Personen, Plattformen, Kategorien, Status-Reihenfolge, `naechsterStatus` und `vorherigerStatus`), [src/lib/toast.js](src/lib/toast.js) (Text des Toasts aus `?meldung=…&id=…`), [src/lib/datum.js](src/lib/datum.js) (Datumstexte, Wochen, Kalenderwoche, Begrüssung; alles in Schweizer Zeit).
+  Hilfsdateien: [src/lib/config.js](src/lib/config.js) (Team, Personen, Plattformen, Kategorien, Status-Reihenfolge, `naechsterStatus`, `STATUS_EINGEPLANT` für Drag & Drop und «Rückgängig», `STATUS_EINPLANEN` für das Panel), [src/lib/toast.js](src/lib/toast.js) (Text des Toasts aus `?meldung=…&id=…`), [src/lib/datum.js](src/lib/datum.js) (Datumstexte, Wochen, Kalenderwoche, Begrüssung; alles in Schweizer Zeit).
 
   Es gibt keine Stores: Jede Seite bekommt ihre Daten aus der `load`-Funktion, Änderungen laufen über Form Actions mit `use:enhance`. Die Formulare funktionieren deshalb auch ohne JavaScript.
 - **Daten & Schnittstellen:**
@@ -291,7 +291,7 @@ Hierzu gehören zusätzliche Funktionen und technische Verbesserungen am Prototy
   - Form Action `einplanen` mit Prüfung (nur «In Arbeit»/«Geplant», Kategorie und Notiz bleiben): [+page.server.js, Z. 81–117](https://github.com/aakset/content-planner/blob/main/src/routes/%2Bpage.server.js#L81-L117).
   - Platzhalter: Das Panel meldet das gewählte Datum an das Dashboard ([+page.svelte, Z. 25](https://github.com/aakset/content-planner/blob/main/src/routes/%2Bpage.svelte#L25)), `WochenTag` zeigt den Kasten ([WochenTag.svelte](https://github.com/aakset/content-planner/blob/main/src/lib/components/WochenTag.svelte)).
   - Toast: Text aus der Adresse in [toast.js](https://github.com/aakset/content-planner/blob/main/src/lib/toast.js#L31-L69), Anzeige in [Toast.svelte](https://github.com/aakset/content-planner/blob/main/src/lib/components/Toast.svelte) über das Layout ([+layout.svelte](https://github.com/aakset/content-planner/blob/main/src/routes/%2Blayout.svelte)).
-  - Form Action `rueckgaengig`: setzt nur zurück, wenn der Post noch im erwarteten Zustand ist, und leitet nur auf Adressen innerhalb der App weiter ([+page.server.js, Z. 120–160](https://github.com/aakset/content-planner/blob/main/src/routes/%2Bpage.server.js#L120-L160)); `vorherigerStatus` in [config.js](https://github.com/aakset/content-planner/blob/main/src/lib/config.js).
+  - Form Action `rueckgaengig`: setzt nur zurück, wenn der Post noch im erwarteten Zustand ist, und leitet nur auf Adressen innerhalb der App weiter ([+page.server.js, Z. 120–159](https://github.com/aakset/content-planner/blob/main/src/routes/%2Bpage.server.js#L120-L159)); der Status vorher kommt als `&vorher=…` aus der Adresse.
   - Plan und Entscheidungen: [docs/plans/AP9-toast-einplanen.md](docs/plans/AP9-toast-einplanen.md), Issue [#2](https://github.com/aakset/content-planner/issues/2).
 - **Nachweise:**
 
@@ -306,6 +306,29 @@ Hierzu gehören zusätzliche Funktionen und technische Verbesserungen am Prototy
 
   Geprüft mit 25 automatisierten Anfragen an die Form Actions (u. a. Fehler ohne Datum, Status «Veröffentlicht» im Panel abgelehnt, zweites «Rückgängig» abgelehnt, fremde Zieladresse abgelehnt) und einem Klicktest im Browser mit eigener Testidee; siehe [KI-Protokoll](docs/ki-einsatz.md).
 - **Bezug zur Evaluation:** Nein. Die Erweiterung setzt das Mockup um (S. 4–5, Workflow 2) und wurde vor der Evaluation fertiggestellt, damit die getestete Version dem Mockup entspricht.
+
+_[TODO Aakash: Eintrag prüfen]_
+
+#### 4.1.2 Karten im Board per Drag & Drop verschieben
+- **Beschreibung & Nutzen:** Eingeplante Posts lassen sich im Ideen-Board mit der Maus in eine andere Spalte ziehen: zwischen «In Arbeit», «Geplant» und «Veröffentlicht», vorwärts, rückwärts und über eine Spalte hinweg. Beim Ziehen wird die Karte blasser, und die Spalten, in die man ablegen kann, sind gestrichelt umrandet; «Ideen» nimmt keine Karten an, weil eine Idee zuerst Datum, Uhrzeit, Person und Plattform braucht. Nach dem Loslassen bestätigt der Toast den neuen Status, und «Rückgängig» setzt genau auf die Spalte vorher zurück. Nutzen: Den Stand eines Posts nachzuführen ist eine einzige Bewegung, so wie man es von Kanban-Boards kennt; damit sinkt das Risiko aus der User Journey Map, dass der Status nicht nachgeführt wird ([Kap. 3.3](#33-decide)). Fehlgriffe lassen sich sofort korrigieren.
+- **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt, Daten zu bearbeiten; das war mit der Bearbeiten-Seite und dem Knopf «Weiter zu …» (nur eine Stufe vorwärts) erfüllt. Darüber hinaus gehen das direkte Ziehen in beliebige Richtung, die visuelle Rückmeldung beim Ziehen und «Rückgängig» auf den genauen Stand vorher.
+- **Umsetzung:**
+  - Eingebautes Drag & Drop des Browsers, keine zusätzliche Bibliothek. Die Karte ist ziehbar und meldet Anfang und Ende ([PostCard.svelte, Z. 18](https://github.com/aakset/content-planner/blob/main/src/lib/components/PostCard.svelte#L18)); die Spalte nimmt nur an, wenn sie hervorgehoben ist ([BoardSpalte.svelte, Z. 17–28](https://github.com/aakset/content-planner/blob/main/src/lib/components/BoardSpalte.svelte#L17-L28)).
+  - Welche Spalten annehmen und das Abschicken nach dem Loslassen: [board/+page.svelte, Z. 26–38](https://github.com/aakset/content-planner/blob/main/src/routes/board/%2Bpage.svelte#L26-L38). Abgeschickt wird ein verstecktes Formular mit `use:enhance` ([Z. 71](https://github.com/aakset/content-planner/blob/main/src/routes/board/%2Bpage.svelte#L71)), damit Toast und Fehlermeldungen gleich funktionieren wie bei allen anderen Aktionen.
+  - Form Action `status` mit serverseitiger Prüfung (nur die drei eingeplanten Status, Pflichtfelder vollständig, gleiche Spalte ändert nichts): [board/+page.server.js, Z. 67–102](https://github.com/aakset/content-planner/blob/main/src/routes/board/%2Bpage.server.js#L67-L102).
+  - «Rückgängig» bekommt den Status vorher in der Adresse (`&vorher=…`), auch nach «Weiter zu …»; der Server setzt nur zurück, wenn der Post noch auf dem neuen Status steht ([toast.js](https://github.com/aakset/content-planner/blob/main/src/lib/toast.js), [+page.server.js, Z. 120–159](https://github.com/aakset/content-planner/blob/main/src/routes/%2Bpage.server.js#L120-L159)).
+  - Mit Tastatur und auf dem Handy funktioniert Ziehen im Browser nicht; dafür bleibt der Knopf «Weiter zu …» auf jeder Karte.
+  - Plan: [docs/plans/AP10-drag-and-drop.md](docs/plans/AP10-drag-and-drop.md), Issue [#15](https://github.com/aakset/content-planner/issues/15).
+- **Nachweise:**
+
+  ![Karte wird gezogen](docs/screenshots/board-ziehen.png)  
+  *Beim Ziehen von «Neue Trainingszeiten im Winter» (blasser): «Geplant» und «Veröffentlicht» sind gestrichelt umrandet, «Ideen» und die eigene Spalte nicht.*
+
+  ![Toast nach dem Ziehen](docs/screenshots/board.png)  
+  *Nach dem Ablegen bzw. «Weiter zu …»: Toast mit neuem Status und «Rückgängig».*
+
+  Geprüft mit 13 Anfragen an die Form Actions (u. a. Sprung In Arbeit → Veröffentlicht und genau zurück, rückwärts Veröffentlicht → Geplant, Ziel «Ideen» abgelehnt, Idee nicht ziehbar, zweites «Rückgängig» abgelehnt) und einem Zieh-Test in Chrome über das DevTools-Protokoll mit eigenem Testpost; siehe [KI-Protokoll](docs/ki-einsatz.md).
+- **Bezug zur Evaluation:** Nein. Wunsch des Autors nach AP9; umgesetzt vor der Evaluation, damit die Testpersonen die fertige Bedienung des Boards testen.
 
 _[TODO Aakash: Eintrag prüfen]_
 

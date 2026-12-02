@@ -42,12 +42,12 @@ src/
       pruefung.js    serverseitige Prüfung der Formulare (`leseFormular`, `pruefeIdee`, `pruefePost`)
     components/      wiederverwendbare Svelte-Komponenten (Sidebar, Avatar, Meldung, BoardSpalte, IdeaCard, PostCard, ChipAuswahl, WochenTag, WochenPost, EinplanenPanel, Toast)
     datum.js         Datumsangaben («heute», «Fr, 27. Nov»), Wochen (Montag, KW, «KW 49 · 30. Nov – 6. Dez»), Gruss nach Tageszeit; Schweizer Zeit
-    config.js        feste Werte: Team, Personen, Plattformen, Kategorien, Status (`naechsterStatus` für «Weiter zu …», `vorherigerStatus` für «Rückgängig», `STATUS_EINPLANEN`)
-    toast.js         Toast-Text aus `?meldung=…&id=…` (`toastAusAdresse`), mit Angaben für «Rückgängig»
+    config.js        feste Werte: Team, Personen, Plattformen, Kategorien, Status (`naechsterStatus` für «Weiter zu …», `STATUS_EINGEPLANT` für Drag & Drop und «Rückgängig», `STATUS_EINPLANEN` fürs Panel)
+    toast.js         Toast-Text aus `?meldung=…&id=…&vorher=…` (`toastAusAdresse`), mit Angaben für «Rückgängig»
   routes/            Seiten und Form Actions
     +layout.svelte   Seitenleiste + Inhalt + Toast (alle Seiten; Toast kommt aus `data.toast` der Seite)
     +page.*          Dashboard: Begrüssung, Wochenraster (?woche=JJJJ-MM-TT), Ideen-Ablage bzw. Panel «Post einplanen» (?einplanen=<id>); Actions `einplanen` und `rueckgaengig`
-    board/           Ideen-Board: 4 Spalten nach Status (load aus MongoDB), Action `weiter` (Status eine Stufe weiter)
+    board/           Ideen-Board: 4 Spalten nach Status (load aus MongoDB), Actions `weiter` (Status eine Stufe weiter) und `status` (Drag & Drop)
     ideen/neu/       Idee notieren: Formular + Form Action, danach /board?meldung=neu
     posts/[id]/      Bearbeiten: Actions `speichern`, `weiter` (speichert mit) und `loeschen`, danach /board?meldung=…&id=…
 static/              Dateien, die 1:1 ausgeliefert werden
@@ -81,10 +81,11 @@ Ordner, die es noch nicht gibt, entstehen mit dem ersten Arbeitspaket, das sie b
 - **Finalabgabe (02.12.2026):** Ziel Note 6. Roadmap, Bewertungsraster und Entscheidungen in `docs/plans/roadmap-finalabgabe.md` (dort zuerst lesen). Erweiterungen: Login + Teams mit Einladungscode, Toast + Einplanen im Dashboard. GitHub-Issues mit Meilensteinen ab AP8. Aakash arbeitet mit VS Code und der Claude-Code-Extension.
 
 - **AP9 (02.12.2026):** Einplanen als Panel im Dashboard an Stelle der Ideen-Ablage (auch aus dem Board), Platzhalter «Post landet hier», im Panel nur In Arbeit/Geplant; alle Erfolgsmeldungen als Toast unten (bleibt bis Schliessen), «Rückgängig» nach Einplanen und «Weiter zu …».
+- **AP10 (02.12.2026, Wunsch von Aakash):** Post-Karten im Board per Drag & Drop zwischen In Arbeit, Geplant und Veröffentlicht, in alle Richtungen; «Rückgängig» auf den genauen Status vorher (`&vorher=` in der Adresse); «Weiter zu …» bleibt für Tastatur und Handy.
 
 ### Nicht umgesetzt (README Kapitel 2, «Abgrenzung»)
 
-Login, Teams mit Einladungscode, «Für dich diese/nächste Woche», Handy-Version nur zum Notieren, Drag & Drop (Einplanen und Status), Team-Seite, Suche/Filter, «Weiter zu …» direkt auf den Karten im Dashboard.
+Login, Teams mit Einladungscode, «Für dich diese/nächste Woche», Handy-Version nur zum Notieren, Drag & Drop zum Einplanen auf einen Tag, Team-Seite, Suche/Filter, «Weiter zu …» direkt auf den Karten im Dashboard.
 
 ## Befehle
 

@@ -1,7 +1,7 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { allePosts, postLaden, postSpeichern, statusSetzen } from '#lib/server/posts.js';
 import { leseFormular, pruefePost } from '#lib/server/pruefung.js';
-import { AKTUELLE_PERSON, STATUS_EINPLANEN, vorherigerStatus } from '#lib/config.js';
+import { AKTUELLE_PERSON, STATUS_EINGEPLANT, STATUS_EINPLANEN } from '#lib/config.js';
 import { toastAusAdresse } from '#lib/toast.js';
 import {
 	gruss,
@@ -122,6 +122,7 @@ export const actions = {
 		const id = String(formData.get('id') ?? '');
 		const art = String(formData.get('art') ?? '');
 		const erwartet = String(formData.get('status') ?? '');
+		const vorher = String(formData.get('vorher') ?? '');
 		const zurueck = String(formData.get('zurueck') ?? '/');
 
 		// Nur Adressen innerhalb der App (verhindert Weiterleitungen auf fremde Seiten)
@@ -144,12 +145,10 @@ export const actions = {
 						plattform: ''
 					});
 					meldung = 'zurueck-idee';
-				} else if (art === 'status') {
-					const vorher = vorherigerStatus(post.status);
-					if (vorher) {
-						await statusSetzen(id, vorher.id);
-						meldung = 'zurueck-status';
-					}
+				} else if (art === 'status' && vorher !== post.status && STATUS_EINGEPLANT.some((s) => s.id === vorher)) {
+					// Zurück auf den Status vor «Weiter zu …» bzw. vor dem Ziehen (nie zurück zur Idee)
+					await statusSetzen(id, vorher);
+					meldung = 'zurueck-status';
 				}
 			}
 		} catch (err) {

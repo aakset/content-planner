@@ -7,9 +7,24 @@
 	/**
 	 * Karte für einen eingeplanten Post im Board. Der farbige Streifen links zeigt die Plattform.
 	 * Ein Klick auf den oberen Teil öffnet die Bearbeiten-Seite, darunter steht «Weiter zu …».
-	 * @type {{ post: import('#lib/server/posts.js').Post }}
+	 * Die Karte lässt sich in eine andere Spalte ziehen; `ziehen` meldet Anfang (Post) und Ende (null).
+	 * @type {{ post: import('#lib/server/posts.js').Post, ziehen?: (post: import('#lib/server/posts.js').Post | null) => void }}
 	 */
-	let { post } = $props();
+	let { post, ziehen } = $props();
+
+	let gezogen = $state(false);
+
+	/** @param {DragEvent} event */
+	function start(event) {
+		event.dataTransfer?.setData('text/plain', post.id);
+		gezogen = true;
+		ziehen?.(post);
+	}
+
+	function ende() {
+		gezogen = false;
+		ziehen?.(null);
+	}
 
 	const plattform = $derived(PLATTFORMEN.find((p) => p.id === post.plattform));
 	const person = $derived(findePerson(post.zustaendig));
@@ -21,6 +36,10 @@
 	class:instagram={post.plattform === 'instagram'}
 	class:tiktok={post.plattform === 'tiktok'}
 	class:veroeffentlicht={post.status === 'veroeffentlicht'}
+	class:gezogen
+	draggable="true"
+	ondragstart={start}
+	ondragend={ende}
 >
 	<!-- Link und Knopf getrennt: ein Knopf darf nicht in einem Link stehen -->
 	<a class="link" href="/posts/{post.id}">
@@ -61,6 +80,15 @@
 
 	.tiktok {
 		border-left-color: var(--c-tiktok);
+	}
+
+	.karte[draggable='true'] {
+		cursor: grab;
+	}
+
+	/* Während des Ziehens blasser */
+	.gezogen {
+		opacity: 0.4;
 	}
 
 	/* Veröffentlichte Posts blasser, wie im Mockup */

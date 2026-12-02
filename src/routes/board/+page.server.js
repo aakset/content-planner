@@ -1,7 +1,7 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { allePosts, postLaden, statusSetzen } from '#lib/server/posts.js';
 import { pruefePost } from '#lib/server/pruefung.js';
-import { naechsterStatus, STATUS } from '#lib/config.js';
+import { naechsterStatus, STATUS, STATUS_EINGEPLANT } from '#lib/config.js';
 import { toastAusAdresse } from '#lib/toast.js';
 
 const STATUS_FEHLER = 'Der Status konnte nicht geändert werden. Versuch es nochmals.';
@@ -60,6 +60,44 @@ export const actions = {
 			return fail(500, { fehler: STATUS_FEHLER });
 		}
 
-		redirect(303, `/board?meldung=status-${naechster.id}&id=${id}`);
+		redirect(303, `/board?meldung=status-${naechster.id}&id=${id}&vorher=${post.status}`);
+	},
+
+	// Karte per Drag & Drop in eine andere Spalte gezogen (In Arbeit, Geplant, Veröffentlicht)
+	status: async ({ request }) => {
+		const formData = await request.formData();
+		const id = String(formData.get('id') ?? '');
+		const ziel = String(formData.get('status') ?? '');
+
+		let post;
+		try {
+			post = await postLaden(id);
+		} catch (err) {
+			console.error('Post laden fehlgeschlagen:', err);
+			return fail(500, { fehler: STATUS_FEHLER });
+		}
+
+		// Nur zwischen den Spalten eingeplanter Posts; Ideen werden über «Einplanen» eingeplant
+		const erlaubt = (/** @type {string} */ status) => STATUS_EINGEPLANT.some((s) => s.id === status);
+		if (!post || !erlaubt(post.status) || !erlaubt(ziel)) {
+			return fail(400, { fehler: STATUS_FEHLER });
+		}
+		if (post.status === ziel) {
+			redirect(303, '/board'); // in dieselbe Spalte gezogen: nichts zu tun
+		}
+
+		const fehler = pruefePost({ ...post, status: ziel });
+		if (Object.keys(fehler).length > 0) {
+			return fail(400, { fehler: STATUS_FEHLER });
+		}
+
+		try {
+			await statusSetzen(id, ziel);
+		} catch (err) {
+			console.error('Status ändern fehlgeschlagen:', err);
+			return fail(500, { fehler: STATUS_FEHLER });
+		}
+
+		redirect(303, `/board?meldung=status-${ziel}&id=${id}&vorher=${post.status}`);
 	}
 };

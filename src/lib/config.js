@@ -57,15 +57,8 @@ export function naechsterStatus(status) {
 	return index === -1 ? undefined : STATUS[index + 1];
 }
 
-/**
- * Die Stufe davor für «Rückgängig» nach «Weiter zu …»: Veröffentlicht → Geplant → In Arbeit.
- * Zurück zur Idee geht es nur über «Rückgängig» nach dem Einplanen.
- * @param {string} status
- */
-export function vorherigerStatus(status) {
-	const index = STATUS.findIndex((s) => s.id === status);
-	return index > 1 ? STATUS[index - 1] : undefined;
-}
+/** Status eingeplanter Posts: zwischen diesen Spalten lassen sich Karten im Board ziehen. */
+export const STATUS_EINGEPLANT = STATUS.filter((s) => s.id !== 'idee');
 
 /** Status, die beim Einplanen im Dashboard wählbar sind (wie im Mockup). */
 export const STATUS_EINPLANEN = STATUS.filter((s) => s.id === 'in_arbeit' || s.id === 'geplant');

@@ -82,7 +82,7 @@ export const actions = {
 			return fail(500, { werte, fehler });
 		}
 
-		redirect(303, `/board?meldung=status-${naechster.id}&id=${params.id}`);
+		redirect(303, `/board?meldung=status-${naechster.id}&id=${params.id}&vorher=${post.status}`);
 	},
 
 	// Knopf «Löschen» (die Rückfrage passiert vorher im Browser)

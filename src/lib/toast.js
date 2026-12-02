@@ -2,14 +2,14 @@
 // Nach einer Aktion leitet der Server auf eine Adresse wie /board?meldung=status-geplant&id=… weiter.
 // Daraus entsteht hier der Toast, bei Bedarf mit «Rückgängig».
 
-import { STATUS, vorherigerStatus } from '#lib/config.js';
+import { STATUS, STATUS_EINGEPLANT } from '#lib/config.js';
 import { kurzDatum } from '#lib/datum.js';
 
 /**
  * @typedef {object} Toast
  * @property {string} text
  * @property {'erfolg' | 'fehler'} art
- * @property {{ id: string, art: 'einplanen' | 'status', status: string }} [rueckgaengig]
+ * @property {{ id: string, art: 'einplanen' | 'status', status: string, vorher?: string }} [rueckgaengig]
  *   Angaben für den Knopf «Rückgängig» (fehlt, wenn es nichts rückgängig zu machen gibt)
  */
 
@@ -49,13 +49,14 @@ export function toastAusAdresse(url, posts) {
 		};
 	}
 
-	// «Weiter zu …»: meldung=status-geplant bzw. status-veroeffentlicht
+	// «Weiter zu …» oder Ziehen im Board: meldung=status-geplant&id=…&vorher=in_arbeit
 	const neuerStatus = STATUS.find((s) => meldung === `status-${s.id}`);
 	if (neuerStatus) {
 		const toast = { text: `Status geändert: ${neuerStatus.name}.`, art: /** @type {const} */ ('erfolg') };
-		// Rückgängig nur anbieten, solange der Post noch auf diesem Status steht
-		if (post && post.status === neuerStatus.id && vorherigerStatus(post.status)) {
-			return { ...toast, rueckgaengig: { id: post.id, art: 'status', status: post.status } };
+		const vorher = url.searchParams.get('vorher') ?? '';
+		// Rückgängig nur anbieten, solange der Post noch auf dem neuen Status steht
+		if (post && post.status === neuerStatus.id && vorher !== post.status && STATUS_EINGEPLANT.some((s) => s.id === vorher)) {
+			return { ...toast, rueckgaengig: { id: post.id, art: 'status', status: post.status, vorher } };
 		}
 		return toast;
 	}

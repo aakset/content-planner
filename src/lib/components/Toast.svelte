@@ -14,6 +14,7 @@
 		const url = new URL(page.url.href);
 		url.searchParams.delete('meldung');
 		url.searchParams.delete('id');
+		url.searchParams.delete('vorher');
 		return url.pathname + url.search;
 	});
 </script>
@@ -27,6 +28,7 @@
 			<input type="hidden" name="id" value={toast.rueckgaengig.id} />
 			<input type="hidden" name="art" value={toast.rueckgaengig.art} />
 			<input type="hidden" name="status" value={toast.rueckgaengig.status} />
+			<input type="hidden" name="vorher" value={toast.rueckgaengig.vorher ?? ''} />
 			<input type="hidden" name="zurueck" value={ohneMeldung} />
 			<button class="rueckgaengig" type="submit">Rückgängig</button>
 		</form>
