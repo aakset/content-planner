@@ -26,6 +26,7 @@ Prototyp für das Modul **Prototyping (ZHAW)**, Autor: Aakash Sethi.
 - Jede Post-Abfrage enthält die `teamId` des angemeldeten Kontos (`imTeam(locals)` in `konten.js`).
 - Netlify: `netlify.toml` (Build-Befehl, Ausgabeordner `build`, Node 24)
 - Live-URL: https://contentplannnner.netlify.app (deployt automatisch bei jedem Push auf `main`). Öffentlich ohne Netlify-Login (Schutz am 01.12.2026 ausgeschaltet).
+- **Netlify-Credits aufgebraucht (Stand 08.12.2026, wieder ab 28.12.2026):** Live läuft noch die Version von AP9. Gearbeitet wird auf dem Branch `dev`; `main` wird erst nach Aakashs OK gemergt, wenn Netlify wieder baut (jeder Push auf `main` verbraucht Credits). Keine Pull Requests öffnen (Deploy Previews kosten ebenfalls). Getestet wird bis dahin lokal (`npm run dev`).
 - Paketmanager: npm
 - Import-Alias: `#lib` bzw. `#lib/*` (in `package.json` unter `imports` definiert)
 
@@ -113,7 +114,7 @@ Passwort vergessen, E-Mail bestätigen, Team wechseln/verlassen, mehrere Teams p
 2. **Fragen statt raten:** Bei Design, Datenmodell, Umfang, sichtbaren Texten und neuen Bibliotheken fragt der Agent nach, mit 2 bis 3 Optionen und einer Empfehlung. Kleine technische Details entscheidet der Agent selbst und hält sie in `docs/ki-einsatz.md` fest.
 3. **Arbeitspakete:** Jedes Arbeitspaket beginnt mit einem kurzen Plan, den Aakash freigibt, bevor Code geschrieben wird. Freigegebene Pläne liegen in `docs/plans/APx-name.md`.
 4. **Prüfen:** Nach jedem Schritt `npm run check` (= sync + `svelte-check`) und `npm run build`. Am Ende jedes Arbeitspakets höchstens 3 Dinge nennen, die Aakash im Browser testen soll, und auf sein OK warten.
-5. **Git:** Nach jedem funktionierenden Schritt committen und pushen. Kleine Commits mit kurzen deutschen Nachrichten, die sagen, was sich geändert hat. Ab AP8 verweist jede Commit-Nachricht auf das passende GitHub-Issue («… (#Nummer)»); Issues und Meilensteine mit `gh` pflegen, ein Issue erst nach Aakashs OK schliessen.
+5. **Git:** Nach jedem funktionierenden Schritt committen und pushen (bis Netlify wieder läuft: nur auf `dev`, siehe «Stack»). Kleine Commits mit kurzen deutschen Nachrichten, die sagen, was sich geändert hat. Ab AP8 verweist jede Commit-Nachricht auf das passende GitHub-Issue («… (#Nummer)»); Issues und Meilensteine mit `gh` pflegen, ein Issue erst nach Aakashs OK schliessen.
 6. **Sicherheit:** `.env` nie lesen, ändern oder ausgeben (auch `.env.example` nicht), keine Zugangsdaten in Dateien. Testkonten der KI haben E-Mail-Adressen auf `@test.invalid` (entfernt `npm run testdaten`); das Passwort der Demo-Konten kennt die KI nicht. `.claude/settings.json` verbietet `Read(./.env)` und `Read(./.env.*)`. Datenbankzugriffe nur in `src/lib/server/`.
 7. **Code:** Form Actions mit serverseitiger Prüfung und verständlichen Fehler- und Erfolgsmeldungen. Texte in der App auf Deutsch (Schweiz, «ss» statt «ß»), Du-Form. Einfach halten, sodass Aakash den Code erklären kann.
 
