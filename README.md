@@ -11,7 +11,7 @@
 | Getestete Version | _[TODO Aakash: Link auf das separate Deployment der getesteten Version; Commit/Tag]_ |
 | Testzugänge | Demo-Team «TV Musterhausen» mit vier Testkonten (Lea Mustermann als Admin, Tim, Sara, Oli), z. B. `lea@musterhausen.test`. Das Passwort steht bewusst nicht im öffentlichen Repository; es wird bei der Abgabe auf Moodle mitgeliefert. Alternativ ein eigenes Konto registrieren und ein Team erstellen. |
 | Figma / Referenz-Mockup | [Figma-Prototyp (klickbar)](https://www.figma.com/proto/tQ42FcbI6El99cKelcj09L/Content-Planer-Mockup?node-id=1-7&p=f&viewport=-211%2C239%2C0.1&t=KktlcfWTkZNC5a1k-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A3&page-id=0%3A1) · PDF-Export: [Content-Planer Mockup.pdf](Content-Planer%20Mockup.pdf) |
-| Weitere Artefakte [Optional] | Skizzieren (Proto-Personas, Crazy 8s, Skizzen, User Journey Map): [docs/artefakte/skizzieren.pdf](docs/artefakte/skizzieren.pdf) · UI-Prototyp Woche 10 (Workflows, Designentscheide): [docs/artefakte/ui-prototyp-woche10.pdf](docs/artefakte/ui-prototyp-woche10.pdf) · Projektboard: [Issues](https://github.com/aakset/content-planner/issues) und [Meilensteine](https://github.com/aakset/content-planner/milestones) · Arbeitspaket-Pläne: [docs/plans/](docs/plans/) · KI-Protokoll: [docs/ki-einsatz.md](docs/ki-einsatz.md) |
+| Weitere Artefakte [Optional] | Skizzieren (Proto-Personas, Crazy 8s, Skizzen, User Journey Map): [docs/artefakte/skizzieren.pdf](docs/artefakte/skizzieren.pdf) · UI-Prototyp Woche 10 (Workflows, Designentscheide): [docs/artefakte/ui-prototyp-woche10.pdf](docs/artefakte/ui-prototyp-woche10.pdf) · Projektboard: [Issues](https://github.com/aakset/content-planner/issues) und [Meilensteine](https://github.com/aakset/content-planner/milestones) · User Stories: [docs/user-stories.md](docs/user-stories.md) · Arbeitspaket-Pläne: [docs/plans/](docs/plans/) · KI-Protokoll: [docs/ki-einsatz.md](docs/ki-einsatz.md) |
 
 > **Zugriff:** Stellt sicher, dass alle Dozierenden auf das Repository, die App und die verlinkten Artefakte zugreifen können.
 
@@ -65,12 +65,13 @@ Beschreibt die Lösungsidee.
   - Der Status wird nachgeführt, wenn das Weiterschalten nur einen Klick braucht.
 
   Diese Annahmen werden in der Evaluation geprüft ([Kap. 3.5](#35-validate)).
-- **Abgrenzung [Optional]:** Der Prototyp deckt den Hauptworkflow ab: Idee notieren → einplanen (Datum, Uhrzeit, zuständige Person, Plattform) → in der Wochenansicht sehen → Status bis «Veröffentlicht» weiterschalten. Nicht umgesetzt sind (Stand 02.12.2026):
+- **Abgrenzung [Optional]:** Der Prototyp deckt den Hauptworkflow ab: Idee notieren → einplanen (Datum, Uhrzeit, zuständige Person, Plattform) → in der Wochenansicht sehen → Status bis «Veröffentlicht» weiterschalten. Nicht umgesetzt sind (Stand 08.12.2026; die nicht umgesetzten User Stories stehen in [docs/user-stories.md](docs/user-stories.md)):
   - **Rund ums Konto:** Passwort vergessen, E-Mail-Adresse bestätigen, Team wechseln oder verlassen, Mitglieder entfernen, mehrere Teams pro Person.
   - **Handy-Version nur zum Notieren** (Quick-Note aus den Skizzen). Der Prototyp passt sich schmalen Bildschirmen an, eine eigene Handy-Ansicht gibt es nicht.
   - **Kalender mit Drag & Drop** (Crazy 8s): Ideen per Ziehen auf einen Tag einplanen. Umgesetzt ist Drag & Drop nur für den Status im Board ([Kap. 4.1.2](#412-karten-im-board-per-drag--drop-verschieben)).
   - **«Für dich diese/nächste Woche»** (Mockup S. 3–5): eine persönliche Übersicht der eigenen Aufgaben.
-  - **Team-Seite**, Suche und Filter.
+  - **Hinweise aus der User Journey Map:** Warnung, wenn ein Tag schon belegt ist (US-14), und vergangene Posts ohne «Veröffentlicht» hervorheben (US-21).
+  - Suche und Filter.
   - **«Weiter zu …» direkt auf den Karten im Dashboard** (heute im Board und auf der Bearbeiten-Seite).
   - Tatsächliches Veröffentlichen auf Instagram oder TikTok: Der Planer verfolgt nur den Status.
 
@@ -236,7 +237,7 @@ Beschreibt die Gestaltung und Interaktion.
 #### 3.4.2. Umsetzung (Technik)
 Fasst die technische Realisierung zusammen.
 - **Technologie-Stack:** SvelteKit 3 (verbindliche Vorgabe) mit Svelte 5 (Runes-Modus), JavaScript mit JSDoc-Typen (`strict`), MongoDB Atlas über den offiziellen Treiber `mongodb`, Deployment mit `@sveltejs/adapter-netlify`. Eigenes CSS (globale CSS-Variablen in [src/app.css](src/app.css) und scoped Styles in den Komponenten), keine UI-Bibliothek.
-- **Tooling:** Visual Studio Code (Code lesen und prüfen; ab 02.12.2026 mit der Erweiterung Claude Code) _[TODO Aakash: weitere VS-Code-Erweiterungen ergänzen, z. B. Svelte for VS Code]_, Figma (Mockup), draw.io (Flowcharts), npm, Git/GitHub, Netlify (automatisches Deployment bei jedem Push auf `main`), MongoDB Atlas. Prüfung mit `npm run check` (`svelte-kit sync` + `svelte-check`) und `npm run build`. Zum Einsatz von KI siehe [Kapitel 6](#6-ki-deklaration).
+- **Tooling:** Visual Studio Code (Code lesen und prüfen; ab 02.12.2026 mit der Erweiterung Claude Code) _[TODO Aakash: weitere VS-Code-Erweiterungen ergänzen, z. B. Svelte for VS Code]_, Figma (Mockup), draw.io (Flowcharts), npm, Git/GitHub, Netlify (automatisches Deployment bei jedem Push auf `main`), MongoDB Atlas. Prüfung mit `npm run check` (`svelte-kit sync` + `svelte-check`), `npm test` (Vitest, 64 Unit-Tests) und `npm run build`. Zum Einsatz von KI siehe [Kapitel 6](#6-ki-deklaration).
 - **Vorgehen bei der Implementierung:** Die Umsetzung war in sieben Arbeitspakete aufgeteilt: AP1 Deployment & DB · AP2 Layout & Design · AP3 Idee notieren + Ideen-Board · AP4 Einplanen/Bearbeiten · AP5 Wochenansicht · AP6 Status weiterschalten · AP7 Abschluss. Jedes Paket begann mit einem kurzen Plan (Ziel, Schritte, sichtbare Texte, Browser-Test), den ich freigegeben habe; die Pläne liegen in [docs/plans/](docs/plans/). Umgesetzt hat der KI-Agent Claude Code, nach jedem Schritt mit Typ-Prüfung und Build, danach Commit und Push. Am Ende jedes Pakets habe ich höchstens drei konkrete Tests im Browser (meist auf Netlify) gemacht; erst nach bestandenem Test ging es weiter. Details zur Aufgabenteilung mit der KI in [Kapitel 6](#6-ki-deklaration).
 - **Struktur & Komponenten:**
 
@@ -402,6 +403,34 @@ _[TODO Aakash: Entwurf prüfen und entscheiden, ob du dafür Punkte beanspruchst
 - **Nachweise:** Ein Screenshot ist hier nicht aussagekräftig, weil es sich um Konfigurations- und Textdateien handelt. Nachweise sind die Dateien selbst ([AGENTS.md](AGENTS.md), [.claude/settings.json](.claude/settings.json), [docs/plans/](docs/plans/), [docs/ki-einsatz.md](docs/ki-einsatz.md)) und die Git-Historie (je Arbeitspaket ein Commit «Plan für APx gespeichert» vor den Code-Commits).
 - **Bezug zur Evaluation:** Nein.
 
+#### 4.2.2 Automatisierte Tests mit Vitest
+_[TODO Aakash: Eintrag prüfen]_
+- **Beschreibung & Nutzen:** Die Logik, in der sich Fehler am leichtesten verstecken, ist mit 64 automatisierten Unit-Tests abgesichert, die mit einem Befehl (`npm test`) in unter einer Sekunde laufen: Datumsrechnung in Schweizer Zeit (Wochen, Kalenderwochen inklusive Jahr mit 53 Wochen, Sommerzeit, Begrüssung an den Grenzen 11 und 18 Uhr), die serverseitige Prüfung aller Formulare (Idee, Post, Konto) mit allen Fehlermeldungen und Grenzwerten, die Texte des Toasts und wann «Rückgängig» angeboten wird, die Status-Regeln und der Passwort-Hash. Nutzen: Jede Änderung lässt sich sofort gegen das erwartete Verhalten prüfen, auch die Fälle, die man im Browser kaum nachstellen kann (Mitternacht, Jahreswechsel, Sommerzeit). Die Tests beschreiben zugleich, was die Funktionen tun sollen, und sind mit den User Stories verknüpft ([Kap. 4.2.3](#423-user-stories-mit-akzeptanzkriterien)).
+- **Abgrenzung zum Mindestumfang:** Der Unterricht verlangt Prüfen im Browser; automatisierte Tests sind nicht Teil des Mindestumfangs. Bis AP14 wurde mit Typ-Prüfung, Build und einmaligen Skripten gegen den Entwicklungsserver geprüft (siehe KI-Protokoll). Neu ist eine dauerhafte, wiederholbare Testsuite im Repository.
+- **Umsetzung:**
+  - Vitest 5 als Entwicklungs-Abhängigkeit ([package.json](https://github.com/aakset/content-planner/blob/dev/package.json), Befehl `npm test`); es wird nicht mit der App ausgeliefert.
+  - Testdateien neben dem Code: [datum.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/datum.test.js) (24 Tests), [pruefung.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/pruefung.test.js) (15), [toast.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/toast.test.js) (14), [config.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/config.test.js) (7), [passwort.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/passwort.test.js) (4).
+  - Die Tests brauchen keine Datenbank. Datenbankzugriffe, Form Actions und die Trennung der Teams sind weiterhin über Anfragen an den Entwicklungsserver geprüft (z. B. 35 Prüfungen in AP11, im KI-Protokoll).
+  - Gegenprobe: Zwei absichtlich eingebaute Fehler (Begrüssung erst ab 12 statt 11 Uhr; «Zuständig» ohne Team-Prüfung) liessen 4 Tests scheitern; danach wurde der Code zurückgesetzt.
+  - Plan: [docs/plans/AP15-tests-user-stories.md](docs/plans/AP15-tests-user-stories.md), Issue [#8](https://github.com/aakset/content-planner/issues/8).
+- **Nachweise:** Ein Screenshot ist hier wenig aussagekräftig; Nachweis ist die Ausgabe von `npm test` und der Code der Tests (Links oben):
+
+  ```
+  RUN  v5.1.2
+  Test Files  5 passed (5)
+       Tests  64 passed (64)
+  ```
+  _[TODO Aakash: optional Screenshot der Testausgabe im Terminal von VS Code einfügen]_
+- **Bezug zur Evaluation:** Nein.
+
+#### 4.2.3 User Stories mit Akzeptanzkriterien
+_[TODO Aakash: Eintrag prüfen]_
+- **Beschreibung & Nutzen:** Die Anforderungen sind als 21 User Stories in fünf Epics festgehalten (Konto und Team, Ideen sammeln, Einplanen, Wochenübersicht, Status verfolgen), abgeleitet aus den Proto-Personas und der User Journey Map. Jede Story hat prüfbare Akzeptanzkriterien (Gegeben / Wenn / Dann), eine Priorität nach MoSCoW und einen Stand mit Rückverfolgung zu Arbeitspaket, Issue, Codestelle und Test. Nutzen: Man sieht auf einen Blick, welche Bedürfnisse von Lea und Oliver umgesetzt sind (alle 9 *Must*-Stories), welche bewusst fehlen (4 *Could*-Stories, 1 teilweise) und wo jede Anforderung im Code steht und wie sie geprüft ist. Die Stories sind die Grundlage für die Aufgaben der Evaluation.
+- **Abgrenzung zum Mindestumfang:** Im Unterricht verlangt sind Personas, Skizzen, User Journey Map und Mockup. User Stories mit Akzeptanzkriterien, MoSCoW-Priorisierung und Rückverfolgbarkeit sind eine zusätzliche Methode aus dem Requirements Engineering.
+- **Umsetzung:** [docs/user-stories.md](docs/user-stories.md): Methode, Übersichtstabelle, dann die Stories pro Epic. Die Stories wurden in AP15 nachträglich formuliert (aus Personas, User Journey Map, Mockup und den freigegebenen Entscheidungen der Arbeitspakete); vorher stand die Planung in den Arbeitspaket-Plänen. Jede Story verweist auf Code und Tests, die Akzeptanzkriterien nennen die genauen Meldungen der App. Nicht umgesetzte Stories verweisen auf die Abgrenzung in Kap. 2.
+- **Nachweise:** Ein Screenshot ist bei einem Textdokument nicht aussagekräftig; Nachweis ist [docs/user-stories.md](docs/user-stories.md) mit den Links auf Code und Tests (z. B. US-05 «Nur die Daten des eigenen Teams sehen» → [posts.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/posts.js) und der Test «zuständig kann nur ein Mitglied des eigenen Teams sein» in [pruefung.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/pruefung.test.js)).
+- **Bezug zur Evaluation:** Nein (die Stories liefern umgekehrt die Aufgaben für die Evaluation).
+
 ## 5. Projektorganisation [Optional]
 
 > **Hinweis:** Verbesserungen der Projektorganisation, für die Erweiterungspunkte beansprucht werden, müssen nach dem Schema in Kap. 4.2 dokumentiert werden. Verweist dort bei Bedarf auf die Beschreibung in diesem Kapitel, um Wiederholungen zu vermeiden.
@@ -432,6 +461,7 @@ _[TODO Aakash: Entwurf der KI prüfen und in deinen eigenen Worten bestätigen o
   - Werkzeuge des Agenten: Terminal (npm, git, curl, GitHub CLI `gh` für Issues und Meilensteine), Browser-Fenster der Desktop-App für Klicktests und Bildschirmfotos, Chrome im Headless-Modus für die Screenshots.
 - **Prüfung & Überarbeitung:**
   - Automatisch nach jedem Schritt: `svelte-check` (Typen) und Produktions-Build.
+  - Automatisierte Unit-Tests (seit AP15): `npm test` führt 64 Tests für Datumsrechnung, Prüfregeln, Toast, Status und Passwort-Hash aus ([Kap. 4.2.2](#422-automatisierte-tests-mit-vitest)).
   - Tests durch den Agenten: alle Fehlerfälle der Formulare, Speichern, Löschen, ungültige IDs, Handybreite; für die Datums- und Wochenfunktionen 20 Einzeltests mit Grenzfällen (Jahreswechsel, Woche 53, Sommerzeit). Diese Tests fanden einen Fehler in der Begrüssung, bevor er sichtbar wurde.
   - Meine Abnahme: konkrete Browser-Tests pro Paket, meist auf Netlify. Der Agent hat danach in der Datenbank nachgesehen, ob die Tests Spuren hinterlassen haben, und zweimal nachgefragt, als das nicht der Fall war.
   - Fehler, die passiert sind, stehen offen im [Protokoll](docs/ki-einsatz.md#nicht-gut-gelaufen--korrigiert), z. B.: AP1 wurde zu früh als bestanden eingetragen; ein Testskript hat eine Test-Idee von mir überschrieben; ein Plan nahm eine veraltete SvelteKit-Schnittstelle an (vom Agenten beim Umsetzen im installierten Paket nachgeprüft und korrigiert).

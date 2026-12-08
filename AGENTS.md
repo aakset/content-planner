@@ -65,6 +65,7 @@ static/              Dateien, die 1:1 ausgeliefert werden
 netlify.toml         Build-Einstellungen für Netlify
 docs/
   ki-einsatz.md      Protokoll des KI-Einsatzes (nach jedem Arbeitspaket)
+  user-stories.md    21 User Stories mit Akzeptanzkriterien, MoSCoW, Rückverfolgung zu Code und Tests
   plans/             freigegebene Arbeitspaket-Pläne (APx-name.md)
   screenshots/       Bildschirmfotos für die README (Headless-Chrome, 1440 px breit)
   artefakte/         Abgaben von Aakash (skizzieren.pdf, ui-prototyp-woche10.pdf) und Bilder daraus, Mockup-Seiten als PNG
@@ -94,10 +95,12 @@ Ordner, die es noch nicht gibt, entstehen mit dem ersten Arbeitspaket, das sie b
 - **AP9 (02.12.2026):** Einplanen als Panel im Dashboard an Stelle der Ideen-Ablage (auch aus dem Board), Platzhalter «Post landet hier», im Panel nur In Arbeit/Geplant; alle Erfolgsmeldungen als Toast unten (bleibt bis Schliessen), «Rückgängig» nach Einplanen und «Weiter zu …».
 - **AP10 (02.12.2026, Wunsch von Aakash):** Post-Karten im Board per Drag & Drop zwischen In Arbeit, Geplant und Veröffentlicht, in alle Richtungen; «Rückgängig» auf den genauen Status vorher (`&vorher=` in der Adresse); «Weiter zu …» bleibt für Tastatur und Handy.
 - **AP11 (02.12.2026):** Login und Teams mit Einladungscode; Rollen Admin (sieht Code) und Mitglied; ein Team pro Person; Demo-Team mit vier Testkonten, Passwort nur in `.env` (`TESTDATEN_PASSWORT`), bei der Abgabe auf Moodle angeben. «Invite-Code» heisst in der App «Einladungscode».
+- **Netlify-Pause (08.12.2026):** Arbeit auf `dev` bis 28.12.; Evaluation lokal auf Aakashs Laptop, getesteter Stand mit Git-Tag, danach separat deployt.
+- **AP15 (08.12.2026):** Zusätzliche Methoden: Unit-Tests mit Vitest (`npm test`) und User Stories mit Akzeptanzkriterien.
 
 ### Nicht umgesetzt (README Kapitel 2, «Abgrenzung»)
 
-Passwort vergessen, E-Mail bestätigen, Team wechseln/verlassen, mehrere Teams pro Person, «Für dich diese/nächste Woche», Handy-Version nur zum Notieren, Drag & Drop zum Einplanen auf einen Tag, Team-Seite, Suche/Filter, «Weiter zu …» direkt auf den Karten im Dashboard.
+Passwort vergessen, E-Mail bestätigen, Team wechseln/verlassen, mehrere Teams pro Person, «Für dich diese/nächste Woche», Handy-Version nur zum Notieren, Drag & Drop zum Einplanen auf einen Tag, Hinweis bei belegtem Tag, vergessene Posts hervorheben, Suche/Filter, «Weiter zu …» direkt auf den Karten im Dashboard.
 
 ## Befehle
 
@@ -105,7 +108,9 @@ Passwort vergessen, E-Mail bestätigen, Team wechseln/verlassen, mehrere Teams p
 | --- | --- |
 | `npm run dev` | Entwicklungsserver |
 | `npm run check` | `svelte-kit sync` + `svelte-check` (Typ- und Svelte-Prüfung). Nicht nur `npx svelte-check`: ohne vorheriges sync fehlen die generierten Typen |
+| `npm test` | Unit-Tests mit Vitest (`src/**/*.test.js`, ohne Datenbank) |
 | `npm run build` | Produktions-Build (muss vor jedem Commit laufen) |
+| `npm run testdaten` | Demo-Team und Beispielposts neu anlegen (braucht `.env`, führt Aakash aus) |
 | `npm run preview` | Build lokal ansehen |
 
 ## Arbeitsregeln
@@ -113,7 +118,7 @@ Passwort vergessen, E-Mail bestätigen, Team wechseln/verlassen, mehrere Teams p
 1. **Selbständig:** Setup, Installationen, Code, Prüfungen, Commits und Pushes macht der Agent selbst. Was nur Aakash tun kann (DB_URI in `.env` eintragen, Netlify einrichten, Atlas freigeben), gibt der Agent als kurze Schritt-für-Schritt-Anleitung.
 2. **Fragen statt raten:** Bei Design, Datenmodell, Umfang, sichtbaren Texten und neuen Bibliotheken fragt der Agent nach, mit 2 bis 3 Optionen und einer Empfehlung. Kleine technische Details entscheidet der Agent selbst und hält sie in `docs/ki-einsatz.md` fest.
 3. **Arbeitspakete:** Jedes Arbeitspaket beginnt mit einem kurzen Plan, den Aakash freigibt, bevor Code geschrieben wird. Freigegebene Pläne liegen in `docs/plans/APx-name.md`.
-4. **Prüfen:** Nach jedem Schritt `npm run check` (= sync + `svelte-check`) und `npm run build`. Am Ende jedes Arbeitspakets höchstens 3 Dinge nennen, die Aakash im Browser testen soll, und auf sein OK warten.
+4. **Prüfen:** Nach jedem Schritt `npm run check` (= sync + `svelte-check`), `npm test` und `npm run build`. Neue Logik ausserhalb der Datenbank bekommt Unit-Tests; User Stories in `docs/user-stories.md` nachführen. Am Ende jedes Arbeitspakets höchstens 3 Dinge nennen, die Aakash im Browser testen soll, und auf sein OK warten.
 5. **Git:** Nach jedem funktionierenden Schritt committen und pushen (bis Netlify wieder läuft: nur auf `dev`, siehe «Stack»). Kleine Commits mit kurzen deutschen Nachrichten, die sagen, was sich geändert hat. Ab AP8 verweist jede Commit-Nachricht auf das passende GitHub-Issue («… (#Nummer)»); Issues und Meilensteine mit `gh` pflegen, ein Issue erst nach Aakashs OK schliessen.
 6. **Sicherheit:** `.env` nie lesen, ändern oder ausgeben (auch `.env.example` nicht), keine Zugangsdaten in Dateien. Testkonten der KI haben E-Mail-Adressen auf `@test.invalid` (entfernt `npm run testdaten`); das Passwort der Demo-Konten kennt die KI nicht. `.claude/settings.json` verbietet `Read(./.env)` und `Read(./.env.*)`. Datenbankzugriffe nur in `src/lib/server/`.
 7. **Code:** Form Actions mit serverseitiger Prüfung und verständlichen Fehler- und Erfolgsmeldungen. Texte in der App auf Deutsch (Schweiz, «ss» statt «ß»), Du-Form. Einfach halten, sodass Aakash den Code erklären kann.
