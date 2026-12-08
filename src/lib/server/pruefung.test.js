@@ -1,0 +1,115 @@
+// Tests für die serverseitige Prüfung der Formulare. Ausführen mit: npm test
+import { describe, expect, test } from 'vitest';
+import { leseFormular, pruefeIdee, pruefeKonto, pruefePost } from './pruefung.js';
+
+/** Ein gültiger eingeplanter Post; einzelne Felder werden pro Test überschrieben. */
+const gueltig = {
+	titel: 'Chlausturnier: Anmeldung offen',
+	kategorie: 'Event',
+	notiz: '',
+	status: 'geplant',
+	datum: '2026-12-04',
+	uhrzeit: '17:00',
+	zustaendig: 'lea',
+	plattform: 'instagram'
+};
+/** IDs der Team-Mitglieder */
+const team = ['lea', 'tim'];
+
+describe('leseFormular', () => {
+	test('entfernt Leerzeichen, fehlende Felder werden leer', () => {
+		const formData = new FormData();
+		formData.set('titel', '  Neue Idee  ');
+		formData.set('kategorie', 'Fun');
+		expect(leseFormular(formData)).toEqual({
+			titel: 'Neue Idee',
+			kategorie: 'Fun',
+			notiz: '',
+			status: '',
+			datum: '',
+			uhrzeit: '',
+			zustaendig: '',
+			plattform: ''
+		});
+	});
+});
+
+describe('pruefeIdee', () => {
+	test('gültige Idee: keine Fehler', () => {
+		expect(pruefeIdee({ ...gueltig, status: 'idee' })).toEqual({});
+	});
+	test('leerer Titel, unbekannte Kategorie, zu lange Notiz', () => {
+		expect(pruefeIdee({ ...gueltig, titel: '', kategorie: 'Sonstiges', notiz: 'x'.repeat(501) })).toEqual({
+			titel: 'Gib einen Titel ein.',
+			kategorie: 'Wähle eine Kategorie.',
+			notiz: 'Die Notiz darf höchstens 500 Zeichen lang sein.'
+		});
+	});
+	test('Grenzen: 100 Zeichen Titel und 500 Zeichen Notiz sind erlaubt', () => {
+		expect(pruefeIdee({ ...gueltig, titel: 'x'.repeat(100), notiz: 'x'.repeat(500) })).toEqual({});
+		expect(pruefeIdee({ ...gueltig, titel: 'x'.repeat(101) }).titel).toBe(
+			'Der Titel darf höchstens 100 Zeichen lang sein.'
+		);
+	});
+});
+
+describe('pruefePost', () => {
+	test('gültiger Post: keine Fehler', () => {
+		expect(pruefePost(gueltig, team)).toEqual({});
+	});
+	test('Idee: Datum, Uhrzeit, Zuständig und Plattform dürfen fehlen', () => {
+		const idee = { ...gueltig, status: 'idee', datum: '', uhrzeit: '', zustaendig: '', plattform: '' };
+		expect(pruefePost(idee, team)).toEqual({});
+	});
+	test('ab «In Arbeit» sind die vier Felder Pflicht', () => {
+		const leer = { ...gueltig, status: 'in_arbeit', datum: '', uhrzeit: '', zustaendig: '', plattform: '' };
+		expect(pruefePost(leer, team)).toEqual({
+			datum: 'Wähle ein Datum.',
+			uhrzeit: 'Wähle eine Uhrzeit.',
+			zustaendig: 'Wähle, wer zuständig ist.',
+			plattform: 'Wähle eine Plattform.'
+		});
+	});
+	test('auch bei Ideen werden ausgefüllte Felder geprüft', () => {
+		const fehler = pruefePost({ ...gueltig, status: 'idee', datum: '2026-02-31', uhrzeit: '25:00' }, team);
+		expect(fehler.datum).toBe('Wähle ein Datum.');
+		expect(fehler.uhrzeit).toBe('Wähle eine Uhrzeit.');
+	});
+	test('Uhrzeit nur als HH:MM', () => {
+		expect(pruefePost({ ...gueltig, uhrzeit: '9:00' }, team).uhrzeit).toBe('Wähle eine Uhrzeit.');
+		expect(pruefePost({ ...gueltig, uhrzeit: '23:59' }, team)).toEqual({});
+		expect(pruefePost({ ...gueltig, uhrzeit: '00:00' }, team)).toEqual({});
+	});
+	test('zuständig kann nur ein Mitglied des eigenen Teams sein', () => {
+		expect(pruefePost({ ...gueltig, zustaendig: 'oli' }, team).zustaendig).toBe('Wähle, wer zuständig ist.');
+	});
+	test('unbekannter Status und unbekannte Plattform', () => {
+		const fehler = pruefePost({ ...gueltig, status: 'archiviert', plattform: 'facebook' }, team);
+		expect(fehler.status).toBe('Wähle einen Status.');
+		expect(fehler.plattform).toBe('Wähle eine Plattform.');
+	});
+});
+
+describe('pruefeKonto', () => {
+	const konto = { name: 'Lea Mustermann', email: 'lea@beispiel.ch', passwort: 'geheim123' };
+	test('gültiges Konto: keine Fehler', () => {
+		expect(pruefeKonto(konto)).toEqual({});
+	});
+	test('leerer Name, ungültige E-Mail, zu kurzes Passwort', () => {
+		expect(pruefeKonto({ name: '', email: 'lea@beispiel', passwort: '1234567' })).toEqual({
+			name: 'Gib deinen Namen ein.',
+			email: 'Gib eine gültige E-Mail-Adresse ein.',
+			passwort: 'Das Passwort muss mindestens 8 Zeichen lang sein.'
+		});
+	});
+	test('Grenzen: Name 60 Zeichen, Passwort 8 Zeichen', () => {
+		expect(pruefeKonto({ ...konto, name: 'x'.repeat(60), passwort: '12345678' })).toEqual({});
+		expect(pruefeKonto({ ...konto, name: 'x'.repeat(61) }).name).toBe(
+			'Der Name darf höchstens 60 Zeichen lang sein.'
+		);
+	});
+	test('E-Mail mit Leerzeichen oder ohne @ ist ungültig', () => {
+		expect(pruefeKonto({ ...konto, email: 'lea @beispiel.ch' }).email).toBeDefined();
+		expect(pruefeKonto({ ...konto, email: 'lea.beispiel.ch' }).email).toBeDefined();
+	});
+});
