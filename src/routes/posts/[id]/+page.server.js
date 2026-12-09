@@ -1,6 +1,7 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { postLaden, postLoeschen, postSpeichern } from '#lib/server/posts.js';
-import { leseFormular, pruefePost } from '#lib/server/pruefung.js';
+import { kategorieAusFormular, leseFormular, pruefePost } from '#lib/server/pruefung.js';
+import { kategorieHinzufuegen, kategorieNamen } from '#lib/server/kategorien.js';
 import { naechsterStatus } from '#lib/config.js';
 import { imTeam, mitgliederIds } from '#lib/server/konten.js';
 
@@ -23,25 +24,35 @@ export const actions = {
 	// Formular «Post einplanen» bzw. «Änderungen speichern»
 	speichern: async ({ request, params, locals }) => {
 		const { team } = imTeam(locals);
-		const werte = leseFormular(await request.formData());
+		const formData = await request.formData();
+		const werte = leseFormular(formData);
+		const namen = kategorieNamen(team);
+		const kat = kategorieAusFormular(formData, namen);
+		werte.kategorie = kat.kategorie;
 
 		// Serverseitige Prüfung: bei Fehlern Formular mit den eingegebenen Werten wieder anzeigen
 		let personen;
+		let gespeichert;
 		try {
 			personen = await mitgliederIds(team.id);
+			gespeichert = await postLaden(params.id, team.id);
 		} catch (err) {
 			console.error('Mitglieder laden fehlgeschlagen:', err);
 			/** @type {import('#lib/server/pruefung.js').Fehler} */
 			const fehler = { allgemein: 'Der Post konnte nicht gespeichert werden. Versuch es nochmals.' };
 			return fail(500, { werte, fehler });
 		}
-		const fehler = pruefePost(werte, personen);
+		// Erlaubt: Kategorien des Teams, eine neue und die bisherige des Posts (auch wenn sie entfernt wurde)
+		const erlaubt = [...namen, ...(kat.neu ? [kat.kategorie] : []), gespeichert?.kategorie ?? ''];
+		const fehler = pruefePost(werte, personen, erlaubt);
+		if (kat.fehler) fehler.kategorie = kat.fehler;
 		if (Object.keys(fehler).length > 0) {
-			return fail(400, { werte, fehler });
+			return fail(400, { werte, neueKategorie: kat.eingetippt, fehler });
 		}
 
 		let gefunden;
 		try {
+			if (kat.neu) await kategorieHinzufuegen(team, kat.kategorie);
 			gefunden = await postSpeichern(params.id, team.id, werte);
 		} catch (err) {
 			console.error('Post speichern fehlgeschlagen:', err);
@@ -58,7 +69,11 @@ export const actions = {
 	// Knopf «Weiter zu …»: speichert alle Eingaben und setzt den Status eine Stufe weiter
 	weiter: async ({ request, params, locals }) => {
 		const { team } = imTeam(locals);
-		const werte = leseFormular(await request.formData());
+		const formData = await request.formData();
+		const werte = leseFormular(formData);
+		const namen = kategorieNamen(team);
+		const kat = kategorieAusFormular(formData, namen);
+		werte.kategorie = kat.kategorie;
 
 		// Die nächste Stufe richtet sich nach dem gespeicherten Status (davon hängt die Beschriftung ab)
 		let post;
@@ -84,12 +99,15 @@ export const actions = {
 
 		// Prüfen mit dem neuen Status. Bei Fehlern bleibt im Formular der bisherige Status gewählt.
 		const neu = { ...werte, status: naechster.id };
-		const fehler = pruefePost(neu, personen);
+		const erlaubt = [...namen, ...(kat.neu ? [kat.kategorie] : []), post.kategorie];
+		const fehler = pruefePost(neu, personen, erlaubt);
+		if (kat.fehler) fehler.kategorie = kat.fehler;
 		if (Object.keys(fehler).length > 0) {
-			return fail(400, { werte, fehler });
+			return fail(400, { werte, neueKategorie: kat.eingetippt, fehler });
 		}
 
 		try {
+			if (kat.neu) await kategorieHinzufuegen(team, kat.kategorie);
 			await postSpeichern(params.id, team.id, neu);
 		} catch (err) {
 			console.error('Post speichern fehlgeschlagen:', err);

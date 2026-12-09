@@ -1,7 +1,7 @@
 <script>
 	import { enhance } from '$app/forms';
 	import Meldung from '#lib/components/Meldung.svelte';
-	import { KATEGORIEN } from '#lib/config.js';
+	import KategorieAuswahl from '#lib/components/KategorieAuswahl.svelte';
 
 	/** @type {import('./$types').PageProps} */
 	let { form } = $props();
@@ -36,22 +36,11 @@
 	</div>
 
 	<div class="feld">
-		<label for="kategorie">Kategorie</label>
-		<select
-			id="kategorie"
-			name="kategorie"
-			value={form?.werte?.kategorie ?? ''}
-			aria-invalid={form?.fehler?.kategorie ? 'true' : undefined}
-			aria-describedby={form?.fehler?.kategorie ? 'kategorie-fehler' : undefined}
-		>
-			<option value="">–</option>
-			{#each KATEGORIEN as kategorie (kategorie)}
-				<option value={kategorie}>{kategorie}</option>
-			{/each}
-		</select>
-		{#if form?.fehler?.kategorie}
-			<p class="feld-fehler" id="kategorie-fehler">{form.fehler.kategorie}</p>
-		{/if}
+		<KategorieAuswahl
+			gewaehlt={form?.werte?.kategorie ?? ''}
+			neu={form?.neueKategorie ?? ''}
+			fehler={form?.fehler?.kategorie}
+		/>
 	</div>
 
 	<div class="feld">

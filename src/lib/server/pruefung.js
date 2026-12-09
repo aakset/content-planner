@@ -1,5 +1,5 @@
 // Serverseitige Prüfung der Formulare «Idee notieren» und «Post einplanen/bearbeiten».
-import { KATEGORIEN, PLATTFORMEN, STATUS } from '#lib/config.js';
+import { KATEGORIE_MAX, PLATTFORMEN, STATUS } from '#lib/config.js';
 
 /**
  * Alle Felder eines Posts, wie sie aus dem Formular kommen (immer Text).
@@ -42,9 +42,10 @@ export function leseFormular(formData) {
 /**
  * Prüft Titel, Kategorie und Notiz (gilt für Ideen und Posts).
  * @param {PostWerte} werte
+ * @param {string[]} kategorien  Namen der Kategorien, die gewählt werden dürfen (die des Teams)
  * @returns {Fehler}
  */
-export function pruefeIdee(werte) {
+export function pruefeIdee(werte, kategorien) {
 	/** @type {Fehler} */
 	const fehler = {};
 	if (werte.titel === '') {
@@ -52,7 +53,7 @@ export function pruefeIdee(werte) {
 	} else if (werte.titel.length > 100) {
 		fehler.titel = 'Der Titel darf höchstens 100 Zeichen lang sein.';
 	}
-	if (!KATEGORIEN.includes(werte.kategorie)) {
+	if (!kategorien.includes(werte.kategorie)) {
 		fehler.kategorie = 'Wähle eine Kategorie.';
 	}
 	if (werte.notiz.length > 500) {
@@ -66,10 +67,11 @@ export function pruefeIdee(werte) {
  * Zuständig und Plattform Pflicht; bei «Idee» dürfen sie leer sein.
  * @param {PostWerte} werte
  * @param {string[]} personen  IDs der Team-Mitglieder (nur sie können zuständig sein)
+ * @param {string[]} kategorien  Namen der erlaubten Kategorien
  * @returns {Fehler}
  */
-export function pruefePost(werte, personen) {
-	const fehler = pruefeIdee(werte);
+export function pruefePost(werte, personen, kategorien) {
+	const fehler = pruefeIdee(werte, kategorien);
 	const pflicht = werte.status !== 'idee';
 
 	if (!STATUS.some((s) => s.id === werte.status)) {
@@ -126,4 +128,37 @@ export function pruefeKonto({ name, email, passwort }) {
 		fehler.passwort = 'Das Passwort muss mindestens 8 Zeichen lang sein.';
 	}
 	return fehler;
+}
+
+/**
+ * Kategorie aus einem Formular: die gewählte oder eine neu eingetippte («+ Neue Kategorie»).
+ * Gibt es die eingetippte schon (gross/klein egal), wird die bestehende verwendet.
+ * @param {FormData} formData
+ * @param {string[]} vorhandene  Namen der Kategorien des Teams
+ * @returns {{ kategorie: string, eingetippt: string, neu: boolean, fehler: string }}
+ *   `neu`: muss beim Speichern im Team angelegt werden; `fehler`: Meldung zum eingetippten Namen
+ */
+export function kategorieAusFormular(formData, vorhandene) {
+	const gewaehlt = String(formData.get('kategorie') ?? '').trim();
+	const eingetippt = String(formData.get('neueKategorie') ?? '').trim();
+	if (eingetippt === '') return { kategorie: gewaehlt, eingetippt, neu: false, fehler: '' };
+
+	const bestehend = vorhandene.find((k) => k.toLowerCase() === eingetippt.toLowerCase());
+	if (bestehend) return { kategorie: bestehend, eingetippt: '', neu: false, fehler: '' };
+
+	const fehler = pruefeKategorieName(eingetippt, vorhandene);
+	return { kategorie: eingetippt, eingetippt, neu: fehler === '', fehler };
+}
+
+/**
+ * Prüft den Namen einer neuen Kategorie.
+ * @param {string} name  ohne Leerzeichen am Rand
+ * @param {string[]} vorhandene  Namen der Kategorien, die es im Team schon gibt
+ * @returns {string} Fehlermeldung oder leer, wenn alles stimmt
+ */
+export function pruefeKategorieName(name, vorhandene) {
+	if (name === '') return 'Gib einen Namen für die Kategorie ein.';
+	if (name.length > KATEGORIE_MAX) return `Der Name darf höchstens ${KATEGORIE_MAX} Zeichen lang sein.`;
+	if (vorhandene.some((k) => k.toLowerCase() === name.toLowerCase())) return 'Diese Kategorie gibt es schon.';
+	return '';
 }

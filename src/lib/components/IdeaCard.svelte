@@ -1,5 +1,6 @@
 <script>
 	import { page } from '$app/state';
+	import KategorieEtikett from '#lib/components/KategorieEtikett.svelte';
 	import { findePerson } from '#lib/config.js';
 	import { erstelltText } from '#lib/datum.js';
 
@@ -19,8 +20,9 @@
 </script>
 
 <article class="karte">
+	<KategorieEtikett name={post.kategorie} />
 	<h3>{post.titel}</h3>
-	<p class="meta">{post.kategorie}, von {von}, {erstelltText(post.erstelltAm)}</p>
+	<p class="meta">von {von}, {erstelltText(post.erstelltAm)}</p>
 	<a class="einplanen" href={einplanenLink}>Einplanen</a>
 </article>
 
@@ -32,7 +34,7 @@
 	}
 
 	h3 {
-		margin: 0 0 0.2rem;
+		margin: 0.45rem 0 0.2rem;
 		font-family: var(--font-body);
 		font-size: 1rem;
 		font-weight: 500;

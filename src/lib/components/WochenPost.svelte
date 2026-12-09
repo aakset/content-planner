@@ -1,6 +1,7 @@
 <script>
 	import { page } from '$app/state';
 	import Avatar from '#lib/components/Avatar.svelte';
+	import KategorieEtikett from '#lib/components/KategorieEtikett.svelte';
 	import { findePerson, PLATTFORMEN, STATUS } from '#lib/config.js';
 
 	/**
@@ -29,6 +30,7 @@
 		{/if}
 	</div>
 	<span class="titel">{post.titel}</span>
+	<KategorieEtikett name={post.kategorie} />
 	<span class="status status-{post.status}">{status?.name ?? ''}</span>
 </a>
 

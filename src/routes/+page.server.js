@@ -2,6 +2,7 @@ import { error, fail, redirect } from '@sveltejs/kit';
 import { allePosts, postLaden, postSpeichern, statusSetzen } from '#lib/server/posts.js';
 import { leseFormular, pruefePost } from '#lib/server/pruefung.js';
 import { imTeam, mitgliederIds } from '#lib/server/konten.js';
+import { kategorieNamen } from '#lib/server/kategorien.js';
 import { STATUS_EINGEPLANT, STATUS_EINPLANEN } from '#lib/config.js';
 import { toastAusAdresse } from '#lib/toast.js';
 import {
@@ -101,7 +102,7 @@ export const actions = {
 
 		// Kategorie und Notiz stehen nicht im Panel: die gespeicherten Werte der Idee behalten
 		const werte = { ...eingabe, kategorie: idee.kategorie, notiz: idee.notiz };
-		const fehler = pruefePost(werte, personen);
+		const fehler = pruefePost(werte, personen, [...kategorieNamen(team), idee.kategorie]);
 		// Im Panel sind nur «In Arbeit» und «Geplant» wählbar
 		if (!STATUS_EINPLANEN.some((s) => s.id === werte.status)) {
 			fehler.status = 'Wähle einen Status.';

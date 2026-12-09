@@ -86,7 +86,8 @@ try {
 		);
 		ids[schluessel] = String(ergebnis?._id);
 	}
-	await teams.updateOne({ _id: team._id }, { $set: { name: DEMO_TEAM, adminId: ids.lea } });
+	// Eigene Kategorien des Demo-Teams zurücksetzen (es gelten wieder nur die Standard-Kategorien)
+	await teams.updateOne({ _id: team._id }, { $set: { name: DEMO_TEAM, adminId: ids.lea, kategorien: [] } });
 
 	// 5. Beispielposts der aktuellen Woche (Daten relativ zum Montag, damit die Demo immer passt)
 	await posts.deleteMany({ teamId });
@@ -97,13 +98,13 @@ try {
 	const eingeplant = (/** @type {Record<string, unknown>} */ p) => ({ notiz: '', teamId, ...p });
 
 	await posts.insertMany([
-		eingeplant({ titel: 'Rückblick Herbstlauf', kategorie: 'Event', notiz: 'Fotos von Sara, 5 Bilder als Karussell.', status: 'veroeffentlicht', datum: tag(0), uhrzeit: '19:00', zustaendig: ids.oli, plattform: 'instagram', erstelltVon: ids.sara, erstelltAm: vor(9000) }),
-		eingeplant({ titel: 'Neue Trainingszeiten im Winter', kategorie: 'Werbung', notiz: 'Halle ab Januar dienstags erst ab 19 Uhr.', status: 'in_arbeit', datum: tag(3), uhrzeit: '18:00', zustaendig: ids.sara, plattform: 'instagram', erstelltVon: ids.lea, erstelltAm: vor(8000) }),
-		eingeplant({ titel: 'Chlausturnier: Anmeldung offen', kategorie: 'Event', notiz: 'Link zur Anmeldung in die Bio.', status: 'geplant', datum: tag(4), uhrzeit: '17:00', zustaendig: ids.lea, plattform: 'instagram', erstelltVon: ids.lea, erstelltAm: vor(7000) }),
-		eingeplant({ titel: 'Trainings-Challenge', kategorie: 'Fun', status: 'geplant', datum: tag(5), uhrzeit: '12:00', zustaendig: ids.tim, plattform: 'tiktok', erstelltVon: ids.tim, erstelltAm: vor(6000) }),
-		{ titel: 'Danke an unseren Sponsor', kategorie: 'Sponsoring', notiz: 'Neue Trikots, Foto mit dem ganzen Team.', status: 'idee', erstelltVon: ids.tim, teamId, erstelltAm: vor(3000) },
-		{ titel: 'Blick hinter die Kulissen im Training', kategorie: 'Fun', notiz: '', status: 'idee', erstelltVon: ids.sara, teamId, erstelltAm: vor(2000) },
-		{ titel: 'Mitglied des Monats vorstellen', kategorie: 'Mitglieder', notiz: 'Kurzinterview mit 3 Fragen.', status: 'idee', erstelltVon: ids.lea, teamId, erstelltAm: vor(1000) }
+		eingeplant({ titel: 'Rückblick Herbstlauf', kategorie: 'Rückblick', notiz: 'Fotos von Sara, 5 Bilder als Karussell.', status: 'veroeffentlicht', datum: tag(0), uhrzeit: '19:00', zustaendig: ids.oli, plattform: 'instagram', erstelltVon: ids.sara, erstelltAm: vor(9000) }),
+		eingeplant({ titel: 'Neue Trainingszeiten im Winter', kategorie: 'Ankündigung', notiz: 'Halle ab Januar dienstags erst ab 19 Uhr.', status: 'in_arbeit', datum: tag(3), uhrzeit: '18:00', zustaendig: ids.sara, plattform: 'instagram', erstelltVon: ids.lea, erstelltAm: vor(8000) }),
+		eingeplant({ titel: 'Chlausturnier: Anmeldung offen', kategorie: 'Event & Termin', notiz: 'Link zur Anmeldung in die Bio.', status: 'geplant', datum: tag(4), uhrzeit: '17:00', zustaendig: ids.lea, plattform: 'instagram', erstelltVon: ids.lea, erstelltAm: vor(7000) }),
+		eingeplant({ titel: 'Trainings-Challenge', kategorie: 'Trend & Challenge', status: 'geplant', datum: tag(5), uhrzeit: '12:00', zustaendig: ids.tim, plattform: 'tiktok', erstelltVon: ids.tim, erstelltAm: vor(6000) }),
+		{ titel: 'Danke an unseren Sponsor', kategorie: 'Sponsoring & Partner', notiz: 'Neue Trikots, Foto mit dem ganzen Team.', status: 'idee', erstelltVon: ids.tim, teamId, erstelltAm: vor(3000) },
+		{ titel: 'Blick hinter die Kulissen im Training', kategorie: 'Behind the Scenes', notiz: '', status: 'idee', erstelltVon: ids.sara, teamId, erstelltAm: vor(2000) },
+		{ titel: 'Mitglied des Monats vorstellen', kategorie: 'Team & Mitglieder', notiz: 'Kurzinterview mit 3 Fragen.', status: 'idee', erstelltVon: ids.lea, teamId, erstelltAm: vor(1000) }
 	]);
 
 	console.log(`Demo-Team «${DEMO_TEAM}» (Code ${DEMO_CODE}) bereit: 4 Konten, 7 Beispielposts in der Woche ab ${montag}.`);

@@ -1,21 +1,30 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { ideeErstellen } from '#lib/server/posts.js';
-import { leseFormular, pruefeIdee } from '#lib/server/pruefung.js';
+import { kategorieAusFormular, leseFormular, pruefeIdee } from '#lib/server/pruefung.js';
+import { kategorieHinzufuegen, kategorieNamen } from '#lib/server/kategorien.js';
 import { imTeam } from '#lib/server/konten.js';
 
 export const actions = {
 	// Wird beim Absenden des Formulars auf dem Server ausgeführt.
 	default: async ({ request, locals }) => {
 		const { konto, team } = imTeam(locals);
-		const werte = leseFormular(await request.formData());
+		const formData = await request.formData();
+		const werte = leseFormular(formData);
+
+		// Kategorie: gewählt oder neu eingetippt («+ Neue Kategorie»)
+		const namen = kategorieNamen(team);
+		const kat = kategorieAusFormular(formData, namen);
+		werte.kategorie = kat.kategorie;
 
 		// Serverseitige Prüfung: bei Fehlern Formular mit den eingegebenen Werten wieder anzeigen
-		const fehler = pruefeIdee(werte);
+		const fehler = pruefeIdee(werte, kat.neu ? [...namen, kat.kategorie] : namen);
+		if (kat.fehler) fehler.kategorie = kat.fehler;
 		if (Object.keys(fehler).length > 0) {
-			return fail(400, { werte, fehler });
+			return fail(400, { werte, neueKategorie: kat.eingetippt, fehler });
 		}
 
 		try {
+			if (kat.neu) await kategorieHinzufuegen(team, kat.kategorie);
 			await ideeErstellen({
 				titel: werte.titel,
 				kategorie: werte.kategorie,
@@ -26,7 +35,7 @@ export const actions = {
 		} catch (err) {
 			console.error('Idee speichern fehlgeschlagen:', err);
 			fehler.allgemein = 'Die Idee konnte nicht gespeichert werden. Versuch es nochmals.';
-			return fail(500, { werte, fehler });
+			return fail(500, { werte, neueKategorie: kat.eingetippt, fehler });
 		}
 
 		// Erfolg: zum Board, dort erscheint «Idee notiert.»

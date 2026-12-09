@@ -2,6 +2,7 @@
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
 	import Avatar from '#lib/components/Avatar.svelte';
+	import KategorieEtikett from '#lib/components/KategorieEtikett.svelte';
 	import { findePerson, naechsterStatus, PLATTFORMEN } from '#lib/config.js';
 	import { kurzDatum } from '#lib/datum.js';
 
@@ -49,6 +50,7 @@
 			<span class="plattform">{plattform?.name ?? ''}</span>
 			<span class="titel">{post.titel}</span>
 			<span class="datum">{kurzDatum(post.datum)}</span>
+			<span class="etikett"><KategorieEtikett name={post.kategorie} /></span>
 		</div>
 		{#if person}
 			<Avatar {person} />
@@ -125,6 +127,10 @@
 
 	.titel {
 		font-weight: 500;
+	}
+
+	.etikett {
+		margin-top: 0.2rem;
 	}
 
 	.weiter {

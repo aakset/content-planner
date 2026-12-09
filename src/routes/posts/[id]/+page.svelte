@@ -2,7 +2,8 @@
 	import { enhance } from '$app/forms';
 	import ChipAuswahl from '#lib/components/ChipAuswahl.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
-	import { KATEGORIEN, naechsterStatus, PLATTFORMEN, STATUS } from '#lib/config.js';
+	import KategorieAuswahl from '#lib/components/KategorieAuswahl.svelte';
+	import { naechsterStatus, PLATTFORMEN, STATUS } from '#lib/config.js';
 
 	/** @type {import('./$types').PageProps} */
 	let { data, form } = $props();
@@ -109,20 +110,7 @@
 		</div>
 
 		<div class="feld">
-			<label for="kategorie">Kategorie</label>
-			<select
-				id="kategorie"
-				name="kategorie"
-				value={werte.kategorie}
-				aria-invalid={fehler.kategorie ? 'true' : undefined}
-				aria-describedby={fehler.kategorie ? 'kategorie-fehler' : undefined}
-			>
-				<option value="">–</option>
-				{#each KATEGORIEN as kategorie (kategorie)}
-					<option value={kategorie}>{kategorie}</option>
-				{/each}
-			</select>
-			{#if fehler.kategorie}<p class="feld-fehler" id="kategorie-fehler">{fehler.kategorie}</p>{/if}
+			<KategorieAuswahl gewaehlt={werte.kategorie} neu={String((form && 'neueKategorie' in form && form.neueKategorie) || '')} fehler={fehler.kategorie} />
 		</div>
 
 		<div class="feld">

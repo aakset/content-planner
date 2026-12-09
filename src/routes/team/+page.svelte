@@ -1,8 +1,13 @@
 <script>
+	import { enhance } from '$app/forms';
 	import Avatar from '#lib/components/Avatar.svelte';
+	import { KATEGORIE_MAX } from '#lib/config.js';
 
 	/** @type {import('./$types').PageProps} */
-	let { data } = $props();
+	let { data, form } = $props();
+
+	/** @type {import('#lib/config.js').Kategorie[]} */
+	const kategorien = $derived(data.kategorien ?? []);
 </script>
 
 <svelte:head>
@@ -32,6 +37,43 @@
 			</li>
 		{/each}
 	</ul>
+</section>
+
+<section aria-labelledby="kategorien-titel">
+	<h2 id="kategorien-titel">Kategorien ({kategorien.length})</h2>
+	<p class="erklaerung">
+		Die Standard-Kategorien hat jedes Team. Eigene Kategorien könnt ihr hier oder beim Notieren hinzufügen{data.team?.istAdmin ? '; als Admin kannst du sie wieder entfernen' : ''}.
+	</p>
+	<ul class="kategorien">
+		{#each kategorien as kategorie (kategorie.name)}
+			<li class:eigen={kategorie.eigen}>
+				<i class="punkt" style:background={kategorie.farbe}></i>
+				{kategorie.name}
+				{#if kategorie.eigen && data.team?.istAdmin}
+					<form method="POST" action="?/kategorieEntfernen" use:enhance>
+						<input type="hidden" name="name" value={kategorie.name} />
+						<button class="entfernen" type="submit" aria-label="Kategorie {kategorie.name} entfernen">×</button>
+					</form>
+				{/if}
+			</li>
+		{/each}
+	</ul>
+	<form class="neu" method="POST" action="?/kategorieHinzufuegen" use:enhance novalidate>
+		<label for="kategorie-name">Neue Kategorie</label>
+		<div class="zeile">
+			<input
+				id="kategorie-name"
+				name="name"
+				maxlength={KATEGORIE_MAX}
+				placeholder="z. B. Vereinsreise"
+				value={form?.name ?? ''}
+				aria-invalid={form?.kategorieFehler ? 'true' : undefined}
+				aria-describedby={form?.kategorieFehler ? 'kategorie-fehler' : undefined}
+			/>
+			<button class="knopf knopf-hell" type="submit">Hinzufügen</button>
+		</div>
+		{#if form?.kategorieFehler}<p class="feld-fehler" id="kategorie-fehler">{form.kategorieFehler}</p>{/if}
+	</form>
 </section>
 
 <!-- Auf schmalen Bildschirmen ist die Person in der Seitenleiste ausgeblendet: Abmelden auch hier -->
@@ -97,6 +139,81 @@
 		border-color: var(--c-dunkel);
 		background: var(--c-dunkel);
 		color: var(--c-weiss);
+	}
+
+	.erklaerung {
+		margin: 0 0 0.8rem;
+		font-size: 0.9rem;
+		color: var(--c-text-grau);
+	}
+
+	.kategorien {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin: 0 0 1rem;
+		padding: 0;
+		list-style: none;
+	}
+
+	.kategorien li {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0.25rem 0.65rem 0.25rem 0.55rem;
+		border: 1px solid var(--c-rand);
+		border-radius: 999px;
+		font-size: 0.85rem;
+	}
+
+	.kategorien li.eigen {
+		border-style: dashed;
+	}
+
+	.punkt {
+		width: 0.55rem;
+		height: 0.55rem;
+		border-radius: 50%;
+	}
+
+	.kategorien form {
+		display: inline;
+		margin: 0;
+	}
+
+	.entfernen {
+		padding: 0 0.1rem;
+		border: none;
+		background: none;
+		font: inherit;
+		font-size: 1rem;
+		line-height: 1;
+		color: var(--c-text-grau);
+		cursor: pointer;
+	}
+
+	.entfernen:hover {
+		color: var(--c-fehler);
+	}
+
+	.zeile {
+		display: flex;
+		gap: 0.5rem;
+	}
+
+	.zeile input {
+		max-width: 18rem;
+	}
+
+	.feld-fehler {
+		margin: 0.3rem 0 0;
+		color: var(--c-fehler);
+		font-size: 0.9rem;
+	}
+
+	[aria-invalid='true'] {
+		border-color: var(--c-fehler);
+		border-width: 2px;
 	}
 
 	/* Am Desktop steht «Abmelden» schon in der Seitenleiste */
