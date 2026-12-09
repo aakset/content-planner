@@ -22,7 +22,7 @@ Prototyp für das Modul **Prototyping (ZHAW)**, Autor: Aakash Sethi.
 - Datenbankverbindung über die Umgebungsvariable `DB_URI` (Vorlage: `.env.example`). **SvelteKit 3:** Umgebungsvariablen werden in `src/env.js` mit `defineEnvVars` deklariert und serverseitig aus `$app/env/private` importiert (`$env/dynamic/private` gibt es nicht mehr).
 - Datenbank `content_planner`, Collections `posts`, `benutzer`, `teams`, `sitzungen`; Zugriff nur über `src/lib/server/`
 - Dokument in `posts`: `titel`, `kategorie`, `notiz`, `status` (`idee` | `in_arbeit` | `geplant` | `veroeffentlicht`), `erstelltVon` (Konto-ID), `erstelltAm` (Date), `datum` ("JJJJ-MM-TT"), `uhrzeit` ("HH:MM"), `zustaendig` (Konto-ID), `plattform` (`instagram` | `tiktok`), `teamId`. Bei Status `idee` sind Datum, Uhrzeit, Zuständig und Plattform optional, sonst Pflicht.
-- `benutzer`: `name`, `email` (eindeutig, klein), `passwortHash` (scrypt «salt:hash»), `farbe`, `teamId`; `teams`: `name`, `code` (eindeutig, z. B. TV-22390), `adminId`; `sitzungen`: `token`, `benutzerId`, `ablauf` (TTL-Index).
+- `benutzer`: `name`, `email` (eindeutig, klein), `passwortHash` (scrypt «salt:hash»), `farbe`, `teamId`; `teams`: `name`, `code` (eindeutig, z. B. TV-22390), `adminId`, `kategorien` (eigene: Name, Farbe); `sitzungen`: `token`, `benutzerId`, `ablauf` (TTL-Index).
 - Jede Post-Abfrage enthält die `teamId` des angemeldeten Kontos (`imTeam(locals)` in `konten.js`).
 - Netlify: `netlify.toml` (Build-Befehl, Ausgabeordner `build`, Node 24)
 - Live-URL: https://contentplannnner.netlify.app (deployt automatisch bei jedem Push auf `main`). Öffentlich ohne Netlify-Login (Schutz am 01.12.2026 ausgeschaltet).
@@ -44,11 +44,12 @@ src/
       db.js          Verbindung, Collection `posts`
       posts.js       Posts lesen/speichern/löschen, immer mit teamId (`allePosts`, `postLaden`, `ideeErstellen`, `postSpeichern`, `statusSetzen`, `postLoeschen`), Typ `Post`
       konten.js      Konten, Teams, Sitzungen, Einladungscode, `imTeam`, `mitgliederIds`, Cookie
+      kategorien.js  eigene Kategorien eines Teams (`kategorieNamen`, `kategorieHinzufuegen`, `kategorieEntfernen`)
       passwort.js    Passwort-Hash mit scrypt (auch von scripts/testdaten.js genutzt)
-      pruefung.js    serverseitige Prüfung der Formulare (`leseFormular`, `pruefeIdee`, `pruefePost`, `pruefeKonto`)
-    components/      wiederverwendbare Svelte-Komponenten (Sidebar, Avatar, Meldung, BoardSpalte, IdeaCard, PostCard, ChipAuswahl, WochenTag, WochenPost, EinplanenPanel, Toast, AnmeldeRahmen); Personen über `findePerson(id, page.data.mitglieder)`
+      pruefung.js    serverseitige Prüfung der Formulare (`leseFormular`, `pruefeIdee`, `pruefePost`, `pruefeKonto`, `kategorieAusFormular`, `pruefeKategorieName`)
+    components/      wiederverwendbare Svelte-Komponenten (Sidebar, Avatar, Meldung, BoardSpalte, IdeaCard, PostCard, ChipAuswahl, WochenTag, WochenPost, EinplanenPanel, Toast, AnmeldeRahmen, KategorieAuswahl, KategorieEtikett); Personen über `findePerson(id, page.data.mitglieder)`
     datum.js         Datumsangaben («heute», «Fr, 27. Nov»), Wochen (Montag, KW, «KW 49 · 30. Nov – 6. Dez»), Gruss nach Tageszeit; Schweizer Zeit
-    config.js        feste Werte: Avatar-Farben, `initialen`, Plattformen, Kategorien, Status (`naechsterStatus` für «Weiter zu …», `STATUS_EINGEPLANT` für Drag & Drop und «Rückgängig», `STATUS_EINPLANEN` fürs Panel)
+    config.js        feste Werte: Avatar-Farben, `initialen`, Plattformen, 16 Standard-Kategorien mit Farben (`alleKategorien`, `findeKategorie`, `naechsteFarbe`), Status (`naechsterStatus` für «Weiter zu …», `STATUS_EINGEPLANT` für Drag & Drop und «Rückgängig», `STATUS_EINPLANEN` fürs Panel)
     toast.js         Toast-Text aus `?meldung=…&id=…&vorher=…` (`toastAusAdresse`), mit Angaben für «Rückgängig»
   routes/            Seiten und Form Actions
     +layout.server.js  Konto, Team (mit istAdmin) und Mitglieder für alle Seiten
@@ -78,12 +79,12 @@ Ordner, die es noch nicht gibt, entstehen mit dem ersten Arbeitspaket, das sie b
 
 - **Arbeitspakete:** AP1 Deployment & DB · AP2 Layout & Design · AP3 Idee notieren + Ideen-Board · AP4 Einplanen/Bearbeiten · AP5 Wochenansicht (Dashboard) · AP6 Status weiterschalten · AP7 Abschluss.
 - **Datenmodell:** eine Collection `posts`. Eine Idee ist ein Post mit Status `idee` ohne Datum; Einplanen ändert nur Felder.
-- **Felder einer Idee:** Titel, Kategorie aus fester Liste (Event, Mitglieder, Sponsoring, Fun, Werbung), Notiz (optional). «Von» und Erstelldatum setzt die App.
+- **Felder einer Idee:** Titel, Kategorie (seit AP16: 16 Standard-Kategorien + eigene des Teams), Notiz (optional). «Von» und Erstelldatum setzt die App.
 - **Personen:** ~~feste Liste im Code~~ seit AP11 die Mitglieder des eigenen Teams aus der Datenbank.
 - **Status:** Idee → In Arbeit → Geplant → Veröffentlicht. Weiterschalten per Knopf «Weiter zu …» auf jeder Karte im Board und auf der Bearbeiten-Seite.
 - **Einplanen:** ~~eigene Seite `/posts/[id]`~~ ab AP9 als Panel im Dashboard (siehe unten); `/posts/[id]` ist die Bearbeiten-Seite.
 - **Dashboard:** Wochenraster mit Woche vor/zurück, Ideen-Ablage (3 neueste + Link zum Board), Begrüssung mit Zahlen.
-- **Styling:** eigenes CSS (globale CSS-Variablen + scoped Styles), kein Tailwind. Schriften: noch offen; vorläufig Systemschrift über `--font-heading` / `--font-body` in `src/app.css`.
+- **Styling:** eigenes CSS (globale CSS-Variablen + scoped Styles), kein Tailwind. Schriften laut Figma: Days One (Überschriften) und Basic (Text), Einbau in AP17.
 - **Löschen:** Knopf «Löschen» auf der Bearbeiten-Seite.
 - **AP4 (27.11.2026):** Im Formular sind alle 4 Status wählbar; Datum und Uhrzeit als zwei Textfelder.
 - **AP5 (30.11.2026):** Begrüssung nach Tageszeit (Morgen bis 11 Uhr, Tag bis 18 Uhr, dann Abend); Zahlen immer für die aktuelle Woche; Wochenwahl mit «Zur aktuellen Woche».
@@ -97,6 +98,8 @@ Ordner, die es noch nicht gibt, entstehen mit dem ersten Arbeitspaket, das sie b
 - **AP11 (02.12.2026):** Login und Teams mit Einladungscode; Rollen Admin (sieht Code) und Mitglied; ein Team pro Person; Demo-Team mit vier Testkonten, Passwort nur in `.env` (`TESTDATEN_PASSWORT`), bei der Abgabe auf Moodle angeben. «Invite-Code» heisst in der App «Einladungscode».
 - **Netlify-Pause (08.12.2026):** Arbeit auf `dev` bis 28.12.; Evaluation lokal auf Aakashs Laptop, getesteter Stand mit Git-Tag, danach separat deployt.
 - **AP15 (08.12.2026):** Zusätzliche Methoden: Unit-Tests mit Vitest (`npm test`) und User Stories mit Akzeptanzkriterien.
+- **AP16 (09.12.2026):** 16 Standard-Kategorien mit Farben; alle Mitglieder können beim Notieren eigene anlegen (gelten fürs Team); Admin entfernt eigene; farbige Etiketten auf allen Karten.
+- **AP17 (09.12.2026, freigegeben):** Optik nach Figma, Animationen, Notieren ohne Seitenwechsel, erste Schritte und leere Zustände.
 
 ### Nicht umgesetzt (README Kapitel 2, «Abgrenzung»)
 

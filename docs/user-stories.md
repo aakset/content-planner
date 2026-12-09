@@ -41,8 +41,9 @@ Die Anforderungen sind als **User Stories** nach dem Muster «Als … möchte ic
 | US-19 | Status per Drag & Drop ändern | Should | umgesetzt (AP10) |
 | US-20 | Statuswechsel rückgängig machen | Should | umgesetzt (AP9, AP10) |
 | US-21 | Vergessene Posts hervorheben | Could | nicht umgesetzt |
+| US-22 | Eigene Kategorien fürs Team anlegen | Should | umgesetzt (AP16) |
 
-**Stand:** 16 umgesetzt, 1 teilweise, 4 nicht umgesetzt. Alle *Must*-Stories sind umgesetzt.
+**Stand:** 17 umgesetzt, 1 teilweise, 4 nicht umgesetzt. Alle *Must*-Stories sind umgesetzt.
 
 ---
 
@@ -106,6 +107,7 @@ Nicht umgesetzt, weil es E-Mail-Versand bräuchte; siehe README Kap. 2 «Abgrenz
 **Als** Lea **möchte ich** eine Idee mit wenigen Angaben festhalten, **damit** sie nicht in meinen Handy-Notizen vergessen geht (Frustpunkt von Lea).
 
 - Gegeben ich bin angemeldet, wenn ich «+ Idee notieren» klicke, Titel und Kategorie angebe und speichere, dann steht die Idee im Board unter «Ideen», und der Toast meldet «Idee notiert.».
+- Die Kategorie wähle ich aus 16 Standard-Kategorien oder den eigenen des Teams (farbige Chips).
 - Nur Titel und Kategorie sind Pflicht; die Notiz ist optional (Mitigation aus der User Journey: «Nur wenige Pflichtfelder»).
 - «Von» und das Datum setzt die App selbst.
 - Wenn der Titel fehlt, dann erscheint «Gib einen Titel ein.».
@@ -127,6 +129,16 @@ Nicht umgesetzt, weil es E-Mail-Versand bräuchte; siehe README Kap. 2 «Abgrenz
 - Nicht umgesetzt: eine eigene, schlanke Handy-Version nur zum Notieren (Quick-Note aus den Skizzen); siehe README Kap. 2 «Abgrenzung».
 
 **Nachweis:** Prüfungen in Handybreite (AP2–AP11, KI-Protokoll)
+
+### US-22 Eigene Kategorien fürs Team anlegen · Should · umgesetzt
+**Als** Lea **möchte ich** beim Notieren eine eigene Kategorie anlegen (z. B. «Trainingslager»), **damit** die Ideen so geordnet sind, wie unser Verein arbeitet.
+
+- Gegeben ich notiere eine Idee, wenn ich unter «+ Neue Kategorie» einen Namen eingebe, dann wird die Idee mit dieser Kategorie gespeichert, und alle im Team bekommen sie danach angeboten.
+- Wenn es den Namen schon gibt (gross oder klein geschrieben), dann wird die bestehende Kategorie verwendet, ohne Doublette.
+- Jede Kategorie hat eine Farbe; die Karten zeigen sie als Etikett.
+- Gegeben ich bin Admin, dann kann ich selbst hinzugefügte Kategorien auf der Team-Seite entfernen; Standard-Kategorien bleiben, Posts behalten ihre Kategorie.
+
+**Nachweis:** [kategorien.js](../src/lib/server/kategorien.js), [KategorieAuswahl](../src/lib/components/KategorieAuswahl.svelte), [team](../src/routes/team/+page.server.js) · Tests «Kategorien» in [config.test.js](../src/lib/config.test.js), `kategorieAusFormular`, `pruefeKategorieName` in [pruefung.test.js](../src/lib/server/pruefung.test.js) · Prüfungen AP16 · Issue #16
 
 ---
 

@@ -266,7 +266,7 @@ Fasst die technische Realisierung zusammen.
     |---|---|---|
     | `posts` | `titel`, `kategorie`, `notiz`, `status` (`idee` \| `in_arbeit` \| `geplant` \| `veroeffentlicht`), `datum` («JJJJ-MM-TT»), `uhrzeit` («HH:MM»), `zustaendig`, `plattform` (`instagram` \| `tiktok`), `erstelltVon`, `erstelltAm`, `teamId` | Ideen und Posts eines Teams; bei `idee` sind Datum, Uhrzeit, Zuständig und Plattform optional |
     | `benutzer` | `name`, `email` (eindeutig), `passwortHash`, `farbe`, `teamId`, `erstelltAm` | Konten; `zustaendig` und `erstelltVon` verweisen hierher |
-    | `teams` | `name`, `code` (eindeutig), `adminId`, `erstelltAm` | Teams mit Einladungscode |
+    | `teams` | `name`, `code` (eindeutig), `adminId`, `kategorien` (eigene, mit Farbe), `erstelltAm` | Teams mit Einladungscode und selbst hinzugefügten Kategorien |
     | `sitzungen` | `token`, `benutzerId`, `ablauf` | Anmeldungen; abgelaufene löscht MongoDB selbst (TTL-Index) |
   - Alle Datenbankzugriffe liegen in [src/lib/server/](src/lib/server/): [db.js](src/lib/server/db.js) (Verbindung, wird wiederverwendet), [posts.js](src/lib/server/posts.js) (`allePosts`, `postLaden`, `ideeErstellen`, `postSpeichern`, `statusSetzen`, `postLoeschen`; alle mit der Team-ID), [konten.js](src/lib/server/konten.js) (Konten, Teams, Sitzungen), [passwort.js](src/lib/server/passwort.js) (Passwort-Hash), [pruefung.js](src/lib/server/pruefung.js) (Prüfung der Formulare).
   - Startdaten: `npm run testdaten` ([scripts/testdaten.js](scripts/testdaten.js)) legt das Demo-Team mit vier Konten und Beispielposts der aktuellen Woche neu an und entfernt Testkonten; das Passwort der Demo-Konten kommt aus `.env` (`TESTDATEN_PASSWORT`). Vor jeder Testperson der Evaluation ausgeführt, damit alle mit denselben Daten starten.
@@ -386,6 +386,24 @@ _[TODO Aakash: Eintrag prüfen]_
 - **Bezug zur Evaluation:** Nein. Workflow 1 aus dem Mockup; umgesetzt vor der Evaluation, damit die Testpersonen den ganzen Ablauf von der Registrierung bis «Veröffentlicht» testen können.
 
 _[TODO Aakash: Eintrag prüfen]_
+
+#### 4.1.4 Vielfältige und eigene Kategorien
+_[TODO Aakash: Eintrag prüfen]_
+- **Beschreibung & Nutzen:** Statt fünf fester Kategorien hat jedes Team 16 Standard-Kategorien, die zu Social Media passen (z. B. Behind the Scenes, Gewinnspiel, Umfrage & Frage, Trend & Challenge, Humor & Meme), jede mit eigener Farbe. Wer eine Idee notiert oder einen Post bearbeitet, wählt die Kategorie als farbigen Chip oder legt mit «+ Neue Kategorie» eine eigene an; sie gilt sofort fürs ganze Team. Auf allen Karten (Ideen, Board, Wochenraster) zeigt ein farbiges Etikett die Kategorie. Auf der Team-Seite sieht man alle Kategorien, kann weitere hinzufügen, und der Admin kann selbst hinzugefügte wieder entfernen. Nutzen: Teams ordnen ihre Ideen so, wie sie arbeiten (ein Turnverein braucht «Trainingslager», ein KMU «Produktneuheit»), und erkennen auf einen Blick, welche Art von Inhalt wann kommt.
+- **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt das Erfassen und Bearbeiten von Daten mit Prüfung; bis AP15 war die Kategorie eine feste Liste im Code. Darüber hinaus gehen: Kategorien pro Team in der Datenbank, Anlegen beim Notieren, Farbvergabe, Etiketten und das Entfernen mit Rolle (nur Admin, nur eigene).
+- **Umsetzung:**
+  - Standardliste, Farben und Hilfsfunktionen in [config.js](https://github.com/aakset/content-planner/blob/dev/src/lib/config.js#L51-L110) (`STANDARD_KATEGORIEN`, `alleKategorien`, `findeKategorie`, `naechsteFarbe`: erste noch freie Farbe).
+  - Eigene Kategorien im Team-Dokument (`teams.kategorien`): [kategorien.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/kategorien.js); keine Umstellung der Datenbank nötig, Teams ohne eigene Kategorien nutzen die Standardliste.
+  - Prüfung: [pruefung.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/pruefung.js#L141-L170) (`kategorieAusFormular`: gewählt oder neu, gibt es den Namen schon, wird die bestehende verwendet; `pruefeKategorieName`). Die bisherige Kategorie eines Posts bleibt gültig, auch wenn sie entfernt wurde.
+  - Oberfläche: [KategorieAuswahl.svelte](https://github.com/aakset/content-planner/blob/dev/src/lib/components/KategorieAuswahl.svelte) (Chips, «+ Neue Kategorie» mit `<details>`, funktioniert auch ohne JavaScript), [KategorieEtikett.svelte](https://github.com/aakset/content-planner/blob/dev/src/lib/components/KategorieEtikett.svelte), Team-Seite mit den Actions `kategorieHinzufuegen` und `kategorieEntfernen` ([team/+page.server.js](https://github.com/aakset/content-planner/blob/dev/src/routes/team/%2Bpage.server.js#L33-L70)).
+  - Plan: [docs/plans/AP16-kategorien.md](docs/plans/AP16-kategorien.md), Issue [#16](https://github.com/aakset/content-planner/issues/16); User Story US-22.
+- **Nachweise:**
+
+  ![Kategorie wählen oder neu anlegen](docs/screenshots/kategorien.png)  
+  *Idee notieren: 16 Standard-Kategorien und zwei eigene als farbige Chips, darunter «+ Neue Kategorie» mit Eingabefeld.*
+
+  Geprüft mit 25 Anfragen und zwei Testkonten in einem Team (u. a. neue Kategorie für das ganze Team sichtbar, gleicher Name in anderer Schreibweise ergibt keine Doublette, Mitglied kann nicht entfernen, Standard-Kategorie nicht entfernbar, Post behält entfernte Kategorie) sowie 11 zusätzlichen Unit-Tests (`npm test`). Dabei fiel auf, dass nach dem Entfernen eine Farbe doppelt vergeben wurde; behoben und mit einem Test abgesichert (siehe KI-Protokoll).
+- **Bezug zur Evaluation:** Nein. Aus dem eigenen Test des Autors vor der Evaluation (Kategorien zu eng für Social Media).
 
 ### 4.2 Weitere Erweiterungen
 Hierzu gehören beispielsweise zusätzliche Methoden, Planungs- und Analyseartefakte, Verbesserungen der Projektorganisation oder Anpassungen eines KI-Agenten-Workflows.
