@@ -173,9 +173,10 @@ Beschreibt die Gestaltung und Interaktion.
   - **Team** (`/team`): Mitglieder mit Rolle (Admin/Mitglied); nur der Admin sieht den Einladungscode.
   - **Dashboard** (`/`): Einstieg. Begrüssung mit Zahlen zur aktuellen Woche, Wochenraster Montag bis Sonntag, Ideen-Ablage mit den drei neuesten Ideen. Ein Klick auf «Einplanen» (in der Ablage oder im Board) öffnet an Stelle der Ablage das Panel «Post einplanen»; die Woche bleibt sichtbar.
   - **Ideen-Board** (`/board`): alle Posts in vier Spalten nach Status (Ideen, In Arbeit, Geplant, Veröffentlicht).
-  - **Idee notieren** (`/ideen/neu`): kurzes Formular für eine neue Idee.
+  - **Idee notieren**: «+ Idee notieren» öffnet von jeder Seite aus ein Fenster über der aktuellen Seite; nach dem Speichern bleibt man dort. Ohne JavaScript gibt es dieselben Felder auf der Seite `/ideen/neu`.
+  - **Erste Schritte:** Ein neues Team sieht im Dashboard drei Schritte (Idee notieren, einplanen, Team einladen), die sich selbst abhaken.
   - **Bearbeiten** (`/posts/[id]`): eine Seite für alle Angaben eines eingeplanten Posts; erreichbar über jede Post-Karte im Dashboard und im Board.
-  - Nach jeder Aktion erscheint unten ein **Toast** mit der Bestätigung; nach dem Einplanen und nach «Weiter zu …» mit «Rückgängig».
+  - Nach jeder Aktion erscheint unten ein **Toast** mit der Bestätigung; nach dem Einplanen und nach «Weiter zu …» mit «Rückgängig». Nach Notieren, Speichern, Weiterschalten und Löschen kommt man auf die Seite zurück, von der man kam (Dashboard mit derselben Woche oder Board).
 - **User Interface Design:**
 
   ![Anmelden](docs/screenshots/login.png)  
@@ -193,8 +194,11 @@ Beschreibt die Gestaltung und Interaktion.
   ![Ideen-Board](docs/screenshots/board.png)  
   *Ideen-Board:* Ideen sind gelbe Zettel mit dem Knopf «Einplanen» (führt ins Panel im Dashboard). Eingeplante Posts lassen sich per Drag & Drop in eine andere Spalte ziehen oder mit «Weiter zu …» eine Stufe weiterschalten; der Toast unten bietet «Rückgängig» an. Veröffentlichte Posts sind blasser.
 
-  ![Idee notieren](docs/screenshots/idee-neu.png)  
-  *Idee notieren:* nur Titel, Kategorie und eine optionale Notiz, damit eine Idee in wenigen Sekunden festgehalten ist. Wer sie notiert hat und wann, setzt die App.
+  ![Idee notieren im Fenster](docs/screenshots/idee-fenster.png)  
+  *Idee notieren:* ein Fenster über der aktuellen Seite mit Titel, Kategorie (farbige Chips oder «+ Neue Kategorie») und optionaler Notiz, damit eine Idee in wenigen Sekunden festgehalten ist. Wer sie notiert hat und wann, setzt die App. Esc oder × schliesst das Fenster.
+
+  ![Erste Schritte](docs/screenshots/erste-schritte.png)  
+  *Neues Team:* «Erste Schritte» zeigt, was als Nächstes zu tun ist; leere Bereiche haben einen Hinweis mit Knopf statt nur Leere.
 
   ![Einplanen im Dashboard](docs/screenshots/einplanen.png)  
   *Einplanen im Dashboard:* Das Panel ersetzt die Ideen-Ablage. Oben die Idee, darunter Titel, Datum, Uhrzeit, zuständige Person (mit der angemeldeten Person vorausgefüllt), Plattform und Status (In Arbeit oder Geplant). Sobald ein Datum gewählt ist, zeigt «Post landet hier» den Tag im Raster. Fehlt eine Angabe, erscheint die Meldung direkt beim Feld (z. B. «Wähle ein Datum.»).
@@ -214,7 +218,9 @@ Beschreibt die Gestaltung und Interaktion.
   - **Begrüssung nach Tageszeit** und Zahlen immer zur aktuellen Woche, auch wenn eine andere Woche angezeigt wird.
   - **Einplanen im Dashboard** (wie Mockup S. 4): Woche und Formular sind gleichzeitig sichtbar, ein Platzhalter zeigt den Zieltag. Im Panel sind nur «In Arbeit» und «Geplant» wählbar, denn wer eine Idee einplant, will sie weder als Idee lassen noch sofort als veröffentlicht markieren.
   - **Toast für alle Bestätigungen** (wie Mockup S. 5), einheitlich auf allen Seiten. Er bleibt stehen, bis man ihn schliesst oder weiterklickt, damit genug Zeit für «Rückgängig» bleibt (auch mit Screenreader). «Rückgängig» gibt es dort, wo sich eine Aktion sicher zurücknehmen lässt: Einplanen und «Weiter zu …».
-  - **Schriften:** vorläufig Systemschrift, weil die Schriftnamen nicht im PDF-Export enthalten sind. _[TODO Aakash: Schriften aus Figma nennen oder diesen Punkt begründen]_
+  - **Schriften und Farben aus Figma:** Days One für Überschriften, Basic für Text, Dunkelblau `#1b2332`, Gelb `#fff0b1`, Radius 10 px; aus der Figma-Datei gelesen, weil der PDF-Export die Schriftnamen nicht enthält.
+  - **Bewegung mit Zweck:** Der Toast gleitet herein, das Panel öffnet weich, Karten fliegen beim Weiterschalten in die neue Spalte, Seiten wechseln mit einem kurzen Übergang, Karten heben sich beim Darüberfahren leicht an. So sieht man, *was* sich verändert hat. Wer im System «Bewegung reduzieren» eingestellt hat, bekommt keine Animationen.
+  - **Weniger Seitenwechsel:** Notieren im Fenster und der Rücksprung an den Ausgangsort halten den Kontext (welche Woche, welches Board).
   - _[TODO Aakash: Begründungen prüfen und ergänzen]_
   - **Abweichungen vom Mockup:** Die Oberfläche ist vom Mockup ([Kap. 3.3](#33-decide)) abgeleitet: Seitenleiste, Dashboard mit Begrüssung, Wochenraster und Ideen-Ablage, gelbe Ideen-Karten, Posts mit Plattform-Streifen und Statuspunkt sowie das Ideen-Board nach Status sind übernommen. Bewusste Abweichungen:
 
@@ -232,7 +238,6 @@ Beschreibt die Gestaltung und Interaktion.
     | Kein Löschen | «Löschen» mit Rückfrage auf der Bearbeiten-Seite | Fehlerhafte Einträge entfernen |
     | Team-Auswahl mit Pfeil | Nur Team-Name; eigene Seite «Team» mit Mitgliedern und Code | Eine Person ist in genau einem Team |
     | Gewählter Plattform-Chip mit farbigem Rand | Gewählte Chips dunkel hinterlegt | Einheitlich für Plattform und Status |
-    | Schrift aus Figma | Systemschrift | Schriftnamen sind nicht im PDF-Export ([#9](https://github.com/aakset/content-planner/issues/9)) |
 
 #### 3.4.2. Umsetzung (Technik)
 Fasst die technische Realisierung zusammen.
@@ -252,11 +257,11 @@ Fasst die technische Realisierung zusammen.
   | `/ideen/neu` | [src/routes/ideen/neu/](src/routes/ideen/neu/) | Idee notieren; Form Action `default` |
   | `/posts/[id]` | [src/routes/posts/[id]/](src/routes/posts/%5Bid%5D/) | Bearbeiten; Form Actions `speichern`, `weiter`, `loeschen` |
 
-  Komponenten in [src/lib/components/](src/lib/components/): `Sidebar`, `Avatar`, `Meldung` (Erfolgs- und Fehlermeldung), `BoardSpalte`, `IdeaCard`, `PostCard`, `ChipAuswahl` (Auswahl als Chips für Plattform und Status), `WochenTag` (mit Platzhalter «Post landet hier»), `WochenPost`, `EinplanenPanel`, `Toast`, `AnmeldeRahmen` (Layout von Anmelden und Registrieren).
+  Komponenten in [src/lib/components/](src/lib/components/): `Sidebar`, `Avatar`, `Meldung` (Erfolgs- und Fehlermeldung), `BoardSpalte`, `IdeaCard`, `PostCard`, `ChipAuswahl` (Auswahl als Chips für Plattform und Status), `WochenTag` (mit Platzhalter «Post landet hier»), `WochenPost`, `EinplanenPanel`, `Toast`, `AnmeldeRahmen` (Layout von Anmelden und Registrieren), `IdeeFenster` und `IdeeFelder` (Idee notieren im Fenster bzw. auf der Seite), `ErsteSchritte`, `KategorieAuswahl`, `KategorieEtikett`.
 
   Anmeldung: [src/hooks.server.js](src/hooks.server.js) läuft vor jeder Anfrage, liest das Sitzungs-Cookie und leitet weiter (ohne Anmeldung zu `/login`, ohne Team zu `/team/beitreten`). [+layout.server.js](src/routes/%2Blayout.server.js) gibt allen Seiten Konto, Team und Mitglieder mit; das Layout zeigt die Seitenleiste nur im Team.
 
-  Hilfsdateien: [src/lib/config.js](src/lib/config.js) (Avatar-Farben, Initialen, Plattformen, Kategorien, Status-Reihenfolge, `naechsterStatus`, `STATUS_EINGEPLANT` für Drag & Drop und «Rückgängig», `STATUS_EINPLANEN` für das Panel), [src/lib/toast.js](src/lib/toast.js) (Text des Toasts aus `?meldung=…&id=…`), [src/lib/datum.js](src/lib/datum.js) (Datumstexte, Wochen, Kalenderwoche, Begrüssung; alles in Schweizer Zeit).
+  Hilfsdateien: [src/lib/config.js](src/lib/config.js) (Avatar-Farben, Initialen, Plattformen, Kategorien, Status-Reihenfolge, `naechsterStatus`, `STATUS_EINGEPLANT` für Drag & Drop und «Rückgängig», `STATUS_EINPLANEN` für das Panel), [src/lib/toast.js](src/lib/toast.js) (Text des Toasts aus `?meldung=…&id=…`), [src/lib/datum.js](src/lib/datum.js) (Datumstexte, Wochen, Kalenderwoche, Begrüssung; alles in Schweizer Zeit), [src/lib/adresse.js](src/lib/adresse.js) (Rücksprung-Adressen, nur innerhalb der App), [src/lib/bewegung.js](src/lib/bewegung.js) (Animationen, «Bewegung reduzieren»), [src/lib/ideeFenster.svelte.js](src/lib/ideeFenster.svelte.js) (ob das Fenster offen ist).
 
   Es gibt keine Stores: Jede Seite bekommt ihre Daten aus der `load`-Funktion, Änderungen laufen über Form Actions mit `use:enhance`. Die Formulare funktionieren deshalb auch ohne JavaScript.
 - **Daten & Schnittstellen:**
@@ -405,6 +410,31 @@ _[TODO Aakash: Eintrag prüfen]_
   Geprüft mit 25 Anfragen und zwei Testkonten in einem Team (u. a. neue Kategorie für das ganze Team sichtbar, gleicher Name in anderer Schreibweise ergibt keine Doublette, Mitglied kann nicht entfernen, Standard-Kategorie nicht entfernbar, Post behält entfernte Kategorie) sowie 11 zusätzlichen Unit-Tests (`npm test`). Dabei fiel auf, dass nach dem Entfernen eine Farbe doppelt vergeben wurde; behoben und mit einem Test abgesichert (siehe KI-Protokoll).
 - **Bezug zur Evaluation:** Nein. Aus dem eigenen Test des Autors vor der Evaluation (Kategorien zu eng für Social Media).
 
+#### 4.1.5 Überarbeitete Bedienung und Optik
+_[TODO Aakash: Eintrag prüfen]_
+- **Beschreibung & Nutzen:** Nach dem eigenen Test des Prototyps wirkte der Ablauf noch technisch. Die Überarbeitung hat vier Teile: (1) **Optik nach Figma**: die Schriften Days One und Basic sowie Farben und Radien aus der Figma-Datei, ruhigere Karten, mehr Platz für das Wochenraster. (2) **Animationen mit Zweck**: Toast und Panel gleiten herein, Karten fliegen beim Weiterschalten oder Ziehen in die neue Spalte, Seitenwechsel blenden weich über, Karten heben sich beim Darüberfahren an; bei «Bewegung reduzieren» im System gibt es keine Bewegung. (3) **Weniger Seitenwechsel**: «+ Idee notieren» öffnet ein Fenster über der aktuellen Seite, und nach Notieren, Speichern, Weiterschalten oder Löschen kommt man dorthin zurück, wo man war (z. B. dieselbe Woche im Dashboard). (4) **Erste Schritte und leere Zustände**: Ein neues Team sieht, was als Nächstes zu tun ist (Idee notieren, einplanen, Team einladen, mit Häkchen), leere Bereiche bieten den passenden Knopf an, und der Admin kann den Einladungscode mit einem Klick kopieren. Nutzen: Man verliert beim Arbeiten den Ort nicht, sieht, was sich verändert hat, und findet sich als neues Team ohne Anleitung zurecht.
+- **Abgrenzung zum Mindestumfang:** Verlangt ist gute Bedienbarkeit mit verständlichen Bezeichnungen, nachvollziehbarer Navigation und sichtbarem Feedback; das war mit Seiten, Meldungen und Toast erfüllt. Darüber hinaus gehen: die Umsetzung des Mockups bis zu den Schriften, Animationen mit Rücksicht auf «Bewegung reduzieren», ein barrierearmes Fenster (natives `<dialog>`, Esc, Fokus bleibt im Fenster), der Rücksprung an den Ausgangsort und die geführten ersten Schritte.
+- **Umsetzung:**
+  - Schriften als Dateien im Projekt (keine Anfrage an Google) und Farben/Bewegung als CSS-Variablen: [app.css](https://github.com/aakset/content-planner/blob/dev/src/app.css), [static/fonts/](https://github.com/aakset/content-planner/blob/dev/static/fonts/).
+  - Animationen: [bewegung.js](https://github.com/aakset/content-planner/blob/dev/src/lib/bewegung.js) (`crossfade` und `flip` von Svelte, Dauer 0 bei «Bewegung reduzieren»), Einsatz im Board ([board/+page.svelte](https://github.com/aakset/content-planner/blob/dev/src/routes/board/%2Bpage.svelte)); Seitenübergänge mit der View-Transitions-Schnittstelle des Browsers in [+layout.svelte](https://github.com/aakset/content-planner/blob/dev/src/routes/%2Blayout.svelte#L17).
+  - Fenster: [IdeeFenster.svelte](https://github.com/aakset/content-planner/blob/dev/src/lib/components/IdeeFenster.svelte) mit [IdeeFelder.svelte](https://github.com/aakset/content-planner/blob/dev/src/lib/components/IdeeFelder.svelte) (dieselben Felder wie auf der Seite `/ideen/neu`, die ohne JavaScript bleibt).
+  - Rücksprung: [adresse.js](https://github.com/aakset/content-planner/blob/dev/src/lib/adresse.js) (`zurueckAdresse` erlaubt nur Pfade innerhalb der App, `mitMeldung`), verwendet in `/ideen/neu`, `/posts/[id]` und `rueckgaengig`.
+  - Erste Schritte: [ErsteSchritte.svelte](https://github.com/aakset/content-planner/blob/dev/src/lib/components/ErsteSchritte.svelte), Daten aus dem Dashboard-`load`; «Code kopieren» auf der Team-Seite.
+  - Plan: [docs/plans/AP17-ux-ui.md](docs/plans/AP17-ux-ui.md), Issue [#17](https://github.com/aakset/content-planner/issues/17).
+- **Nachweise:**
+
+  ![Dashboard nach der Überarbeitung](docs/screenshots/dashboard.png)  
+  *Dashboard mit Schriften und Farben aus Figma; Kategorie-Etiketten auf den Karten.*
+
+  ![Idee notieren im Fenster](docs/screenshots/idee-fenster.png)  
+  *«+ Idee notieren» öffnet ein Fenster über dem Board.*
+
+  ![Erste Schritte](docs/screenshots/erste-schritte.png)  
+  *Neues Team: «Erste Schritte» und leere Ideen-Ablage mit Knopf.*
+
+  Die Bewegung lässt sich auf Screenshots nicht zeigen; sie ist im Video sichtbar. Geprüft mit 17 Anfragen (Rücksprung an den Ausgangsort, fremde Rücksprung-Adressen abgelehnt, erste Schritte hakt ab und verschwindet), 6 Unit-Tests für die Rücksprung-Adressen und einem Klicktest in Chrome (Fenster öffnen, Fehler bleibt im Fenster, Speichern, Schliessen mit ×, Schriften geladen, bei «Bewegung reduzieren» Animationsdauer 0) sowie bei 375 px Breite (kein seitliches Scrollen); siehe KI-Protokoll.
+- **Bezug zur Evaluation:** Nein. Aus dem eigenen Test des Autors vor der Evaluation (Ablauf zu wenig intuitiv).
+
 ### 4.2 Weitere Erweiterungen
 Hierzu gehören beispielsweise zusätzliche Methoden, Planungs- und Analyseartefakte, Verbesserungen der Projektorganisation oder Anpassungen eines KI-Agenten-Workflows.
 
@@ -505,6 +535,8 @@ _[TODO Aakash: Reflexion in eigenen Worten schreiben. Stichpunkte aus dem Protok
   | MongoDB Node-Treiber `mongodb` 7.9 | https://github.com/mongodb/node-mongodb-native | Apache-2.0 |
   | TypeScript (nur für die Typ-Prüfung) | https://www.typescriptlang.org | Apache-2.0 |
   | `@types/node` (nur Typen) | https://github.com/DefinitelyTyped/DefinitelyTyped | MIT |
+  | Schrift «Days One» (Jovanny Lemonad) | https://fonts.google.com/specimen/Days+One, Dateien in [static/fonts/](static/fonts/) | SIL Open Font License 1.1 ([OFL-DaysOne.txt](static/fonts/OFL-DaysOne.txt)) |
+  | Schrift «Basic» (Sorkin Type) | https://fonts.google.com/specimen/Basic, Dateien in [static/fonts/](static/fonts/) | SIL Open Font License 1.1 ([OFL-Basic.txt](static/fonts/OFL-Basic.txt)) |
   | Favicon (Svelte-Logo aus der Projektvorlage `npx sv create`) | https://github.com/sveltejs/branding | _[TODO Aakash: Lizenz prüfen oder eigenes Favicon verwenden]_ |
   | README-Struktur | Vorlage aus Moodle, Modul Prototyping (ZHAW) | – |
 

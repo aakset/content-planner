@@ -42,8 +42,9 @@ Die Anforderungen sind als **User Stories** nach dem Muster «Als … möchte ic
 | US-20 | Statuswechsel rückgängig machen | Should | umgesetzt (AP9, AP10) |
 | US-21 | Vergessene Posts hervorheben | Could | nicht umgesetzt |
 | US-22 | Eigene Kategorien fürs Team anlegen | Should | umgesetzt (AP16) |
+| US-23 | Als neues Team wissen, was zu tun ist | Should | umgesetzt (AP17) |
 
-**Stand:** 17 umgesetzt, 1 teilweise, 4 nicht umgesetzt. Alle *Must*-Stories sind umgesetzt.
+**Stand:** 18 umgesetzt, 1 teilweise, 4 nicht umgesetzt. Alle *Must*-Stories sind umgesetzt.
 
 ---
 
@@ -106,7 +107,7 @@ Nicht umgesetzt, weil es E-Mail-Versand bräuchte; siehe README Kap. 2 «Abgrenz
 ### US-07 Idee in Sekunden notieren · Must · umgesetzt
 **Als** Lea **möchte ich** eine Idee mit wenigen Angaben festhalten, **damit** sie nicht in meinen Handy-Notizen vergessen geht (Frustpunkt von Lea).
 
-- Gegeben ich bin angemeldet, wenn ich «+ Idee notieren» klicke, Titel und Kategorie angebe und speichere, dann steht die Idee im Board unter «Ideen», und der Toast meldet «Idee notiert.».
+- Gegeben ich bin angemeldet, wenn ich «+ Idee notieren» klicke, dann öffnet sich ein Fenster über der aktuellen Seite; nach dem Speichern bleibe ich auf dieser Seite, die Idee steht im Board unter «Ideen», und der Toast meldet «Idee notiert.».
 - Die Kategorie wähle ich aus 16 Standard-Kategorien oder den eigenen des Teams (farbige Chips).
 - Nur Titel und Kategorie sind Pflicht; die Notiz ist optional (Mitigation aus der User Journey: «Nur wenige Pflichtfelder»).
 - «Von» und das Datum setzt die App selbst.
@@ -139,6 +140,15 @@ Nicht umgesetzt, weil es E-Mail-Versand bräuchte; siehe README Kap. 2 «Abgrenz
 - Gegeben ich bin Admin, dann kann ich selbst hinzugefügte Kategorien auf der Team-Seite entfernen; Standard-Kategorien bleiben, Posts behalten ihre Kategorie.
 
 **Nachweis:** [kategorien.js](../src/lib/server/kategorien.js), [KategorieAuswahl](../src/lib/components/KategorieAuswahl.svelte), [team](../src/routes/team/+page.server.js) · Tests «Kategorien» in [config.test.js](../src/lib/config.test.js), `kategorieAusFormular`, `pruefeKategorieName` in [pruefung.test.js](../src/lib/server/pruefung.test.js) · Prüfungen AP16 · Issue #16
+
+### US-23 Als neues Team wissen, was zu tun ist · Should · umgesetzt
+**Als** Oliver **möchte ich** nach dem Erstellen eines Teams sehen, was als Nächstes zu tun ist, **damit** wir ohne Anleitung starten können.
+
+- Gegeben unser Team ist neu, dann zeigt das Dashboard «Erste Schritte»: Idee notieren, Idee einplanen, Team einladen.
+- Wenn ein Schritt erledigt ist, dann ist er abgehakt («1 von 3 erledigt»); sind alle drei erledigt, verschwindet die Karte.
+- Leere Bereiche (Ideen-Ablage, Board-Spalten) sagen, was hierher gehört, und bieten den passenden Knopf an; der Admin kann den Einladungscode mit einem Klick kopieren.
+
+**Nachweis:** [ErsteSchritte.svelte](../src/lib/components/ErsteSchritte.svelte), [+page.server.js](../src/routes/+page.server.js) · Prüfungen AP17 · Issue #17
 
 ---
 

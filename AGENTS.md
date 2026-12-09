@@ -47,9 +47,12 @@ src/
       kategorien.js  eigene Kategorien eines Teams (`kategorieNamen`, `kategorieHinzufuegen`, `kategorieEntfernen`)
       passwort.js    Passwort-Hash mit scrypt (auch von scripts/testdaten.js genutzt)
       pruefung.js    serverseitige Prüfung der Formulare (`leseFormular`, `pruefeIdee`, `pruefePost`, `pruefeKonto`, `kategorieAusFormular`, `pruefeKategorieName`)
-    components/      wiederverwendbare Svelte-Komponenten (Sidebar, Avatar, Meldung, BoardSpalte, IdeaCard, PostCard, ChipAuswahl, WochenTag, WochenPost, EinplanenPanel, Toast, AnmeldeRahmen, KategorieAuswahl, KategorieEtikett); Personen über `findePerson(id, page.data.mitglieder)`
+    components/      wiederverwendbare Svelte-Komponenten (Sidebar, Avatar, Meldung, BoardSpalte, IdeaCard, PostCard, ChipAuswahl, WochenTag, WochenPost, EinplanenPanel, Toast, AnmeldeRahmen, KategorieAuswahl, KategorieEtikett, IdeeFenster, IdeeFelder, ErsteSchritte); Personen über `findePerson(id, page.data.mitglieder)`
     datum.js         Datumsangaben («heute», «Fr, 27. Nov»), Wochen (Montag, KW, «KW 49 · 30. Nov – 6. Dez»), Gruss nach Tageszeit; Schweizer Zeit
     config.js        feste Werte: Avatar-Farben, `initialen`, Plattformen, 16 Standard-Kategorien mit Farben (`alleKategorien`, `findeKategorie`, `naechsteFarbe`), Status (`naechsterStatus` für «Weiter zu …», `STATUS_EINGEPLANT` für Drag & Drop und «Rückgängig», `STATUS_EINPLANEN` fürs Panel)
+    adresse.js       Rücksprung-Adressen (`zurueckAdresse` nur innerhalb der App, `mitMeldung`, `ohneMeldung`)
+    bewegung.js      Animationen (`senden`/`empfangen`, `flipDauer`, `bewegungReduziert`)
+    ideeFenster.svelte.js  ob das Fenster «Idee notieren» offen ist (`ideeFensterOeffnen`)
     toast.js         Toast-Text aus `?meldung=…&id=…&vorher=…` (`toastAusAdresse`), mit Angaben für «Rückgängig»
   routes/            Seiten und Form Actions
     +layout.server.js  Konto, Team (mit istAdmin) und Mitglieder für alle Seiten
@@ -59,10 +62,10 @@ src/
     abmelden/        Action zum Abmelden
     +page.*          Dashboard: Begrüssung, Wochenraster (?woche=JJJJ-MM-TT), Ideen-Ablage bzw. Panel «Post einplanen» (?einplanen=<id>); Actions `einplanen` und `rueckgaengig`
     board/           Ideen-Board: 4 Spalten nach Status (load aus MongoDB), Actions `weiter` (Status eine Stufe weiter) und `status` (Drag & Drop)
-    ideen/neu/       Idee notieren: Formular + Form Action, danach /board?meldung=neu
-    posts/[id]/      Bearbeiten: Actions `speichern`, `weiter` (speichert mit) und `loeschen`, danach /board?meldung=…&id=…
+    ideen/neu/       Idee notieren: Form Action (auch vom Fenster aus), danach zurück zur Ausgangsseite (`zurueck`) mit ?meldung=neu; die Seite selbst ist der Weg ohne JavaScript
+    posts/[id]/      Bearbeiten: Actions `speichern`, `weiter` (speichert mit) und `loeschen`, danach zurück zur Ausgangsseite (`?zurueck=`, sonst Board)
 scripts/testdaten.js  `npm run testdaten`: Demo-Team + Beispielposts neu, Testkonten (@test.invalid) weg; braucht DB_URI und TESTDATEN_PASSWORT in .env (führt Aakash aus)
-static/              Dateien, die 1:1 ausgeliefert werden
+static/              Dateien, die 1:1 ausgeliefert werden (fonts/: Days One, Basic, Lizenztexte)
 netlify.toml         Build-Einstellungen für Netlify
 docs/
   ki-einsatz.md      Protokoll des KI-Einsatzes (nach jedem Arbeitspaket)
@@ -84,7 +87,7 @@ Ordner, die es noch nicht gibt, entstehen mit dem ersten Arbeitspaket, das sie b
 - **Status:** Idee → In Arbeit → Geplant → Veröffentlicht. Weiterschalten per Knopf «Weiter zu …» auf jeder Karte im Board und auf der Bearbeiten-Seite.
 - **Einplanen:** ~~eigene Seite `/posts/[id]`~~ ab AP9 als Panel im Dashboard (siehe unten); `/posts/[id]` ist die Bearbeiten-Seite.
 - **Dashboard:** Wochenraster mit Woche vor/zurück, Ideen-Ablage (3 neueste + Link zum Board), Begrüssung mit Zahlen.
-- **Styling:** eigenes CSS (globale CSS-Variablen + scoped Styles), kein Tailwind. Schriften laut Figma: Days One (Überschriften) und Basic (Text), Einbau in AP17.
+- **Styling:** eigenes CSS (globale CSS-Variablen + scoped Styles), kein Tailwind. Schriften Days One (Überschriften) und Basic (Text) aus Figma, als Dateien in `static/fonts/` (OFL). Bewegung über `--dauer`, `--kurve`; bei «Bewegung reduzieren» keine Animationen.
 - **Löschen:** Knopf «Löschen» auf der Bearbeiten-Seite.
 - **AP4 (27.11.2026):** Im Formular sind alle 4 Status wählbar; Datum und Uhrzeit als zwei Textfelder.
 - **AP5 (30.11.2026):** Begrüssung nach Tageszeit (Morgen bis 11 Uhr, Tag bis 18 Uhr, dann Abend); Zahlen immer für die aktuelle Woche; Wochenwahl mit «Zur aktuellen Woche».

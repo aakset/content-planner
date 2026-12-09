@@ -14,7 +14,7 @@
 
 <span class="etikett" title="Kategorie: {name}">
 	<span class="punkt" style:background={kategorie.farbe}></span>
-	{name}
+	<span class="name">{name}</span>
 </span>
 
 <style>
@@ -31,6 +31,12 @@
 		line-height: 1.4;
 		color: var(--c-text);
 		white-space: nowrap;
+		overflow: hidden;
+	}
+
+	/* Lange Namen in schmalen Spalten mit «…» kürzen (ganzer Name im Tooltip) */
+	.name {
+		min-width: 0;
 		overflow: hidden;
 		text-overflow: ellipsis;
 	}
