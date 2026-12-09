@@ -5,6 +5,7 @@ import { imTeam, mitgliederIds } from '#lib/server/konten.js';
 import { kategorieNamen } from '#lib/server/kategorien.js';
 import { STATUS_EINGEPLANT, STATUS_EINPLANEN } from '#lib/config.js';
 import { toastAusAdresse } from '#lib/toast.js';
+import { mitMeldung, zurueckAdresse } from '#lib/adresse.js';
 import {
 	gruss,
 	heuteText,
@@ -73,6 +74,12 @@ export async function load({ url, locals }) {
 		neuesteIdeen: ideen.slice(0, 3), // kommen schon neueste zuerst aus der DB
 		// Nur Ideen lassen sich einplanen; eine unbekannte ID schliesst das Panel einfach
 		einplanen: ideen.find((idee) => idee.id === url.searchParams.get('einplanen')) ?? null,
+		// Für «Erste Schritte»: Gibt es schon eine Idee bzw. einen eingeplanten Post?
+		ersteSchritte: {
+			idee: posts.length > 0,
+			eingeplant: eingeplant.length > 0,
+			ersteIdee: ideen[0]?.id ?? null
+		},
 		toast: toastAusAdresse(url, posts, team.name)
 	};
 }
@@ -133,9 +140,7 @@ export const actions = {
 		const zurueck = String(formData.get('zurueck') ?? '/');
 
 		// Nur Adressen innerhalb der App (verhindert Weiterleitungen auf fremde Seiten)
-		const ziel = zurueck.startsWith('/') && !zurueck.startsWith('//') ? zurueck : '/';
-		/** @param {string} meldung */
-		const mitMeldung = (meldung) => `${ziel}${ziel.includes('?') ? '&' : '?'}meldung=${meldung}&id=${id}`;
+		const ziel = zurueckAdresse(zurueck, '/');
 
 		let meldung = 'rueckgaengig-fehler';
 		try {
@@ -162,6 +167,6 @@ export const actions = {
 			console.error('Rückgängig fehlgeschlagen:', err);
 		}
 
-		redirect(303, mitMeldung(meldung));
+		redirect(303, mitMeldung(ziel, { meldung, id }));
 	}
 };

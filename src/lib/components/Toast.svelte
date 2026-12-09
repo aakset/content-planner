@@ -55,6 +55,15 @@
 		background: var(--c-dunkel);
 		color: var(--c-weiss);
 		box-shadow: 0 4px 16px rgb(0 0 0 / 0.25);
+		animation: herein var(--dauer-lang) var(--kurve);
+	}
+
+	/* Gleitet von unten herein (bei «Bewegung reduzieren» ohne Animation, siehe app.css) */
+	@keyframes herein {
+		from {
+			opacity: 0;
+			transform: translate(-50%, 16px);
+		}
 	}
 
 	.erfolg .text::before {

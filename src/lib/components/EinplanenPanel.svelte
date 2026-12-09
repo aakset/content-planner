@@ -116,10 +116,18 @@
 
 <style>
 	.panel {
+		animation: aufklappen var(--dauer-lang) var(--kurve);
 		border: 1px solid var(--c-text);
 		border-radius: var(--radius-gross);
 		background: var(--c-weiss);
 		overflow: hidden;
+	}
+
+	@keyframes aufklappen {
+		from {
+			opacity: 0;
+			transform: translateX(12px);
+		}
 	}
 
 	.idee {

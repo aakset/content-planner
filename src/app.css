@@ -1,17 +1,46 @@
-/* Globale Stile: Farben und Grundstile aus dem Figma-Mockup.
+/* Globale Stile: Farben, Schriften und Grundstile aus dem Figma-Mockup.
    Komponenten verwenden diese Variablen in ihren eigenen <style>-Blöcken. */
 
+/* Schriften aus dem Mockup (Figma): Days One für Überschriften, Basic für Text.
+   Beide unter der SIL Open Font License (static/fonts/OFL-*.txt); die Dateien liegen im Projekt,
+   damit der Browser keine Anfrage an Google schickt. */
+@font-face {
+	font-family: 'Days One';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/days-one-latin.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Basic';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/basic-latin.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: 'Basic';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/basic-latin-ext.woff2') format('woff2');
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 :root {
-	/* Farben (aus dem Mockup gemessen) */
-	--c-dunkel: #262f40; /* Seitenleiste, Toast, aktiver Status */
+	/* Farben (aus dem Mockup bzw. der Figma-Datei) */
+	--c-dunkel: #1b2332; /* Seitenleiste, Toast, aktiver Status */
 	--c-dunkel-aktiv: #7f8592; /* Team-Box und aktiver Menüpunkt */
-	--c-gelb: #fdf3c4; /* Ideen, «+ Idee notieren» */
+	--c-gelb: #fff0b1; /* Ideen, «+ Idee notieren» */
 	--c-instagram: #e26f8f;
 	--c-tiktok: #54ab8f;
 	--c-in-arbeit: #e59e40;
 	--c-geplant: #54aa6f;
-	--c-spalte: #f7f8f9; /* Tag-Spalte, Board-Spalte */
-	--c-heute: #ecf2f7; /* heutiger Tag */
+	--c-spalte: #f5f6f8; /* Tag-Spalte, Board-Spalte */
+	--c-heute: #e8eff7; /* heutiger Tag */
 	--c-text: #000000;
 	--c-text-grau: #6b7280;
 	--c-rand: #9ea2a9;
@@ -19,12 +48,34 @@
 	--c-fehler: #b42318;
 	--c-fokus: #2c6ff7;
 
-	/* Schriften: vorläufig Systemschrift, bis die Figma-Schriften feststehen */
-	--font-heading: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-	--font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	/* Schriften (siehe @font-face oben); Systemschrift als Ersatz, bis sie geladen sind */
+	--font-heading: 'Days One', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--font-body: 'Basic', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
-	--radius: 8px;
+	--radius: 10px;
 	--radius-gross: 12px;
+
+	/* Bewegung: kurze, weiche Übergänge; bei «Bewegung reduzieren» 0 (siehe unten) */
+	--dauer: 180ms;
+	--dauer-lang: 260ms;
+	--kurve: cubic-bezier(0.2, 0.8, 0.2, 1);
+	--schatten: 0 1px 2px rgb(16 24 40 / 0.06);
+	--schatten-hoch: 0 6px 16px rgb(16 24 40 / 0.12);
+}
+
+/* Wer im System «Bewegung reduzieren» eingestellt hat, bekommt keine Animationen */
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--dauer: 0ms;
+		--dauer-lang: 0ms;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0ms !important;
+		transition-duration: 0ms !important;
+	}
 }
 
 *,
@@ -37,22 +88,24 @@ body {
 	margin: 0;
 	font-family: var(--font-body);
 	font-size: 16px;
-	line-height: 1.4;
+	line-height: 1.45;
 	color: var(--c-text);
 	background: var(--c-weiss);
+	-webkit-font-smoothing: antialiased;
 }
 
+/* Days One hat nur eine Strichstärke: nicht künstlich fett machen */
 h1,
 h2,
 h3 {
 	font-family: var(--font-heading);
-	font-weight: 800;
+	font-weight: 400;
 	line-height: 1.2;
 	margin: 0 0 0.5rem;
 }
 
 h1 {
-	font-size: 1.6rem;
+	font-size: 1.7rem;
 }
 
 a {
@@ -63,15 +116,29 @@ a {
 .knopf {
 	display: inline-block;
 	padding: 0.6rem 1.2rem;
-	border: 1px solid var(--c-text);
+	border: 1px solid var(--c-dunkel);
 	border-radius: var(--radius);
-	background: var(--c-text);
+	background: var(--c-dunkel);
 	color: var(--c-weiss);
 	font: inherit;
-	font-weight: 600;
+	font-size: 1rem;
 	text-align: center;
 	text-decoration: none;
 	cursor: pointer;
+	transition:
+		transform var(--dauer) var(--kurve),
+		box-shadow var(--dauer) var(--kurve),
+		background var(--dauer);
+}
+
+.knopf:hover {
+	box-shadow: var(--schatten-hoch);
+	transform: translateY(-1px);
+}
+
+.knopf:active {
+	transform: translateY(0);
+	box-shadow: none;
 }
 
 .knopf-hell {
@@ -101,10 +168,24 @@ textarea {
 	border-radius: var(--radius);
 	font: inherit;
 	background: var(--c-weiss);
+	transition: border-color var(--dauer), box-shadow var(--dauer);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+	box-shadow: 0 0 0 3px rgb(44 111 247 / 0.15);
 }
 
 /* Sichtbarer Fokus für Tastatur-Bedienung */
 :focus-visible {
 	outline: 2px solid var(--c-fokus);
 	outline-offset: 2px;
+}
+
+/* Sanfter Übergang zwischen Seiten (View Transitions, siehe +layout.svelte) */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: var(--dauer-lang);
+	animation-timing-function: var(--kurve);
 }

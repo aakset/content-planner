@@ -1,6 +1,7 @@
 <script>
 	import { page } from '$app/state';
 	import Avatar from '#lib/components/Avatar.svelte';
+	import { ideeFensterOeffnen } from '#lib/ideeFenster.svelte.js';
 
 	// Angemeldete Person und Team kommen aus +layout.server.js
 	const konto = $derived(page.data.konto);
@@ -38,7 +39,8 @@
 		{/each}
 	</nav>
 
-	<a class="knopf knopf-gelb neu" href="/ideen/neu">+ Idee notieren</a>
+	<!-- Öffnet mit JavaScript ein Fenster; ohne JavaScript die Seite /ideen/neu -->
+	<a class="knopf knopf-gelb neu" href="/ideen/neu" onclick={ideeFensterOeffnen}>+ Idee notieren</a>
 
 	<div class="person">
 		{#if konto?.initialen}
@@ -66,7 +68,7 @@
 
 	.logo {
 		font-family: var(--font-heading);
-		font-weight: 800;
+		font-weight: 400;
 		font-size: 1.4rem;
 		text-decoration: none;
 	}

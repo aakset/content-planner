@@ -4,8 +4,11 @@ import { kategorieAusFormular, leseFormular, pruefePost } from '#lib/server/prue
 import { kategorieHinzufuegen, kategorieNamen } from '#lib/server/kategorien.js';
 import { naechsterStatus } from '#lib/config.js';
 import { imTeam, mitgliederIds } from '#lib/server/konten.js';
+import { mitMeldung, zurueckAdresse } from '#lib/adresse.js';
+import { toastAusAdresse } from '#lib/toast.js';
 
-export async function load({ params, locals }) {
+// Rücksprung: ?zurueck=… in der Adresse (z. B. vom Dashboard), sonst ins Board
+export async function load({ params, locals, url }) {
 	const { team } = imTeam(locals);
 	let post;
 	try {
@@ -17,7 +20,11 @@ export async function load({ params, locals }) {
 	if (!post) {
 		error(404, 'Diesen Post gibt es nicht.');
 	}
-	return { post };
+	return {
+		post,
+		zurueck: zurueckAdresse(url.searchParams.get('zurueck'), '/board'),
+		toast: toastAusAdresse(url, [post])
+	};
 }
 
 export const actions = {
@@ -63,7 +70,7 @@ export const actions = {
 			error(404, 'Diesen Post gibt es nicht.');
 		}
 
-		redirect(303, '/board?meldung=gespeichert');
+		redirect(303, mitMeldung(zurueckAdresse(String(formData.get('zurueck') ?? ''), '/board'), { meldung: 'gespeichert' }));
 	},
 
 	// Knopf «Weiter zu …»: speichert alle Eingaben und setzt den Status eine Stufe weiter
@@ -115,12 +122,20 @@ export const actions = {
 			return fail(500, { werte, fehler });
 		}
 
-		redirect(303, `/board?meldung=status-${naechster.id}&id=${params.id}&vorher=${post.status}`);
+		redirect(
+			303,
+			mitMeldung(zurueckAdresse(String(formData.get('zurueck') ?? ''), '/board'), {
+				meldung: `status-${naechster.id}`,
+				id: params.id,
+				vorher: post.status
+			})
+		);
 	},
 
 	// Knopf «Löschen» (die Rückfrage passiert vorher im Browser)
-	loeschen: async ({ params, locals }) => {
+	loeschen: async ({ request, params, locals }) => {
 		const { team } = imTeam(locals);
+		const zurueck = zurueckAdresse(String((await request.formData()).get('zurueck') ?? ''), '/board');
 		try {
 			await postLoeschen(params.id, team.id);
 		} catch (err) {
@@ -129,6 +144,6 @@ export const actions = {
 			const fehler = { allgemein: 'Der Post konnte nicht gelöscht werden. Versuch es nochmals.' };
 			return fail(500, { fehler });
 		}
-		redirect(303, '/board?meldung=geloescht');
+		redirect(303, mitMeldung(zurueck, { meldung: 'geloescht' }));
 	}
 };

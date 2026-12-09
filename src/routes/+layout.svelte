@@ -2,6 +2,9 @@
 	import '../app.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import { page } from '$app/state';
+	import { onNavigate } from '$app/navigation';
+	import IdeeFenster from '#lib/components/IdeeFenster.svelte';
+	import { bewegungReduziert } from '#lib/bewegung.js';
 	import Sidebar from '#lib/components/Sidebar.svelte';
 	import Toast from '#lib/components/Toast.svelte';
 
@@ -9,6 +12,19 @@
 	let { data, children } = $props();
 
 	// Seiten, die einen Toast zeigen, geben ihn in ihren Daten mit (Dashboard und Board)
+	// Sanfter Übergang beim Wechsel auf eine andere Seite (View Transitions des Browsers).
+	// Nur bei einem anderen Pfad: Aktionen auf derselben Seite animieren die Karten selbst.
+	onNavigate((navigation) => {
+		if (!document.startViewTransition || bewegungReduziert()) return;
+		if (navigation.from?.url.pathname === navigation.to?.url.pathname) return;
+		return new Promise((fertig) => {
+			document.startViewTransition(async () => {
+				fertig();
+				await navigation.complete;
+			});
+		});
+	});
+
 	const toast = $derived(/** @type {import('#lib/toast.js').Toast | null | undefined} */ (page.data.toast));
 </script>
 
@@ -25,6 +41,7 @@
 			{@render children()}
 		</main>
 	</div>
+	<IdeeFenster />
 {:else}
 	<!-- Login, Registrieren und Team wählen bringen ihr eigenes Layout mit (Mockup S. 1–2) -->
 	{@render children()}
@@ -40,7 +57,7 @@
 <style>
 	.app {
 		display: grid;
-		grid-template-columns: 260px 1fr;
+		grid-template-columns: 232px 1fr;
 		min-height: 100vh;
 	}
 

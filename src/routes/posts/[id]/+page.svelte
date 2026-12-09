@@ -44,6 +44,7 @@
 <div class="rahmen">
 	<!-- novalidate: die Prüfung macht der Server, damit überall dieselben Meldungen erscheinen -->
 	<form method="POST" action="?/speichern" use:enhance novalidate>
+		<input type="hidden" name="zurueck" value={data.zurueck} />
 		<div class="feld">
 			<label for="titel">Titel des Posts</label>
 			<input
@@ -133,12 +134,13 @@
 				<!-- formaction: schickt dasselbe Formular an die Action «weiter» statt «speichern» -->
 				<button class="knopf knopf-hell" type="submit" formaction="?/weiter">Weiter zu {naechster.name}</button>
 			{/if}
-			<a href="/board">Abbrechen</a>
+			<a href={data.zurueck}>Abbrechen</a>
 		</div>
 	</form>
 
 	<!-- Eigenes Formular, damit «Löschen» nicht die Felder oben mitschickt -->
 	<form method="POST" action="?/loeschen" use:enhance={fragenVorLoeschen} class="loeschen">
+		<input type="hidden" name="zurueck" value={data.zurueck} />
 		<button class="knopf knopf-hell" type="submit">Löschen</button>
 	</form>
 </div>

@@ -8,6 +8,20 @@
 
 	/** @type {import('#lib/config.js').Kategorie[]} */
 	const kategorien = $derived(data.kategorien ?? []);
+
+	// «Code kopieren» nur, wenn der Browser die Zwischenablage anbietet (ohne JavaScript: Code abschreiben)
+	let kopierbar = $state(false);
+	let kopiert = $state(false);
+	$effect(() => {
+		kopierbar = Boolean(navigator.clipboard);
+	});
+
+	async function codeKopieren() {
+		if (!data.code) return;
+		await navigator.clipboard.writeText(data.code);
+		kopiert = true;
+		setTimeout(() => (kopiert = false), 2500);
+	}
 </script>
 
 <svelte:head>
@@ -19,7 +33,13 @@
 <section class="code" aria-labelledby="code-titel">
 	<h2 id="code-titel">Einladungscode</h2>
 	{#if data.code}
-		<p class="wert">{data.code}</p>
+		<div class="code-zeile">
+			<p class="wert">{data.code}</p>
+			{#if kopierbar}
+				<button class="knopf knopf-hell kopieren" type="button" onclick={codeKopieren}>Code kopieren</button>
+			{/if}
+			<span class="bestaetigung" role="status">{kopiert ? 'Code kopiert.' : ''}</span>
+		</div>
 		<p>Gib diesen Code neuen Mitgliedern. Sie geben ihn nach der Registrierung unter «Einem Team beitreten» ein.</p>
 	{:else}
 		<p>Den Code für neue Mitglieder hat dein Team-Admin {data.adminName}.</p>
@@ -105,8 +125,30 @@
 		margin-bottom: 0.4rem !important;
 		font-family: var(--font-heading);
 		font-size: 1.8rem;
-		font-weight: 800;
+		font-weight: 400;
 		letter-spacing: 0.05em;
+	}
+
+	.code-zeile {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.8rem;
+		margin-bottom: 0.4rem;
+	}
+
+	.code-zeile .wert {
+		margin-bottom: 0 !important;
+	}
+
+	.kopieren {
+		padding: 0.35rem 0.9rem;
+		font-size: 0.9rem;
+	}
+
+	.bestaetigung {
+		font-size: 0.9rem;
+		color: var(--c-geplant);
 	}
 
 	.liste {

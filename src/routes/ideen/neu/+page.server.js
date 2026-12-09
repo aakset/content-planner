@@ -3,6 +3,7 @@ import { ideeErstellen } from '#lib/server/posts.js';
 import { kategorieAusFormular, leseFormular, pruefeIdee } from '#lib/server/pruefung.js';
 import { kategorieHinzufuegen, kategorieNamen } from '#lib/server/kategorien.js';
 import { imTeam } from '#lib/server/konten.js';
+import { mitMeldung, zurueckAdresse } from '#lib/adresse.js';
 
 export const actions = {
 	// Wird beim Absenden des Formulars auf dem Server ausgeführt.
@@ -38,7 +39,7 @@ export const actions = {
 			return fail(500, { werte, neueKategorie: kat.eingetippt, fehler });
 		}
 
-		// Erfolg: zum Board, dort erscheint «Idee notiert.»
-		redirect(303, '/board?meldung=neu');
+		// Erfolg: zurück auf die Seite, von der aus notiert wurde (ohne Angabe: Board), mit «Idee notiert.»
+		redirect(303, mitMeldung(zurueckAdresse(String(formData.get('zurueck') ?? ''), '/board'), { meldung: 'neu' }));
 	}
 };

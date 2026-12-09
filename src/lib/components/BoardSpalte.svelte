@@ -8,10 +8,12 @@
 	 *   anzahl: number,
 	 *   hervorheben?: boolean,
 	 *   ablegen?: () => void,
+	 *   leer?: import('svelte').Snippet,
 	 *   children: import('svelte').Snippet
 	 * }}
+	 * `leer`: Hinweis, wenn die Spalte keine Karten hat.
 	 */
-	let { titel, anzahl, hervorheben = false, ablegen, children } = $props();
+	let { titel, anzahl, hervorheben = false, ablegen, leer, children } = $props();
 
 	/** @param {DragEvent} event */
 	function ueber(event) {
@@ -34,7 +36,9 @@
 	</header>
 
 	{#if anzahl === 0}
-		<p class="leer">Noch nichts hier.</p>
+		<div class="leer">
+			{#if leer}{@render leer()}{:else}Noch nichts hier.{/if}
+		</div>
 	{:else}
 		<div class="karten">
 			{@render children()}
@@ -82,7 +86,13 @@
 	}
 
 	.leer {
-		margin: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.6rem;
+		padding: 1rem;
+		border: 1.5px dashed var(--c-rand);
+		border-radius: var(--radius);
 		font-size: 0.9rem;
 		color: var(--c-text-grau);
 	}

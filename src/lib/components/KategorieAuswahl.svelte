@@ -6,9 +6,10 @@
 	 * Auswahl der Kategorie als farbige Chips (Radio-Buttons) und «+ Neue Kategorie».
 	 * Eine neu eingetippte Kategorie hat Vorrang; der Server legt sie beim Speichern im Team an.
 	 * `<details>` klappt das Eingabefeld auch ohne JavaScript auf.
-	 * @type {{ gewaehlt: string, neu?: string, fehler?: string }}
+	 * `id`: Vorsilbe für die IDs, falls das Formular zweimal auf der Seite steht (Seite und Fenster).
+	 * @type {{ gewaehlt: string, neu?: string, fehler?: string, id?: string }}
 	 */
-	let { gewaehlt, neu = '', fehler } = $props();
+	let { gewaehlt, neu = '', fehler, id = 'kategorie' } = $props();
 
 	/** @type {import('#lib/config.js').Kategorie[]} */
 	const kategorien = $derived(page.data.kategorien ?? []);
@@ -20,7 +21,7 @@
 	);
 </script>
 
-<fieldset class:ungueltig={fehler} aria-describedby={fehler ? 'kategorie-fehler' : undefined}>
+<fieldset class:ungueltig={fehler} aria-describedby={fehler ? `${id}-fehler` : undefined}>
 	<legend>Kategorie</legend>
 	<div class="chips">
 		{#each liste as kategorie (kategorie.name)}
@@ -33,9 +34,9 @@
 
 	<details class="neu" open={neu !== ''}>
 		<summary>+ Neue Kategorie</summary>
-		<label class="unsichtbar" for="neueKategorie">Name der neuen Kategorie</label>
+		<label class="unsichtbar" for="{id}-neu">Name der neuen Kategorie</label>
 		<input
-			id="neueKategorie"
+			id="{id}-neu"
 			name="neueKategorie"
 			maxlength={KATEGORIE_MAX}
 			placeholder="z. B. Vereinsreise"
@@ -46,7 +47,7 @@
 	</details>
 
 	{#if fehler}
-		<p class="feld-fehler" id="kategorie-fehler">{fehler}</p>
+		<p class="feld-fehler" id="{id}-fehler">{fehler}</p>
 	{/if}
 </fieldset>
 

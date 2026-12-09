@@ -74,8 +74,16 @@
 		box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
 	}
 
+	.karte {
+		transition:
+			transform var(--dauer) var(--kurve),
+			box-shadow var(--dauer) var(--kurve);
+	}
+
+	/* Leicht anheben beim Darüberfahren */
 	.karte:hover {
-		box-shadow: 0 2px 6px rgb(0 0 0 / 0.12);
+		box-shadow: var(--schatten-hoch);
+		transform: translateY(-2px);
 	}
 
 	.instagram {
