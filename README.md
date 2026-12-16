@@ -8,7 +8,7 @@
 | Verfasser/in | Aakash Sethi, WIN.25HS.VZBISa |
 | GitHub-Repository | https://github.com/aakset/content-planner |
 | Aktuelle App | https://contentplannnner.netlify.app |
-| Getestete Version | _[TODO Aakash: Link auf das separate Deployment der getesteten Version; Commit/Tag]_ |
+| Getestete Version | Git-Tag [`evaluation-v1`](https://github.com/aakset/content-planner/tree/evaluation-v1) (Branch `dev`). Getestet lokal, weil Netlify bis 28.12.2026 nicht baut. _[TODO Aakash: Link auf das separate Deployment dieses Stands nach dem 28.12. ergänzen]_ |
 | Testzugänge | Demo-Team «TV Musterhausen» mit vier Testkonten (Lea Mustermann als Admin, Tim, Sara, Oli), z. B. `lea@musterhausen.test`. Das Passwort steht bewusst nicht im öffentlichen Repository; es wird bei der Abgabe auf Moodle mitgeliefert. Alternativ ein eigenes Konto registrieren und ein Team erstellen. |
 | Figma / Referenz-Mockup | [Figma-Prototyp (klickbar)](https://www.figma.com/proto/tQ42FcbI6El99cKelcj09L/Content-Planer-Mockup?node-id=1-7&p=f&viewport=-211%2C239%2C0.1&t=KktlcfWTkZNC5a1k-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A3&page-id=0%3A1) · PDF-Export: [Content-Planer Mockup.pdf](Content-Planer%20Mockup.pdf) |
 | Weitere Artefakte [Optional] | Ideenfindung (Problemräume, Problemraum-Analyse, HMW, Recherche): [docs/artefakte/ideenfindung.pdf](docs/artefakte/ideenfindung.pdf) · Skizzieren (Proto-Personas, Crazy 8s, Skizzen, User Journey Map): [docs/artefakte/skizzieren.pdf](docs/artefakte/skizzieren.pdf) · UI-Prototyp Woche 10 (Workflows, Designentscheide): [docs/artefakte/ui-prototyp-woche10.pdf](docs/artefakte/ui-prototyp-woche10.pdf), Flowcharts als draw.io-Datei: [docs/artefakte/workflows.drawio](docs/artefakte/workflows.drawio) · Projektboard: [Issues](https://github.com/aakset/content-planner/issues) und [Meilensteine](https://github.com/aakset/content-planner/milestones) · User Stories: [docs/user-stories.md](docs/user-stories.md) · Arbeitspaket-Pläne: [docs/plans/](docs/plans/) · KI-Protokoll: [docs/ki-einsatz.md](docs/ki-einsatz.md) |
@@ -271,7 +271,7 @@ Beschreibt die Gestaltung und Interaktion.
 #### 3.4.2. Umsetzung (Technik)
 Fasst die technische Realisierung zusammen.
 - **Technologie-Stack:** SvelteKit 3 (verbindliche Vorgabe) mit Svelte 5 (Runes-Modus), JavaScript mit JSDoc-Typen (`strict`), MongoDB Atlas über den offiziellen Treiber `mongodb`, Deployment mit `@sveltejs/adapter-netlify`. Eigenes CSS (globale CSS-Variablen in [src/app.css](src/app.css) und scoped Styles in den Komponenten), keine UI-Bibliothek.
-- **Tooling:** Visual Studio Code (Code lesen und prüfen; ab 02.12.2026 mit der Erweiterung Claude Code) _[TODO Aakash: weitere VS-Code-Erweiterungen ergänzen, z. B. Svelte for VS Code]_, Figma (Mockup), draw.io (Flowcharts), npm, Git/GitHub, Netlify (automatisches Deployment bei jedem Push auf `main`), MongoDB Atlas. Prüfung mit `npm run check` (`svelte-kit sync` + `svelte-check`), `npm test` (Vitest, 64 Unit-Tests) und `npm run build`. Zum Einsatz von KI siehe [Kapitel 6](#6-ki-deklaration).
+- **Tooling:** Visual Studio Code (Code lesen und prüfen; ab 02.12.2026 mit der Erweiterung Claude Code) _[TODO Aakash: weitere VS-Code-Erweiterungen ergänzen, z. B. Svelte for VS Code]_, Figma (Mockup), draw.io (Flowcharts), npm, Git/GitHub, Netlify (automatisches Deployment bei jedem Push auf `main`), MongoDB Atlas. Prüfung mit `npm run check` (`svelte-kit sync` + `svelte-check`), `npm test` (Vitest, 81 Unit-Tests) und `npm run build`. Zum Einsatz von KI siehe [Kapitel 6](#6-ki-deklaration).
 - **Vorgehen bei der Implementierung:** Die Umsetzung war in sieben Arbeitspakete aufgeteilt: AP1 Deployment & DB · AP2 Layout & Design · AP3 Idee notieren + Ideen-Board · AP4 Einplanen/Bearbeiten · AP5 Wochenansicht · AP6 Status weiterschalten · AP7 Abschluss. Jedes Paket begann mit einem kurzen Plan (Ziel, Schritte, sichtbare Texte, Browser-Test), den ich freigegeben habe; die Pläne liegen in [docs/plans/](docs/plans/). Umgesetzt hat der KI-Agent Claude Code, nach jedem Schritt mit Typ-Prüfung und Build, danach Commit und Push. Am Ende jedes Pakets habe ich höchstens drei konkrete Tests im Browser (meist auf Netlify) gemacht; erst nach bestandenem Test ging es weiter. Details zur Aufgabenteilung mit der KI in [Kapitel 6](#6-ki-deklaration).
 - **Struktur & Komponenten:**
 
@@ -322,17 +322,33 @@ Fasst die technische Realisierung zusammen.
 
 > **Hinweis:** Die Evaluation muss nachvollziehbar dokumentiert sein. Belegt die beschriebenen Beobachtungen und Resultate durch geeignete Nachweise und verlinkt diese im Feld «Nachweise». Die Materialien können im Repository abgelegt oder im Anhang aufgeführt werden. Personenbezogene Angaben sind zu anonymisieren.
 
-_[TODO Aakash: Kapitel ausfüllen]_
+_[TODO Aakash: Ergebnisse nach den Tests eintragen (Kennzahlen, Nachweise, Zusammenfassung, Verbesserungen)]_
 
-- **Getestete Version:** Separat deployt; Link und Commit/Tag siehe «Getestete Version» in der [Projektübersicht](#projektübersicht--zugänge).
-- **Ziele der Prüfung:** _[welche Fragen sollen beantwortet werden?]_  
-- **Vorgehen:** _[moderiert/unmoderiert; remote/on-site]_  
-- **Stichprobe:** _[Mit wem wurde getestet? Profil; Anzahl]_  
-- **Aufgaben/Szenarien:** _[Ausformulierte Testaufgaben]_  
-- **Kennzahlen & Beobachtungen:** _[z. B. Erfolgsquote, Zeitbedarf, qualitative Findings]_  
-- **Nachweise:** _[Verweise auf anonymisierte Testprotokolle, Beobachtungsnotizen, Auswertungstabellen oder andere geeignete Belege für die beschriebenen Beobachtungen und Resultate]_
-- **Zusammenfassung der Resultate:** _[Wichtigste Erkenntnisse; 2-4 Sätze]_  
-- **Abgeleitete Verbesserungen:** _[Anforderungen, die als nächstes umgesetzt werden sollten, priorisiert, kurz begründet. Umgesetzte Verbesserungen hier kurz beschreiben. Gehen sie über den Mindestumfang hinaus, zusätzlich nach dem Schema in Kap. 4 dokumentieren.]_
+- **Getestete Version:** Git-Tag [`evaluation-v1`](https://github.com/aakset/content-planner/tree/evaluation-v1) auf Branch `dev`, lokal mit `npm run dev` auf dem Laptop des Testleiters (Netlify baut bis 28.12.2026 nicht). Vor jeder Testperson setzt `npm run testdaten` die gleichen Startdaten. Link auf das separate Deployment siehe [Projektübersicht](#projektübersicht--zugänge).
+- **Ziele der Prüfung:** Die Evaluation prüft die Annahmen aus [Kap. 2](#2-lösungsidee) und die zentralen User Stories ([docs/evaluation/README.md](docs/evaluation/README.md)):
+  - F1: Erfassen die Testpersonen die Wochenübersicht auf Anhieb (was erscheint wann, wer ist zuständig)?
+  - F2: Lässt sich eine Idee in wenigen Sekunden festhalten, auch mit einer neuen Kategorie?
+  - F3: Finden die Testpersonen ohne Hilfe den Weg von der Idee zum eingeplanten Post?
+  - F4: Wird der Stand eines Posts nachgeführt, und über welchen Weg (Knopf «Weiter zu …» oder Ziehen im Board)?
+  - F5: Ist verständlich, wie neue Leute über den Einladungscode ins Team kommen?
+  - F6: Wie gebrauchstauglich wirkt die App insgesamt (SUS)?
+- **Vorgehen:** Moderierter Test vor Ort am Laptop, etwa 10 Minuten pro Person, mit lautem Denken. Die Aufgaben liegen schriftlich vor. Der Testleiter greift möglichst nicht ein und gibt erst nach etwa 2 Minuten ohne Fortschritt einen Hinweis; diskutiert wird am Schluss. Erhoben werden pro Aufgabe Erfolg (selbständig, mit Hinweis, nicht gelöst), Zeit, Fehler und Umwege sowie der gewählte Weg. Am Schluss folgen der Fragebogen System Usability Scale (SUS) und vier Abschlussfragen. Festgehalten wird pro Person in einem Protokoll mit Feedback Grid; ausgewertet wird mit einer Issue Map mit Schweregrad 0–4 nach Nielsen. Unterlagen: [Testplan](docs/evaluation/README.md), [Testfälle mit Eingaben und erwarteten Ergebnissen](docs/evaluation/testfaelle.md), [Protokoll-Vorlage](docs/evaluation/protokoll-vorlage.md), [SUS](docs/evaluation/sus.md), [Auswertung](docs/evaluation/auswertung.md).
+- **Stichprobe:** Geplant sind 5 Testpersonen, davon mindestens 2 Mitstudierende im Unterricht, die den Prototyp noch nicht kennen, und wenn möglich Personen, die Social Media für einen Verein oder ein kleines Team betreuen. Pro Person werden nur ein Code (TP1–TP5), das ungefähre Alter, die Rolle und die Erfahrung mit Social-Media-Planung erfasst. _[TODO Aakash: tatsächliche Stichprobe eintragen]_
+- **Aufgaben/Szenarien:** ([Aufgabenblatt](docs/evaluation/aufgaben.md), als [PDF](docs/evaluation/aufgaben.pdf))
+
+  _Ausgangslage:_ Sie sind Lea Mustermann und betreuen im Vorstand des Turnvereins «TV Musterhausen» zusammen mit Tim, Sara und Oli den Instagram- und den TikTok-Auftritt des Vereins. Ideen für Beiträge entstehen bei Ihnen oft spontan, zum Beispiel im Training. Sie sind am Laptop bereits angemeldet. Sie wollen die Beiträge des Vereins für die nächsten Tage organisieren.
+  1. Sie möchten wissen, welcher Beitrag diese Woche am Samstag erscheint und wer sich darum kümmert.
+  2. Im Training ist die Idee entstanden, ein kurzes Video mit den Aufwärmübungen zu drehen. Sie möchten diese Idee festhalten, bevor sie vergessen geht. Inhaltlich gehört sie zum Thema «Trainingstipps», das es bei Ihnen bisher noch nicht gibt.
+  3. Das Aufwärmvideo soll am Mittwoch nächster Woche um 18:00 Uhr auf TikTok erscheinen, und Tim übernimmt den Dreh. Sie möchten das so festlegen, damit alle im Team Bescheid wissen.
+  4. Sara meldet Ihnen, dass der Beitrag zu den neuen Trainingszeiten fertig vorbereitet ist und nur noch zum vorgesehenen Zeitpunkt erscheinen muss. Sie möchten das in der App nachführen.
+  5. Mia, ein neues Vereinsmitglied, möchte im Social-Media-Team mithelfen. Sie möchten herausfinden, was Mia braucht, um mitarbeiten zu können, und ihr das weitergeben.
+  - Zusatz (falls Zeit bleibt): Sie merken, dass Sie sich beim Aufwärmvideo vertan haben: Es soll erst am Donnerstag nächster Woche erscheinen. Sie möchten das korrigieren.
+
+  Die Aufgaben vermeiden Begriffe aus der App («einplanen», «Board», «Weiter zu …»), damit sie den Lösungsweg nicht verraten.
+- **Kennzahlen & Beobachtungen:** _[TODO Aakash: nach den Tests aus [docs/evaluation/auswertung.md](docs/evaluation/auswertung.md) übernehmen: Erfolgsquote und Zeit je Aufgabe, SUS-Mittelwert, wichtigste Beobachtungen]_
+- **Nachweise:** _[TODO Aakash: anonymisierte Protokolle in [docs/evaluation/protokolle/](docs/evaluation/protokolle/), Issue Map und Auswertung in [docs/evaluation/auswertung.md](docs/evaluation/auswertung.md), ausgefüllte SUS-Bögen (Scan oder Foto)]_
+- **Zusammenfassung der Resultate:** _[TODO Aakash: wichtigste Erkenntnisse in 2–4 Sätzen]_
+- **Abgeleitete Verbesserungen:** _[TODO Aakash: nach den Tests, priorisiert; Umsetzung in AP13 (#6)]_
 
 ## 4. Erweiterungen [Optional]
 Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erweiterung einem der beiden Unterkapitel zu und beschreibt sie einzeln.
@@ -482,11 +498,11 @@ _[TODO Aakash: Entwurf prüfen und entscheiden, ob du dafür Punkte beanspruchst
 
 #### 4.2.2 Automatisierte Tests mit Vitest
 _[TODO Aakash: Eintrag prüfen]_
-- **Beschreibung & Nutzen:** Die Logik, in der sich Fehler am leichtesten verstecken, ist mit 64 automatisierten Unit-Tests abgesichert, die mit einem Befehl (`npm test`) in unter einer Sekunde laufen: Datumsrechnung in Schweizer Zeit (Wochen, Kalenderwochen inklusive Jahr mit 53 Wochen, Sommerzeit, Begrüssung an den Grenzen 11 und 18 Uhr), die serverseitige Prüfung aller Formulare (Idee, Post, Konto) mit allen Fehlermeldungen und Grenzwerten, die Texte des Toasts und wann «Rückgängig» angeboten wird, die Status-Regeln und der Passwort-Hash. Nutzen: Jede Änderung lässt sich sofort gegen das erwartete Verhalten prüfen, auch die Fälle, die man im Browser kaum nachstellen kann (Mitternacht, Jahreswechsel, Sommerzeit). Die Tests beschreiben zugleich, was die Funktionen tun sollen, und sind mit den User Stories verknüpft ([Kap. 4.2.3](#423-user-stories-mit-akzeptanzkriterien)).
+- **Beschreibung & Nutzen:** Die Logik, in der sich Fehler am leichtesten verstecken, ist mit 81 automatisierten Unit-Tests abgesichert, die mit einem Befehl (`npm test`) in unter einer Sekunde laufen: Datumsrechnung in Schweizer Zeit (Wochen, Kalenderwochen inklusive Jahr mit 53 Wochen, Sommerzeit, Begrüssung an den Grenzen 11 und 18 Uhr), die serverseitige Prüfung aller Formulare (Idee, Post, Konto) mit allen Fehlermeldungen und Grenzwerten, die Texte des Toasts und wann «Rückgängig» angeboten wird, die Status-Regeln und der Passwort-Hash. Nutzen: Jede Änderung lässt sich sofort gegen das erwartete Verhalten prüfen, auch die Fälle, die man im Browser kaum nachstellen kann (Mitternacht, Jahreswechsel, Sommerzeit). Die Tests beschreiben zugleich, was die Funktionen tun sollen, und sind mit den User Stories verknüpft ([Kap. 4.2.3](#423-user-stories-mit-akzeptanzkriterien)).
 - **Abgrenzung zum Mindestumfang:** Der Unterricht verlangt Prüfen im Browser; automatisierte Tests sind nicht Teil des Mindestumfangs. Bis AP14 wurde mit Typ-Prüfung, Build und einmaligen Skripten gegen den Entwicklungsserver geprüft (siehe KI-Protokoll). Neu ist eine dauerhafte, wiederholbare Testsuite im Repository.
 - **Umsetzung:**
   - Vitest 5 als Entwicklungs-Abhängigkeit ([package.json](https://github.com/aakset/content-planner/blob/dev/package.json), Befehl `npm test`); es wird nicht mit der App ausgeliefert.
-  - Testdateien neben dem Code: [datum.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/datum.test.js) (24 Tests), [pruefung.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/pruefung.test.js) (15), [toast.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/toast.test.js) (14), [config.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/config.test.js) (7), [passwort.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/passwort.test.js) (4).
+  - Testdateien neben dem Code: [datum.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/datum.test.js) (24 Tests), [pruefung.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/pruefung.test.js) (21), [toast.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/toast.test.js) (14), [config.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/config.test.js) (12), [adresse.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/adresse.test.js) (6), [passwort.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/passwort.test.js) (4).
   - Die Tests brauchen keine Datenbank. Datenbankzugriffe, Form Actions und die Trennung der Teams sind weiterhin über Anfragen an den Entwicklungsserver geprüft (z. B. 35 Prüfungen in AP11, im KI-Protokoll).
   - Gegenprobe: Zwei absichtlich eingebaute Fehler (Begrüssung erst ab 12 statt 11 Uhr; «Zuständig» ohne Team-Prüfung) liessen 4 Tests scheitern; danach wurde der Code zurückgesetzt.
   - Plan: [docs/plans/AP15-tests-user-stories.md](docs/plans/AP15-tests-user-stories.md), Issue [#8](https://github.com/aakset/content-planner/issues/8).
@@ -494,8 +510,8 @@ _[TODO Aakash: Eintrag prüfen]_
 
   ```
   RUN  v5.1.2
-  Test Files  5 passed (5)
-       Tests  64 passed (64)
+  Test Files  6 passed (6)
+       Tests  81 passed (81)
   ```
   _[TODO Aakash: optional Screenshot der Testausgabe im Terminal von VS Code einfügen]_
 - **Bezug zur Evaluation:** Nein.
@@ -538,7 +554,7 @@ _[TODO Aakash: Entwurf der KI prüfen und in deinen eigenen Worten bestätigen o
   - Werkzeuge des Agenten: Terminal (npm, git, curl, GitHub CLI `gh` für Issues und Meilensteine), Browser-Fenster der Desktop-App für Klicktests und Bildschirmfotos, Chrome im Headless-Modus für die Screenshots.
 - **Prüfung & Überarbeitung:**
   - Automatisch nach jedem Schritt: `svelte-check` (Typen) und Produktions-Build.
-  - Automatisierte Unit-Tests (seit AP15): `npm test` führt 64 Tests für Datumsrechnung, Prüfregeln, Toast, Status und Passwort-Hash aus ([Kap. 4.2.2](#422-automatisierte-tests-mit-vitest)).
+  - Automatisierte Unit-Tests (seit AP15): `npm test` führt 81 Tests für Datumsrechnung, Prüfregeln, Toast, Status, Kategorien, Rücksprung-Adressen und Passwort-Hash aus ([Kap. 4.2.2](#422-automatisierte-tests-mit-vitest)).
   - Tests durch den Agenten: alle Fehlerfälle der Formulare, Speichern, Löschen, ungültige IDs, Handybreite; für die Datums- und Wochenfunktionen 20 Einzeltests mit Grenzfällen (Jahreswechsel, Woche 53, Sommerzeit). Diese Tests fanden einen Fehler in der Begrüssung, bevor er sichtbar wurde.
   - Meine Abnahme: konkrete Browser-Tests pro Paket, meist auf Netlify. Der Agent hat danach in der Datenbank nachgesehen, ob die Tests Spuren hinterlassen haben, und zweimal nachgefragt, als das nicht der Fall war.
   - Fehler, die passiert sind, stehen offen im [Protokoll](docs/ki-einsatz.md#nicht-gut-gelaufen--korrigiert), z. B.: AP1 wurde zu früh als bestanden eingetragen; ein Testskript hat eine Test-Idee von mir überschrieben; ein Plan nahm eine veraltete SvelteKit-Schnittstelle an (vom Agenten beim Umsetzen im installierten Paket nachgeprüft und korrigiert).

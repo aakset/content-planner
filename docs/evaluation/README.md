@@ -1,14 +1,15 @@
 # Usability-Evaluation – Testplan
 
-_[TODO Aakash: Entwurf der KI nach dem Aufgabenblatt «Übung – Usability Evaluation»; vor dem Test prüfen und bei Bedarf anpassen]_
+Nach dem Aufgabenblatt «Übung – Usability Evaluation» (Moodle). Von Aakash am 16.12.2026 freigegeben.
 
 Unterlagen in diesem Ordner:
 
 | Datei | Wofür |
 |---|---|
-| [aufgaben.md](aufgaben.md) | Ausgangslage und Aufgaben für die Testpersonen (ausdrucken oder auf dem Handy zeigen) |
+| [aufgaben.md](aufgaben.md) / [aufgaben.pdf](aufgaben.pdf) | Ausgangslage und Aufgaben für die Testpersonen (ausdrucken oder auf dem Handy zeigen) |
+| [testfaelle.md](testfaelle.md) / [testfaelle.pdf](testfaelle.pdf) | Pro Aufgabe: Startzustand, Eingaben, erwartetes Ergebnis, wann gelöst; Probedurchlauf |
 | [protokoll-vorlage.md](protokoll-vorlage.md) | Pro Testperson: Kennzahlen je Aufgabe, Feedback Grid, Abschlussfragen |
-| [sus.md](sus.md) | Fragebogen System Usability Scale (SUS) zum Ausfüllen am Schluss, mit Auswertung |
+| [sus.md](sus.md) / [sus.pdf](sus.pdf) | Fragebogen System Usability Scale (SUS) zum Ausfüllen am Schluss, mit Auswertung |
 | [auswertung.md](auswertung.md) | Nach den Tests: Kennzahlen, SUS, Issue Map mit Schweregrad, Handlungsempfehlungen |
 | `protokolle/` | Ausgefüllte, anonymisierte Protokolle (TP1, TP2, …) |
 
@@ -30,7 +31,7 @@ Abgeleitet aus den Annahmen (README Kap. 2) und den User Stories ([docs/user-sto
 - **Moderiert, vor Ort** (on-site), am Laptop des Testleiters; lautes Denken.
 - **Dauer** pro Testperson ca. 10 Minuten (wie im Unterricht): 1 Min. Begrüssung, 6–7 Min. Aufgaben, 2 Min. SUS und Abschlussfragen.
 - **Testleiter** (Aakash) stellt die Aufgaben schriftlich bereit, beobachtet, misst die Zeit, greift so wenig wie möglich ein, Diskussion erst am Schluss.
-- **Getestete Version:** Branch `dev`, Git-Tag `evaluation-v1` (wird vor dem ersten Test gesetzt); lokal gestartet mit `npm run dev`, weil Netlify bis 28.12. nicht baut. Nach dem 28.12. wird dieser Stand separat deployt.
+- **Getestete Version:** Branch `dev`, Git-Tag `evaluation-v1`; lokal gestartet mit `npm run dev`, weil Netlify bis 28.12. nicht baut. Nach dem 28.12. wird dieser Stand separat deployt.
 
 ## Stichprobe
 
@@ -50,7 +51,7 @@ Abgeleitet aus den Annahmen (README Kap. 2) und den User Stories ([docs/user-sto
 2. **Ausgangslage** vorlesen lassen, dann Aufgabe für Aufgabe. Zeit ab dem Lesen der Aufgabe bis zur Lösung messen.
 3. **Während der Aufgabe:** nicht erklären. Bei längerem Stocken nachfragen: «Was suchst du gerade?», «Was erwartest du hier?». Nach etwa 2 Minuten ohne Fortschritt einen kleinen Hinweis geben und im Protokoll als «mit Hinweis» markieren.
 4. **Nach jeder Aufgabe** kurz: «Wie sicher bist du, dass das geklappt hat?» und «War etwas unklar?»
-5. **Am Schluss:** SUS ausfüllen lassen (sus.md, ausgedruckt), dann Abschlussfragen (siehe Protokoll-Vorlage), Gesamteindruck notieren.
+5. **Am Schluss:** SUS ausfüllen lassen (sus.pdf, ausgedruckt), dann Abschlussfragen (siehe Protokoll-Vorlage), Gesamteindruck notieren.
 
 ## Kennzahlen
 
