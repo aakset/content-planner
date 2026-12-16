@@ -6,6 +6,9 @@
 	import { enhance } from '$app/forms';
 	import { tick } from 'svelte';
 	import { STATUS_EINGEPLANT } from '#lib/config.js';
+	import { flip } from 'svelte/animate';
+	import { empfangen, flipDauer, senden } from '#lib/bewegung.js';
+	import { ideeFensterOeffnen } from '#lib/ideeFenster.svelte.js';
 
 	/** @type {import('./$types').PageProps} */
 	let { data, form } = $props();
@@ -56,12 +59,29 @@
 			hervorheben={nimmtAn(spalte.id)}
 			ablegen={() => ablegen(spalte.id)}
 		>
-			{#each spalte.posts as post (post.id)}
-				{#if post.status === 'idee'}
-					<IdeaCard {post} />
+			{#snippet leer()}
+				{#if spalte.id === 'idee'}
+					Noch keine Ideen.
+					<a class="knopf knopf-gelb klein" href="/ideen/neu" onclick={ideeFensterOeffnen}>+ Idee notieren</a>
+				{:else if spalte.id === 'in_arbeit'}
+					Plane eine Idee ein, dann erscheint sie hier.
 				{:else}
-					<PostCard {post} ziehen={(p) => (gezogen = p)} />
+					Zieh eine Karte hierher.
 				{/if}
+			{/snippet}
+			{#each spalte.posts as post (post.id)}
+				<!-- Animation: Karte fliegt in die neue Spalte, die anderen rutschen nach -->
+				<div
+					animate:flip={{ duration: flipDauer() }}
+					in:empfangen={{ key: post.id }}
+					out:senden={{ key: post.id }}
+				>
+					{#if post.status === 'idee'}
+						<IdeaCard {post} />
+					{:else}
+						<PostCard {post} ziehen={(p) => (gezogen = p)} />
+					{/if}
+				</div>
 			{/each}
 		</BoardSpalte>
 	{/each}
@@ -74,6 +94,11 @@
 </form>
 
 <style>
+	.klein {
+		padding: 0.3rem 0.8rem;
+		font-size: 0.85rem;
+	}
+
 	.board {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(14rem, 1fr));

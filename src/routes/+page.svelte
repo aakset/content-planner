@@ -3,6 +3,8 @@
 	import WochenPost from '#lib/components/WochenPost.svelte';
 	import IdeaCard from '#lib/components/IdeaCard.svelte';
 	import EinplanenPanel from '#lib/components/EinplanenPanel.svelte';
+	import ErsteSchritte from '#lib/components/ErsteSchritte.svelte';
+	import { ideeFensterOeffnen } from '#lib/ideeFenster.svelte.js';
 
 	/** @type {import('./$types').PageProps} */
 	let { data, form } = $props();
@@ -18,6 +20,10 @@
 				zustaendig: data.konto?.id ?? ''
 			})
 	);
+
+	// «Erste Schritte» bis Idee, eingeplanter Post und ein zweites Mitglied da sind
+	const schritte = $derived({ ...data.ersteSchritte, team: data.mitglieder.length > 1 });
+	const ersteSchritteZeigen = $derived(!(schritte.idee && schritte.eingeplant && schritte.team));
 
 	// Platzhalter «Post landet hier»: das Datum, das gerade im Panel steht
 	let eingabe = $state({ id: '', datum: '' });
@@ -41,6 +47,16 @@
 	<h1>{data.gruss}</h1>
 	<p>{satz}</p>
 </header>
+
+{#if ersteSchritteZeigen}
+	<ErsteSchritte
+		idee={schritte.idee}
+		eingeplant={schritte.eingeplant}
+		team={schritte.team}
+		einplanenLink={schritte.ersteIdee ? `/?einplanen=${schritte.ersteIdee}&woche=${data.woche.montag}#einplanen` : null}
+		istAdmin={data.team?.istAdmin ?? false}
+	/>
+{/if}
 
 <div class="dashboard">
 	<div class="woche">
@@ -84,7 +100,10 @@
 			{#each data.neuesteIdeen as idee (idee.id)}
 				<IdeaCard post={idee} woche={data.woche.montag} />
 			{:else}
-				<p class="leer">Noch keine Ideen in der Ablage.</p>
+				<div class="leer">
+					<p>Noch keine Ideen in der Ablage.</p>
+					<a class="knopf knopf-gelb" href="/ideen/neu" onclick={ideeFensterOeffnen}>+ Idee notieren</a>
+				</div>
 			{/each}
 			{#if z.ideen > 1}
 				<a class="knopf knopf-hell alle" href="/board">Alle {z.ideen} Ideen ansehen</a>
@@ -106,7 +125,7 @@
 
 	.dashboard {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) 17rem;
+		grid-template-columns: minmax(0, 1fr) 16rem;
 		gap: 1.5rem;
 		align-items: start;
 	}
@@ -152,8 +171,18 @@
 	}
 
 	.leer {
-		margin: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.6rem;
+		padding: 1rem;
+		border: 1.5px dashed var(--c-rand);
+		border-radius: var(--radius-gross);
 		color: var(--c-text-grau);
+	}
+
+	.leer p {
+		margin: 0;
 	}
 
 	.alle {

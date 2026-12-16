@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<title>Auswertungsformular – Usability-Test Content-Planer</title>
+<!-- Quelle für auswertungsformular.pdf (A4; Seite 1 leer pro Testperson, ab Seite 2 Übersicht und Auswertung). PDF neu erzeugen mit Headless-Chrome:
+     "Google Chrome" --headless=new --no-pdf-header-footer --print-to-pdf=auswertungsformular.pdf auswertungsformular.html -->
+<style>
+	@page { size: A4; margin: 14mm 15mm; }
+	* { box-sizing: border-box; }
+	body { font-family: "DejaVu Sans", Verdana, Helvetica, Arial, sans-serif; font-size: 9pt; line-height: 1.35; color: #111; margin: 0; }
+	h1 { font-size: 13pt; margin: 0 0 2mm; }
+	h2 { font-size: 12pt; margin: 4mm 0 1.5mm; }
+	p { margin: 0 0 1mm; }
+	ol { margin: 0 0 1mm; padding-left: 5mm; }
+	ol li { margin-bottom: 0.4mm; }
+	ul { margin: 0 0 2mm; padding-left: 4mm; }
+	table { width: 100%; border-collapse: collapse; margin: 1mm 0 2mm; }
+	th, td { border: 0.6pt solid #888; padding: 1.2mm 1.6mm; vertical-align: top; text-align: left; }
+	th { background: #ececec; font-weight: normal; }
+	.kopf { margin: 1mm 0; }
+	.kopf b { font-weight: bold; }
+	.linie { display: inline-block; border-bottom: 0.6pt solid #111; height: 3.5mm; vertical-align: bottom; }
+	.aufgaben td { height: 19mm; }
+	.aufgaben td:first-child { width: 22mm; }
+	.aufgaben td:nth-child(2), .aufgaben td:nth-child(3) { width: 19mm; }
+	.klein { font-size: 7.5pt; color: #444; }
+	.grid td { height: 13mm; }
+	.grid td:first-child { width: 62mm; }
+	.issues td { height: 11mm; }
+	.issues td:nth-child(3), .issues td:nth-child(4), .issues td:nth-child(7) { font-size: 8pt; }
+	.uebersicht td:first-child { width: 38mm; font-weight: bold; }
+	a { color: #111; }
+	.vorschlag { font-size: 7.5pt; color: #444; margin-top: -1mm; }
+	.issues th:nth-child(1) { width: 9mm; }
+	.issues th:nth-child(2) { width: 20mm; }
+	.issues th:nth-child(5) { width: 17mm; }
+	.issues th:nth-child(6) { width: 11mm; }
+	.weg td { height: auto; }
+	.weg td:first-child { width: 14mm; }
+	.weg td:nth-child(2) { width: 12mm; }
+	.seite { break-after: page; }
+</style>
+</head>
+<body>
+
+<div class="seite">
+<h1>Ablauf (10 Minuten)</h1>
+<ol>
+	<li><b>Begrüssung (1 min):</b> «Ich teste die App, nicht dich. Denk bitte laut. Ich helfe erst, wenn du nicht weiterkommst. Deine Notizen werden anonym festgehalten.»</li>
+	<li><b>Vorfragen (1 min):</b> Machst du Social Media für einen Verein, ein Team oder nur privat? Womit planst du Posts heute (Chat, Notizen, Excel …)?</li>
+	<li><b>Aufgaben (6 min):</b> Aufgabenblatt geben, eine Aufgabe nach der anderen, Zeit nehmen, nichts erklären. Bei Aufgabe 2 Mia im privaten Fenster spielen (Konto mia@test.invalid, Code eingeben). Nach jeder Aufgabe: «Was war unklar?»</li>
+	<li><b>SUS und Abschlussfragen (2 min):</b> SUS-Bogen ausfüllen lassen. Was fiel positiv, was negativ auf? Was hat gefehlt? Würdest du die App im Verein oder Team nutzen, warum (nicht)?</li>
+</ol>
+<p>Hilfe erst nach etwa 2 Minuten ohne Fortschritt, und notieren. Nach jeder Person: <b>npm run testdaten</b> (löscht Alex und Mia), private Fenster schliessen, Seite neu laden, bis «Anmelden» erscheint.</p>
+
+<h2>Protokoll</h2>
+<p class="kopf"><b>Testperson:</b> TP<span class="linie" style="width:10mm"></span> &nbsp;<b>Datum:</b> <span class="linie" style="width:22mm"></span> &nbsp;<b>Version:</b> evaluation-v1 &nbsp;<b>Gerät:</b> <span class="linie" style="width:32mm"></span></p>
+<p class="kopf"><b>Profil (Rolle, Erfahrung, heutige Planung):</b> <span class="linie" style="width:95mm"></span></p>
+<p>Erfolg: ja / mit Hilfe / nein</p>
+<table class="aufgaben">
+	<tr><th>Aufgabe</th><th>Erfolg</th><th>Zeit (s)</th><th>Beobachtungen und Zitate</th></tr>
+	<tr><td>1<br><span class="klein">Konto, Team</span></td><td></td><td></td><td></td></tr>
+	<tr><td>2<br><span class="klein">Mia einladen</span></td><td></td><td></td><td></td></tr>
+	<tr><td>3<br><span class="klein">Idee festhalten</span></td><td></td><td></td><td></td></tr>
+	<tr><td>4<br><span class="klein">Einplanen, Mia zuteilen</span></td><td></td><td></td><td></td></tr>
+	<tr><td>5<br><span class="klein">Veröffentlicht</span></td><td></td><td></td><td><span class="klein">Weg: Knopf / Ziehen / Bearbeiten-Seite</span></td></tr>
+</table>
+
+<table class="grid">
+	<tr><th>Feedback-Grid</th><th>Notizen</th></tr>
+	<tr><td>Was hat gut funktioniert oder gefallen?</td><td></td></tr>
+	<tr><td>Was hat schlecht funktioniert oder gestört?</td><td></td></tr>
+	<tr><td>Was hat gefehlt, welche Ideen kamen auf?</td><td></td></tr>
+	<tr><td>Was war unklar, welche Fragen tauchten auf?</td><td></td></tr>
+	<tr><td>SUS-Wert (0–100) / Würde die App nutzen?</td><td></td></tr>
+</table>
+</div>
+
+<h1>Testübersicht</h1>
+<table class="uebersicht">
+	<tr><td>Getestete Version</td><td>Git-Tag <b>evaluation-v1</b> (Branch dev, Commit 430f448), lokal mit npm run dev<br><a href="https://github.com/aakset/content-planner/tree/evaluation-v1">github.com/aakset/content-planner/tree/evaluation-v1</a></td></tr>
+	<tr><td>Testpersonen</td><td>TP1, TP2 · Profil: ______________________ · weitere: ______________</td></tr>
+	<tr><td>Datum</td><td>16.12.2026</td></tr>
+	<tr><td>Unterlagen</td><td>Aufgaben: aufgaben.pdf · Testfälle mit erwarteten Ergebnissen: testfaelle.pdf · SUS: sus.pdf (alle in docs/evaluation/)</td></tr>
+</table>
+
+<h1>Auswertung</h1>
+<p>Schweregrad: 0 kein Problem · 1 kosmetisch · 2 klein · 3 gross, sollte behoben werden · 4 muss vor Release behoben werden. «Idee» = neue Anforderung, kein Fehler.</p>
+<table class="issues">
+	<tr><th>Nr.</th><th>Aufgabe / Ort</th><th>Problem</th><th>Ursache</th><th>Test-<br>personen</th><th>Grad</th><th>Empfehlung</th></tr>
+	<tr><td>I-1</td><td>Seitenleiste</td><td>Benennung der Navigation unklar: Unterschied der Bereiche (z. B. «Workspace», «Kalender») nicht klar</td><td>«Dashboard», «Ideen-Board», «Team» sagen nicht, was dort zu finden ist (Wochenplan, Ideen und Status)</td><td>TP1, TP2</td><td>3</td><td>Bereiche nach ihrem Inhalt benennen</td></tr>
+	<tr><td>I-2</td><td>Seitenleiste, Team-Seite</td><td>«Team» sollte «Team &amp; Einstellungen» heissen</td><td>Die Team-Seite enthält auch Einstellungen (Kategorien), der Name zeigt das nicht</td><td>TP1, TP2</td><td>2</td><td>Umbenennen in «Team &amp; Einstellungen»</td></tr>
+	<tr><td>I-3</td><td>Seitenleiste</td><td>«Team» wirkt immer markiert, das verwirrt</td><td>Der Kasten mit dem Teamnamen hat dieselbe Hintergrundfarbe wie der aktive Menüpunkt</td><td>TP1, TP2</td><td>2</td><td>Teamnamen anders darstellen, nur die aktuelle Seite hervorheben</td></tr>
+	<tr><td>I-4</td><td>A5, Board</td><td>Beim Ziehen hängt der Link am Mauszeiger, nicht die Karte</td><td>Der Link in der Karte ist selbst ziehbar; der Browser zeigt dann die Adresse statt der Karte</td><td>TP1, TP2</td><td>3</td><td>Link nicht ziehbar machen, ganze Karte als Vorschau beim Ziehen</td></tr>
+	<tr><td>I-5</td><td>A3, Idee notieren</td><td>Bis zu 3 Kategorien pro Post auswählen können</td><td>Heute genau eine Kategorie pro Post</td><td>TP1, TP2</td><td>Idee</td><td>Mehrfachauswahl, höchstens 3</td></tr>
+	<tr><td>I-6</td><td>Einstellungen</td><td>Profilverwaltung fehlt (Name, Rolle, Profilbild)</td><td>Name nur bei der Registrierung, Profilfarbe fest, Rolle nur Admin/Mitglied</td><td>TP1, TP2</td><td>Idee</td><td>Profil unter «Einstellungen» bearbeiten</td></tr>
+	<tr><td>I-7</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+<p class="vorschlag">Feedback von TP1 und TP2 gemeinsam festgehalten. Ursache aus dem Code ermittelt; Grad und Empfehlung sind Vorschläge der KI, von Aakash zu prüfen.</p>
+
+<h2>Ziele und Lösungsweg</h2>
+<ul>
+	<li><b>F1:</b> Schaffen neue Nutzende ohne Hilfe den Einstieg (Konto erstellen, Team gründen)?</li>
+	<li><b>F2:</b> Ist verständlich, wie neue Leute über den Einladungscode ins Team kommen?</li>
+	<li><b>F3:</b> Lässt sich eine Idee in wenigen Sekunden festhalten?</li>
+	<li><b>F4:</b> Finden die Testpersonen ohne Hilfe den Weg von der Idee zum eingeplanten und zugeteilten Post?</li>
+	<li><b>F5:</b> Wird der Stand bis «Veröffentlicht» nachgeführt, und über welchen Weg?</li>
+</ul>
+<table class="weg">
+	<tr><th>Aufgabe</th><th>Frage</th><th>Erwarteter Weg</th><th>Erfolg, wenn</th></tr>
+	<tr><td>1</td><td>F1</td><td>«Konto erstellen», Name, E-Mail, Passwort, «Neues Team erstellen» «VBC Seeblick», «Erstellen»</td><td>Dashboard des VBC Seeblick erscheint</td></tr>
+	<tr><td>2</td><td>F2</td><td>«Team», Einladungscode (VB-…) vorlesen oder «Code kopieren»; Testleiter tritt als Mia bei</td><td>richtiger Code weitergegeben, Mia ist Mitglied</td></tr>
+	<tr><td>3</td><td>F3</td><td>«+ Idee notieren», Titel, Kategorie, «Idee speichern»</td><td>Idee mit Kategorie in der Ideen-Ablage</td></tr>
+	<tr><td>4</td><td>F4</td><td>Ideen-Ablage «Einplanen», Fr nächster Woche, 19:00, Zuständig Mia, Instagram, «Post einplanen»</td><td>Post am Freitag nächster Woche, 19:00, Instagram, Mia</td></tr>
+	<tr><td>5</td><td>F5</td><td>Board «Weiter zu …» bis Veröffentlicht, oder Karte in «Veröffentlicht» ziehen, oder Bearbeiten-Seite</td><td>Status «Veröffentlicht»</td></tr>
+</table>
+<p class="klein">Eingaben, erwartete Meldungen und typische Fehler je Aufgabe: docs/evaluation/testfaelle.pdf. Gesamtauswertung aller Personen (Kennzahlen, SUS, Issue Map): docs/evaluation/auswertung.md.</p>
+
+</body>
+</html>

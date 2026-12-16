@@ -27,6 +27,7 @@ export const SITZUNG_TAGE = 30;
  * @property {string} name
  * @property {string} code  Einladungscode, z. B. «TV-22390»
  * @property {string} adminId
+ * @property {{ name: string, farbe: string }[]} kategorien  vom Team selbst hinzugefügte Kategorien
  */
 
 /**
@@ -49,7 +50,7 @@ function zuKonto(doc) {
  * @returns {Team}
  */
 function zuTeam(doc) {
-	return { id: doc._id.toString(), name: doc.name, code: doc.code, adminId: doc.adminId };
+	return { id: doc._id.toString(), name: doc.name, code: doc.code, adminId: doc.adminId, kategorien: doc.kategorien ?? [] };
 }
 
 /** @param {string} id */

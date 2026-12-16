@@ -6,7 +6,7 @@ Stand 02.12.2026. Entscheidungen von Aakash sind freigegeben; der Plan für AP8 
 
 - Aufgabenstellung «PT Projekt – Anforderungen und Bewertung», Übung 11, Infofolien «Informationen zur Projektarbeit» (nicht im Repo, liegen bei Aakash).
 - Eigene Abgaben von Aakash: «Abgabe_Skizzieren.pdf» (Proto-Personas Lea und Oliver, Crazy 8s mit Feedback, Reflexion, ausgearbeitete Skizzen, User Journey Map SOLL) und «Abgabe_Woche10_UI-Prototyp.pdf» (Figma-Link, 6 Seiten, 3 Workflows als draw.io-Flowcharts, Designentscheide). Klasse: WIN.25HS.VZBISa.
-- Zu Woche 8 (Ideenfindung) gibt es kein eigenes Artefakt.
+- Woche 8 (Ideenfindung): `Ideenfindung_Prototyping_Sethi.pdf` lag im iCloud-Projektordner; am 16.12. als `docs/artefakte/ideenfindung.pdf` übernommen.
 - Abgabe: GitHub-Repo (URL + Zip) mit README nach Vorlage, kommentiertes Video (ca. 5, max. 10 Min., selbst gesprochen, nur Funktionalität). Frist: 2 Wochen nach Semesterende (genau auf Moodle).
 - Bestehensvoraussetzungen u. a.: Evaluation mit Auswertung gemäss Übungen (Woche 14, Pflichttermin, braucht eine deployte Version), Urheberrecht, KI-Einsatz transparent.
 
@@ -31,6 +31,13 @@ Stand 02.12.2026. Entscheidungen von Aakash sind freigegeben; der Plan für AP8 
 - Projektorganisation: GitHub-Issues mit Meilensteinen. `gh` ist installiert; Aakash meldet sich selbst an (`gh auth login`).
 - Entwicklungsumgebung: Aakash nutzt VS Code (für «Tooling» und Kap. 6); weitergearbeitet wird mit der Claude-Code-Extension in VS Code.
 
+## Netlify-Pause (08.12.2026)
+
+- Netlify-Credits aufgebraucht, wieder ab 28.12.2026. Live läuft die Version von AP9.
+- Gearbeitet wird auf `dev`; Merge in `main` erst nach dem 28.12. und Aakashs OK.
+- Evaluation lokal auf Aakashs Laptop mit der dev-Version; getesteter Stand mit Git-Tag, nach dem 28.12. separat deployt (README «Getestete Version»).
+- Zusätzliche Methoden (#8): Automatisierte Tests (Vitest) und User Stories, als AP15.
+
 ## Arbeitspakete
 
 Stand 02.12.2026 (nach AP9 neu nummeriert, weil Drag & Drop dazukam). Issues siehe GitHub.
@@ -42,4 +49,5 @@ Stand 02.12.2026 (nach AP9 neu nummeriert, weil Drag & Drop dazukam). Issues sie
 5. **AP12 Evaluation vorbereiten** (#3): nach Aufgabenblatt Woche 14 (legt Aakash ab); Reset-Skript `npm run testdaten`; getestete Version mit Git-Tag.
 6. **Evaluation (Aakash, Woche 14)** (#4), danach Auswertung und Kap. 3.5 (#5).
 7. **AP13 Verbesserungen aus der Evaluation** (#6).
-8. **AP14 Abschluss** (#10): Screenshots, Drehbuch fürs Video (Aakash nimmt selbst auf), README final, Zip.
+8. **AP15 Automatisierte Tests + User Stories** (#8) – während der Netlify-Pause.
+9. **AP14 Abschluss** (#10): Screenshots, Drehbuch fürs Video (Aakash nimmt selbst auf), README final, Zip.

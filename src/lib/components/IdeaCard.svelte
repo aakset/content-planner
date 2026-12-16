@@ -1,5 +1,6 @@
 <script>
 	import { page } from '$app/state';
+	import KategorieEtikett from '#lib/components/KategorieEtikett.svelte';
 	import { findePerson } from '#lib/config.js';
 	import { erstelltText } from '#lib/datum.js';
 
@@ -19,8 +20,9 @@
 </script>
 
 <article class="karte">
+	<KategorieEtikett name={post.kategorie} />
 	<h3>{post.titel}</h3>
-	<p class="meta">{post.kategorie}, von {von}, {erstelltText(post.erstelltAm)}</p>
+	<p class="meta">von {von}, {erstelltText(post.erstelltAm)}</p>
 	<a class="einplanen" href={einplanenLink}>Einplanen</a>
 </article>
 
@@ -29,13 +31,21 @@
 		padding: 0.9rem 1rem;
 		border-radius: var(--radius-gross);
 		background: var(--c-gelb);
+		transition:
+			transform var(--dauer) var(--kurve),
+			box-shadow var(--dauer) var(--kurve);
+	}
+
+	.karte:hover {
+		box-shadow: var(--schatten-hoch);
+		transform: translateY(-2px);
 	}
 
 	h3 {
-		margin: 0 0 0.2rem;
-		font-family: var(--font-body);
-		font-size: 1rem;
-		font-weight: 500;
+		margin: 0.45rem 0 0.2rem;
+		font-family: var(--font-heading);
+		font-size: 0.95rem;
+		font-weight: 400;
 	}
 
 	.meta {
@@ -53,7 +63,12 @@
 		text-decoration: none;
 	}
 
+	.einplanen {
+		transition: background var(--dauer), color var(--dauer);
+	}
+
 	.einplanen:hover {
-		text-decoration: underline;
+		background: var(--c-dunkel);
+		color: var(--c-weiss);
 	}
 </style>

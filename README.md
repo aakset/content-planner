@@ -8,10 +8,10 @@
 | Verfasser/in | Aakash Sethi, WIN.25HS.VZBISa |
 | GitHub-Repository | https://github.com/aakset/content-planner |
 | Aktuelle App | https://contentplannnner.netlify.app |
-| Getestete Version | _[TODO Aakash: Link auf das separate Deployment der getesteten Version; Commit/Tag]_ |
+| Getestete Version | Git-Tag [`evaluation-v1`](https://github.com/aakset/content-planner/tree/evaluation-v1) (Branch `dev`). Getestet lokal, weil Netlify bis 28.12.2026 nicht baut. _[TODO Aakash: Link auf das separate Deployment dieses Stands nach dem 28.12. ergänzen]_ |
 | Testzugänge | Demo-Team «TV Musterhausen» mit vier Testkonten (Lea Mustermann als Admin, Tim, Sara, Oli), z. B. `lea@musterhausen.test`. Das Passwort steht bewusst nicht im öffentlichen Repository; es wird bei der Abgabe auf Moodle mitgeliefert. Alternativ ein eigenes Konto registrieren und ein Team erstellen. |
 | Figma / Referenz-Mockup | [Figma-Prototyp (klickbar)](https://www.figma.com/proto/tQ42FcbI6El99cKelcj09L/Content-Planer-Mockup?node-id=1-7&p=f&viewport=-211%2C239%2C0.1&t=KktlcfWTkZNC5a1k-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A3&page-id=0%3A1) · PDF-Export: [Content-Planer Mockup.pdf](Content-Planer%20Mockup.pdf) |
-| Weitere Artefakte [Optional] | Skizzieren (Proto-Personas, Crazy 8s, Skizzen, User Journey Map): [docs/artefakte/skizzieren.pdf](docs/artefakte/skizzieren.pdf) · UI-Prototyp Woche 10 (Workflows, Designentscheide): [docs/artefakte/ui-prototyp-woche10.pdf](docs/artefakte/ui-prototyp-woche10.pdf) · Projektboard: [Issues](https://github.com/aakset/content-planner/issues) und [Meilensteine](https://github.com/aakset/content-planner/milestones) · Arbeitspaket-Pläne: [docs/plans/](docs/plans/) · KI-Protokoll: [docs/ki-einsatz.md](docs/ki-einsatz.md) |
+| Weitere Artefakte [Optional] | Ideenfindung (Problemräume, Problemraum-Analyse, HMW, Recherche): [docs/artefakte/ideenfindung.pdf](docs/artefakte/ideenfindung.pdf) · Skizzieren (Proto-Personas, Crazy 8s, Skizzen, User Journey Map): [docs/artefakte/skizzieren.pdf](docs/artefakte/skizzieren.pdf) · UI-Prototyp Woche 10 (Workflows, Designentscheide): [docs/artefakte/ui-prototyp-woche10.pdf](docs/artefakte/ui-prototyp-woche10.pdf), Flowcharts als draw.io-Datei: [docs/artefakte/workflows.drawio](docs/artefakte/workflows.drawio) · Projektboard: [Issues](https://github.com/aakset/content-planner/issues) und [Meilensteine](https://github.com/aakset/content-planner/milestones) · User Stories: [docs/user-stories.md](docs/user-stories.md) · Arbeitspaket-Pläne: [docs/plans/](docs/plans/) · KI-Protokoll: [docs/ki-einsatz.md](docs/ki-einsatz.md) |
 
 > **Zugriff:** Stellt sicher, dass alle Dozierenden auf das Repository, die App und die verlinkten Artefakte zugreifen können.
 
@@ -59,18 +59,19 @@ Beschreibt die Lösungsidee.
   - **Einplanen über das Ideen-Board:** Im Board sind alle Ideen und Posts nach Stand sortiert (Ideen, In Arbeit, Geplant, Veröffentlicht); von dort lässt sich jede Idee einplanen und jeder Post bearbeiten.
   - **Anmelden und Team beitreten** (Mockup-Workflow 1): Konto erstellen → einem Team mit Einladungscode beitreten oder ein neues Team erstellen → Dashboard des Teams. Umgesetzt als Erweiterung ([Kap. 4.1.3](#413-login-und-teams-mit-einladungscode)).
 - **Annahmen [Optional]:** Aus den Proto-Personas und den offenen Fragen der Nutzerforschung:
-  - Kleine Teams nutzen heute kein eigenes Tool, sondern Chats und Notizen.
+  - Kleine Teams nutzen heute kein eigenes Tool, sondern Chats, Notizen und Tabellen; bestehende Tools sind für sie zu teuer oder zu kompliziert.
   - Ein gemeinsamer Ort für Ideen und Wochenplan verhindert vergessene Ideen und Posts in letzter Minute.
   - Geplant wird am Laptop; notieren muss in wenigen Sekunden gehen, deshalb sind beim Notieren nur Titel und Kategorie Pflicht.
   - Der Status wird nachgeführt, wenn das Weiterschalten nur einen Klick braucht.
 
   Diese Annahmen werden in der Evaluation geprüft ([Kap. 3.5](#35-validate)).
-- **Abgrenzung [Optional]:** Der Prototyp deckt den Hauptworkflow ab: Idee notieren → einplanen (Datum, Uhrzeit, zuständige Person, Plattform) → in der Wochenansicht sehen → Status bis «Veröffentlicht» weiterschalten. Nicht umgesetzt sind (Stand 02.12.2026):
+- **Abgrenzung [Optional]:** Der Prototyp deckt den Hauptworkflow ab: Idee notieren → einplanen (Datum, Uhrzeit, zuständige Person, Plattform) → in der Wochenansicht sehen → Status bis «Veröffentlicht» weiterschalten. Nicht umgesetzt sind (Stand 08.12.2026; die nicht umgesetzten User Stories stehen in [docs/user-stories.md](docs/user-stories.md)):
   - **Rund ums Konto:** Passwort vergessen, E-Mail-Adresse bestätigen, Team wechseln oder verlassen, Mitglieder entfernen, mehrere Teams pro Person.
   - **Handy-Version nur zum Notieren** (Quick-Note aus den Skizzen). Der Prototyp passt sich schmalen Bildschirmen an, eine eigene Handy-Ansicht gibt es nicht.
   - **Kalender mit Drag & Drop** (Crazy 8s): Ideen per Ziehen auf einen Tag einplanen. Umgesetzt ist Drag & Drop nur für den Status im Board ([Kap. 4.1.2](#412-karten-im-board-per-drag--drop-verschieben)).
   - **«Für dich diese/nächste Woche»** (Mockup S. 3–5): eine persönliche Übersicht der eigenen Aufgaben.
-  - **Team-Seite**, Suche und Filter.
+  - **Hinweise aus der User Journey Map:** Warnung, wenn ein Tag schon belegt ist (US-14), und vergangene Posts ohne «Veröffentlicht» hervorheben (US-21).
+  - Suche und Filter.
   - **«Weiter zu …» direkt auf den Karten im Dashboard** (heute im Board und auf der Bearbeiten-Seite).
   - Tatsächliches Veröffentlichen auf Instagram oder TikTok: Der Planer verfolgt nur den Status.
 
@@ -78,7 +79,37 @@ Beschreibt die Lösungsidee.
 Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse je Phase.
 
 ### 3.1 Understand & Define
-- **Zielgruppenverständnis:** Zwei Proto-Personas halten die Annahmen über die Zielgruppe fest. Sie unterscheiden sich vor allem darin, woher die Ideen kommen: Oliver bekommt sie von anderen und muss sie ordnen, Lea hat sie selbst, aber spontan und unterwegs. Die Personas sind Annahmen und werden in der Evaluation mit echten Nutzenden überprüft. Quelle: [Skizzieren, S. 1](docs/artefakte/skizzieren.pdf).
+- **Zielgruppenverständnis:**
+
+  **Ideenfindung und Problemraum** ([Ideenfindung, 10.11.2026](docs/artefakte/ideenfindung.pdf)). Drei Problemräume aus dem eigenen Alltag standen zur Wahl:
+
+  | Beobachtung | Problemraum |
+  |---|---|
+  | In kleinen Teams werden Ideen für Social-Media-Posts in Chats, Notizen und Excel verstreut; gute Ideen gehen verloren, und oft weiss niemand, was wann gepostet wird. | Digitalisierung, Zusammenarbeit |
+  | Kleine Artists gehen in Playlists unter, vor allem neben immer mehr KI-generierter Musik. | Freizeit, Kultur |
+  | Für Filme gibt es Letterboxd zum Loggen und Bewerten, für Musik fehlt etwas Ähnliches. | Freizeit, Kultur |
+
+  Gewählt wurde das erste Thema: Es hat einen klaren Ablauf von der Idee bis zum fertigen Post, und Testpersonen aus der Zielgruppe sind leicht zu finden. Die Musik-Ideen wären wegen urheberrechtlich geschützter Cover und Songs schwieriger umzusetzen, und es gibt schon viele ähnliche Apps (z. B. Musicboard, Record Club).
+
+  **Problemraum-Analyse:** Nutzer:innen sind kleine Teams (2 bis 5 Personen), die nebenbei Social Media machen, z. B. Vereine, Studierendengruppen, kleine Betriebe. Sie wollen Ideen schnell festhalten, Posts im Voraus planen und sehen, was wann erscheint. Heute liegen die Ideen verteilt auf WhatsApp, Notizen und Excel, gute Ideen gehen vergessen, es fehlt ein gemeinsamer Überblick, wer was macht, und es gibt kaum Budget. Beispiel: Ein Sportverein postet zweimal pro Woche auf Instagram; Ideen entstehen im Training oder im Gruppenchat, werden aber nirgends festgehalten. Kurz vor dem Posttag fehlt eine Idee, niemand weiss, wer zuständig ist, und der Post zum Trainingsstart erscheint zu spät.
+
+  **How Might We:**
+  - Wie könnten wir kleinen Teams helfen, Post-Ideen schnell festzuhalten, bevor sie vergessen gehen?
+  - Wie könnten wir aus gesammelten Ideen einfach einen Plan für die nächsten Wochen machen?
+  - Wie könnten wir allen im Team zeigen, was wann gepostet wird und wer daran arbeitet?
+
+  **Recherche bestehender Lösungen** (Stand 10.11.2026; ohne Tool führen Teams meist einen Redaktionsplan in Excel oder Google Sheets):
+
+  | Tool | Was es gut macht | Was für kleine Teams fehlt |
+  |---|---|---|
+  | Meta Business Suite | Gratis, Facebook und Instagram in einem Kalender | Nur Meta-Plattformen, Planung nur rund 29 Tage im Voraus |
+  | Buffer | Gratisplan mit 3 Kanälen und Ideensammlung (bis 100 Ideen) | Gratis nur für 1 Person, Teamfunktionen kosten extra |
+  | Later | Übersichtlicher visueller Kalender | Ab 25 USD pro Monat, dann nur für 1 Person |
+  | Planable | Stark bei Teamarbeit, Feed- und Kalenderansicht | Ab 33 USD pro Monat und Workspace, Gratisplan nur 50 Posts |
+
+  Die meisten Tools zielen auf das Veröffentlichen und auf Auswertungen; sobald mehrere Personen mitarbeiten, wird es fast überall kostenpflichtig, und für einen Verein lohnt sich das kaum. Übernommen wurden die Ideensammlung, einfache Status (Idee, in Arbeit, geplant, veröffentlicht) und die Kalenderansicht; das automatische Posten bleibt bewusst weg (Quellen in [Kap. 7](#7-anhang-optional)).
+
+  **Proto-Personas:** Zwei Proto-Personas halten die Annahmen über die Zielgruppe fest. Sie unterscheiden sich vor allem darin, woher die Ideen kommen: Oliver bekommt sie von anderen und muss sie ordnen, Lea hat sie selbst, aber spontan und unterwegs. Die Personas sind Annahmen und werden in der Evaluation mit echten Nutzenden überprüft. Quelle: [Skizzieren, S. 1](docs/artefakte/skizzieren.pdf).
 
   | | **Lea**, 19, Lernende, Vorstand eines Turnvereins | **Oliver**, 22, Branding Head in einem KMU |
   |---|---|---|
@@ -87,10 +118,9 @@ Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse
   | Aufgaben | Account betreuen, Ideen sammeln, Posts zu Events rechtzeitig planen | Social-Media-Präsenz leiten, Ideen sichten und bestätigen, Posts planen und verteilen |
   | Frustpunkte | Ideen landen in Handy-Notizen und gehen vergessen; merkt kurz vor einem Event, dass nichts geplant ist; muss improvisieren | Ideen kommen in verschiedenen Formaten an; muss sie manuell ordnen oder suchen; gute Ideen gehen im Chat unter |
 
-  Zur Ideenfindung (Woche 8) gibt es kein separates Artefakt. _[TODO Aakash: optional ein bis zwei Sätze, wie die Projektidee entstanden ist]_
 - **Wesentliche Erkenntnisse:**
   - Ideen entstehen spontan und unterwegs, Planen braucht dagegen Überblick und Ruhe. Daraus folgt die Aufteilung: planen am Laptop, notieren schnell (später auch am Handy).
-  - Das Hauptproblem ist nicht das Posten, sondern dass Ideen verstreut sind und nicht rechtzeitig zu einem Plan werden.
+  - Das Hauptproblem ist nicht das Posten, sondern dass Ideen verstreut sind und nicht rechtzeitig zu einem Plan werden. Die Recherche bestätigt die Lücke: Bestehende Tools decken Teamarbeit nur kostenpflichtig ab.
   - Notieren muss in Sekunden gehen, sonst bricht man unterwegs ab.
   - Social Media ist Teamarbeit: Ideen kommen von mehreren Personen, Posts werden verteilt. Deshalb braucht es zuständige Personen und später Teams.
   - Offene Fragen für die Nutzerforschung: Nutzen kleine Teams wirklich kein Tool? Reicht am Handy das Notieren, oder wollen sie dort auch die Woche sehen? Wie viele Ideen sammeln sie pro Monat?
@@ -172,9 +202,10 @@ Beschreibt die Gestaltung und Interaktion.
   - **Team** (`/team`): Mitglieder mit Rolle (Admin/Mitglied); nur der Admin sieht den Einladungscode.
   - **Dashboard** (`/`): Einstieg. Begrüssung mit Zahlen zur aktuellen Woche, Wochenraster Montag bis Sonntag, Ideen-Ablage mit den drei neuesten Ideen. Ein Klick auf «Einplanen» (in der Ablage oder im Board) öffnet an Stelle der Ablage das Panel «Post einplanen»; die Woche bleibt sichtbar.
   - **Ideen-Board** (`/board`): alle Posts in vier Spalten nach Status (Ideen, In Arbeit, Geplant, Veröffentlicht).
-  - **Idee notieren** (`/ideen/neu`): kurzes Formular für eine neue Idee.
+  - **Idee notieren**: «+ Idee notieren» öffnet von jeder Seite aus ein Fenster über der aktuellen Seite; nach dem Speichern bleibt man dort. Ohne JavaScript gibt es dieselben Felder auf der Seite `/ideen/neu`.
+  - **Erste Schritte:** Ein neues Team sieht im Dashboard drei Schritte (Idee notieren, einplanen, Team einladen), die sich selbst abhaken.
   - **Bearbeiten** (`/posts/[id]`): eine Seite für alle Angaben eines eingeplanten Posts; erreichbar über jede Post-Karte im Dashboard und im Board.
-  - Nach jeder Aktion erscheint unten ein **Toast** mit der Bestätigung; nach dem Einplanen und nach «Weiter zu …» mit «Rückgängig».
+  - Nach jeder Aktion erscheint unten ein **Toast** mit der Bestätigung; nach dem Einplanen und nach «Weiter zu …» mit «Rückgängig». Nach Notieren, Speichern, Weiterschalten und Löschen kommt man auf die Seite zurück, von der man kam (Dashboard mit derselben Woche oder Board).
 - **User Interface Design:**
 
   ![Anmelden](docs/screenshots/login.png)  
@@ -192,8 +223,11 @@ Beschreibt die Gestaltung und Interaktion.
   ![Ideen-Board](docs/screenshots/board.png)  
   *Ideen-Board:* Ideen sind gelbe Zettel mit dem Knopf «Einplanen» (führt ins Panel im Dashboard). Eingeplante Posts lassen sich per Drag & Drop in eine andere Spalte ziehen oder mit «Weiter zu …» eine Stufe weiterschalten; der Toast unten bietet «Rückgängig» an. Veröffentlichte Posts sind blasser.
 
-  ![Idee notieren](docs/screenshots/idee-neu.png)  
-  *Idee notieren:* nur Titel, Kategorie und eine optionale Notiz, damit eine Idee in wenigen Sekunden festgehalten ist. Wer sie notiert hat und wann, setzt die App.
+  ![Idee notieren im Fenster](docs/screenshots/idee-fenster.png)  
+  *Idee notieren:* ein Fenster über der aktuellen Seite mit Titel, Kategorie (farbige Chips oder «+ Neue Kategorie») und optionaler Notiz, damit eine Idee in wenigen Sekunden festgehalten ist. Wer sie notiert hat und wann, setzt die App. Esc oder × schliesst das Fenster.
+
+  ![Erste Schritte](docs/screenshots/erste-schritte.png)  
+  *Neues Team:* «Erste Schritte» zeigt, was als Nächstes zu tun ist; leere Bereiche haben einen Hinweis mit Knopf statt nur Leere.
 
   ![Einplanen im Dashboard](docs/screenshots/einplanen.png)  
   *Einplanen im Dashboard:* Das Panel ersetzt die Ideen-Ablage. Oben die Idee, darunter Titel, Datum, Uhrzeit, zuständige Person (mit der angemeldeten Person vorausgefüllt), Plattform und Status (In Arbeit oder Geplant). Sobald ein Datum gewählt ist, zeigt «Post landet hier» den Tag im Raster. Fehlt eine Angabe, erscheint die Meldung direkt beim Feld (z. B. «Wähle ein Datum.»).
@@ -213,7 +247,9 @@ Beschreibt die Gestaltung und Interaktion.
   - **Begrüssung nach Tageszeit** und Zahlen immer zur aktuellen Woche, auch wenn eine andere Woche angezeigt wird.
   - **Einplanen im Dashboard** (wie Mockup S. 4): Woche und Formular sind gleichzeitig sichtbar, ein Platzhalter zeigt den Zieltag. Im Panel sind nur «In Arbeit» und «Geplant» wählbar, denn wer eine Idee einplant, will sie weder als Idee lassen noch sofort als veröffentlicht markieren.
   - **Toast für alle Bestätigungen** (wie Mockup S. 5), einheitlich auf allen Seiten. Er bleibt stehen, bis man ihn schliesst oder weiterklickt, damit genug Zeit für «Rückgängig» bleibt (auch mit Screenreader). «Rückgängig» gibt es dort, wo sich eine Aktion sicher zurücknehmen lässt: Einplanen und «Weiter zu …».
-  - **Schriften:** vorläufig Systemschrift, weil die Schriftnamen nicht im PDF-Export enthalten sind. _[TODO Aakash: Schriften aus Figma nennen oder diesen Punkt begründen]_
+  - **Schriften und Farben aus Figma:** Days One für Überschriften, Basic für Text, Dunkelblau `#1b2332`, Gelb `#fff0b1`, Radius 10 px; aus der Figma-Datei gelesen, weil der PDF-Export die Schriftnamen nicht enthält.
+  - **Bewegung mit Zweck:** Der Toast gleitet herein, das Panel öffnet weich, Karten fliegen beim Weiterschalten in die neue Spalte, Seiten wechseln mit einem kurzen Übergang, Karten heben sich beim Darüberfahren leicht an. So sieht man, *was* sich verändert hat. Wer im System «Bewegung reduzieren» eingestellt hat, bekommt keine Animationen.
+  - **Weniger Seitenwechsel:** Notieren im Fenster und der Rücksprung an den Ausgangsort halten den Kontext (welche Woche, welches Board).
   - _[TODO Aakash: Begründungen prüfen und ergänzen]_
   - **Abweichungen vom Mockup:** Die Oberfläche ist vom Mockup ([Kap. 3.3](#33-decide)) abgeleitet: Seitenleiste, Dashboard mit Begrüssung, Wochenraster und Ideen-Ablage, gelbe Ideen-Karten, Posts mit Plattform-Streifen und Statuspunkt sowie das Ideen-Board nach Status sind übernommen. Bewusste Abweichungen:
 
@@ -231,12 +267,11 @@ Beschreibt die Gestaltung und Interaktion.
     | Kein Löschen | «Löschen» mit Rückfrage auf der Bearbeiten-Seite | Fehlerhafte Einträge entfernen |
     | Team-Auswahl mit Pfeil | Nur Team-Name; eigene Seite «Team» mit Mitgliedern und Code | Eine Person ist in genau einem Team |
     | Gewählter Plattform-Chip mit farbigem Rand | Gewählte Chips dunkel hinterlegt | Einheitlich für Plattform und Status |
-    | Schrift aus Figma | Systemschrift | Schriftnamen sind nicht im PDF-Export ([#9](https://github.com/aakset/content-planner/issues/9)) |
 
 #### 3.4.2. Umsetzung (Technik)
 Fasst die technische Realisierung zusammen.
 - **Technologie-Stack:** SvelteKit 3 (verbindliche Vorgabe) mit Svelte 5 (Runes-Modus), JavaScript mit JSDoc-Typen (`strict`), MongoDB Atlas über den offiziellen Treiber `mongodb`, Deployment mit `@sveltejs/adapter-netlify`. Eigenes CSS (globale CSS-Variablen in [src/app.css](src/app.css) und scoped Styles in den Komponenten), keine UI-Bibliothek.
-- **Tooling:** Visual Studio Code (Code lesen und prüfen; ab 02.12.2026 mit der Erweiterung Claude Code) _[TODO Aakash: weitere VS-Code-Erweiterungen ergänzen, z. B. Svelte for VS Code]_, Figma (Mockup), draw.io (Flowcharts), npm, Git/GitHub, Netlify (automatisches Deployment bei jedem Push auf `main`), MongoDB Atlas. Prüfung mit `npm run check` (`svelte-kit sync` + `svelte-check`) und `npm run build`. Zum Einsatz von KI siehe [Kapitel 6](#6-ki-deklaration).
+- **Tooling:** Visual Studio Code (Code lesen und prüfen; ab 02.12.2026 mit der Erweiterung Claude Code) _[TODO Aakash: weitere VS-Code-Erweiterungen ergänzen, z. B. Svelte for VS Code]_, Figma (Mockup), draw.io (Flowcharts), npm, Git/GitHub, Netlify (automatisches Deployment bei jedem Push auf `main`), MongoDB Atlas. Prüfung mit `npm run check` (`svelte-kit sync` + `svelte-check`), `npm test` (Vitest, 81 Unit-Tests) und `npm run build`. Zum Einsatz von KI siehe [Kapitel 6](#6-ki-deklaration).
 - **Vorgehen bei der Implementierung:** Die Umsetzung war in sieben Arbeitspakete aufgeteilt: AP1 Deployment & DB · AP2 Layout & Design · AP3 Idee notieren + Ideen-Board · AP4 Einplanen/Bearbeiten · AP5 Wochenansicht · AP6 Status weiterschalten · AP7 Abschluss. Jedes Paket begann mit einem kurzen Plan (Ziel, Schritte, sichtbare Texte, Browser-Test), den ich freigegeben habe; die Pläne liegen in [docs/plans/](docs/plans/). Umgesetzt hat der KI-Agent Claude Code, nach jedem Schritt mit Typ-Prüfung und Build, danach Commit und Push. Am Ende jedes Pakets habe ich höchstens drei konkrete Tests im Browser (meist auf Netlify) gemacht; erst nach bestandenem Test ging es weiter. Details zur Aufgabenteilung mit der KI in [Kapitel 6](#6-ki-deklaration).
 - **Struktur & Komponenten:**
 
@@ -251,11 +286,11 @@ Fasst die technische Realisierung zusammen.
   | `/ideen/neu` | [src/routes/ideen/neu/](src/routes/ideen/neu/) | Idee notieren; Form Action `default` |
   | `/posts/[id]` | [src/routes/posts/[id]/](src/routes/posts/%5Bid%5D/) | Bearbeiten; Form Actions `speichern`, `weiter`, `loeschen` |
 
-  Komponenten in [src/lib/components/](src/lib/components/): `Sidebar`, `Avatar`, `Meldung` (Erfolgs- und Fehlermeldung), `BoardSpalte`, `IdeaCard`, `PostCard`, `ChipAuswahl` (Auswahl als Chips für Plattform und Status), `WochenTag` (mit Platzhalter «Post landet hier»), `WochenPost`, `EinplanenPanel`, `Toast`, `AnmeldeRahmen` (Layout von Anmelden und Registrieren).
+  Komponenten in [src/lib/components/](src/lib/components/): `Sidebar`, `Avatar`, `Meldung` (Erfolgs- und Fehlermeldung), `BoardSpalte`, `IdeaCard`, `PostCard`, `ChipAuswahl` (Auswahl als Chips für Plattform und Status), `WochenTag` (mit Platzhalter «Post landet hier»), `WochenPost`, `EinplanenPanel`, `Toast`, `AnmeldeRahmen` (Layout von Anmelden und Registrieren), `IdeeFenster` und `IdeeFelder` (Idee notieren im Fenster bzw. auf der Seite), `ErsteSchritte`, `KategorieAuswahl`, `KategorieEtikett`.
 
   Anmeldung: [src/hooks.server.js](src/hooks.server.js) läuft vor jeder Anfrage, liest das Sitzungs-Cookie und leitet weiter (ohne Anmeldung zu `/login`, ohne Team zu `/team/beitreten`). [+layout.server.js](src/routes/%2Blayout.server.js) gibt allen Seiten Konto, Team und Mitglieder mit; das Layout zeigt die Seitenleiste nur im Team.
 
-  Hilfsdateien: [src/lib/config.js](src/lib/config.js) (Avatar-Farben, Initialen, Plattformen, Kategorien, Status-Reihenfolge, `naechsterStatus`, `STATUS_EINGEPLANT` für Drag & Drop und «Rückgängig», `STATUS_EINPLANEN` für das Panel), [src/lib/toast.js](src/lib/toast.js) (Text des Toasts aus `?meldung=…&id=…`), [src/lib/datum.js](src/lib/datum.js) (Datumstexte, Wochen, Kalenderwoche, Begrüssung; alles in Schweizer Zeit).
+  Hilfsdateien: [src/lib/config.js](src/lib/config.js) (Avatar-Farben, Initialen, Plattformen, Kategorien, Status-Reihenfolge, `naechsterStatus`, `STATUS_EINGEPLANT` für Drag & Drop und «Rückgängig», `STATUS_EINPLANEN` für das Panel), [src/lib/toast.js](src/lib/toast.js) (Text des Toasts aus `?meldung=…&id=…`), [src/lib/datum.js](src/lib/datum.js) (Datumstexte, Wochen, Kalenderwoche, Begrüssung; alles in Schweizer Zeit), [src/lib/adresse.js](src/lib/adresse.js) (Rücksprung-Adressen, nur innerhalb der App), [src/lib/bewegung.js](src/lib/bewegung.js) (Animationen, «Bewegung reduzieren»), [src/lib/ideeFenster.svelte.js](src/lib/ideeFenster.svelte.js) (ob das Fenster offen ist).
 
   Es gibt keine Stores: Jede Seite bekommt ihre Daten aus der `load`-Funktion, Änderungen laufen über Form Actions mit `use:enhance`. Die Formulare funktionieren deshalb auch ohne JavaScript.
 - **Daten & Schnittstellen:**
@@ -265,7 +300,7 @@ Fasst die technische Realisierung zusammen.
     |---|---|---|
     | `posts` | `titel`, `kategorie`, `notiz`, `status` (`idee` \| `in_arbeit` \| `geplant` \| `veroeffentlicht`), `datum` («JJJJ-MM-TT»), `uhrzeit` («HH:MM»), `zustaendig`, `plattform` (`instagram` \| `tiktok`), `erstelltVon`, `erstelltAm`, `teamId` | Ideen und Posts eines Teams; bei `idee` sind Datum, Uhrzeit, Zuständig und Plattform optional |
     | `benutzer` | `name`, `email` (eindeutig), `passwortHash`, `farbe`, `teamId`, `erstelltAm` | Konten; `zustaendig` und `erstelltVon` verweisen hierher |
-    | `teams` | `name`, `code` (eindeutig), `adminId`, `erstelltAm` | Teams mit Einladungscode |
+    | `teams` | `name`, `code` (eindeutig), `adminId`, `kategorien` (eigene, mit Farbe), `erstelltAm` | Teams mit Einladungscode und selbst hinzugefügten Kategorien |
     | `sitzungen` | `token`, `benutzerId`, `ablauf` | Anmeldungen; abgelaufene löscht MongoDB selbst (TTL-Index) |
   - Alle Datenbankzugriffe liegen in [src/lib/server/](src/lib/server/): [db.js](src/lib/server/db.js) (Verbindung, wird wiederverwendet), [posts.js](src/lib/server/posts.js) (`allePosts`, `postLaden`, `ideeErstellen`, `postSpeichern`, `statusSetzen`, `postLoeschen`; alle mit der Team-ID), [konten.js](src/lib/server/konten.js) (Konten, Teams, Sitzungen), [passwort.js](src/lib/server/passwort.js) (Passwort-Hash), [pruefung.js](src/lib/server/pruefung.js) (Prüfung der Formulare).
   - Startdaten: `npm run testdaten` ([scripts/testdaten.js](scripts/testdaten.js)) legt das Demo-Team mit vier Konten und Beispielposts der aktuellen Woche neu an und entfernt Testkonten; das Passwort der Demo-Konten kommt aus `.env` (`TESTDATEN_PASSWORT`). Vor jeder Testperson der Evaluation ausgeführt, damit alle mit denselben Daten starten.
@@ -287,17 +322,32 @@ Fasst die technische Realisierung zusammen.
 
 > **Hinweis:** Die Evaluation muss nachvollziehbar dokumentiert sein. Belegt die beschriebenen Beobachtungen und Resultate durch geeignete Nachweise und verlinkt diese im Feld «Nachweise». Die Materialien können im Repository abgelegt oder im Anhang aufgeführt werden. Personenbezogene Angaben sind zu anonymisieren.
 
-_[TODO Aakash: Kapitel ausfüllen]_
+_[TODO Aakash: Ergebnisse nach den Tests eintragen (Kennzahlen, Nachweise, Zusammenfassung, Verbesserungen)]_
 
-- **Getestete Version:** Separat deployt; Link und Commit/Tag siehe «Getestete Version» in der [Projektübersicht](#projektübersicht--zugänge).
-- **Ziele der Prüfung:** _[welche Fragen sollen beantwortet werden?]_  
-- **Vorgehen:** _[moderiert/unmoderiert; remote/on-site]_  
-- **Stichprobe:** _[Mit wem wurde getestet? Profil; Anzahl]_  
-- **Aufgaben/Szenarien:** _[Ausformulierte Testaufgaben]_  
-- **Kennzahlen & Beobachtungen:** _[z. B. Erfolgsquote, Zeitbedarf, qualitative Findings]_  
-- **Nachweise:** _[Verweise auf anonymisierte Testprotokolle, Beobachtungsnotizen, Auswertungstabellen oder andere geeignete Belege für die beschriebenen Beobachtungen und Resultate]_
-- **Zusammenfassung der Resultate:** _[Wichtigste Erkenntnisse; 2-4 Sätze]_  
-- **Abgeleitete Verbesserungen:** _[Anforderungen, die als nächstes umgesetzt werden sollten, priorisiert, kurz begründet. Umgesetzte Verbesserungen hier kurz beschreiben. Gehen sie über den Mindestumfang hinaus, zusätzlich nach dem Schema in Kap. 4 dokumentieren.]_
+- **Getestete Version:** Git-Tag [`evaluation-v1`](https://github.com/aakset/content-planner/tree/evaluation-v1) auf Branch `dev`, lokal mit `npm run dev` auf dem Laptop des Testleiters (Netlify baut bis 28.12.2026 nicht). Jede Testperson startet ohne Konto; vor jeder Person löscht `npm run testdaten` die Testkonten der letzten Runde. Link auf das separate Deployment siehe [Projektübersicht](#projektübersicht--zugänge).
+- **Ziele der Prüfung:** Die Evaluation prüft die Annahmen aus [Kap. 2](#2-lösungsidee) und die zentralen User Stories ([docs/evaluation/README.md](docs/evaluation/README.md)):
+  - F1: Schaffen neue Nutzende ohne Hilfe den Einstieg (Konto erstellen, Team gründen)?
+  - F2: Ist verständlich, wie neue Leute über den Einladungscode ins Team kommen?
+  - F3: Lässt sich eine Idee in wenigen Sekunden festhalten?
+  - F4: Finden die Testpersonen ohne Hilfe den Weg von der Idee zum eingeplanten und zugeteilten Post?
+  - F5: Wird der Stand bis «Veröffentlicht» nachgeführt, und über welchen Weg (Knopf «Weiter zu …», Ziehen im Board, Bearbeiten-Seite)?
+  - F6: Wie gebrauchstauglich wirkt die App insgesamt (SUS)?
+- **Vorgehen:** Moderierter Test vor Ort am Laptop, etwa 10 Minuten pro Person, mit lautem Denken. Die Aufgaben liegen schriftlich vor. Der Testleiter greift möglichst nicht ein und gibt erst nach etwa 2 Minuten ohne Fortschritt einen Hinweis; diskutiert wird am Schluss. Erhoben werden pro Aufgabe Erfolg (selbständig, mit Hinweis, nicht gelöst), Zeit, Fehler und Umwege sowie der gewählte Weg. Die fünf Aufgaben bilden zusammen den ganzen Ablauf der App, vom eigenen Konto bis zum veröffentlichten Post; bei Aufgabe 2 spielt der Testleiter das neue Mitglied Mia und tritt in einem privaten Browserfenster mit dem Code bei. Am Schluss folgen der Fragebogen System Usability Scale (SUS) und vier Abschlussfragen. Festgehalten wird pro Person in einem Protokoll mit Feedback Grid; ausgewertet wird mit einer Issue Map mit Schweregrad 0–4 nach Nielsen. Unterlagen: [Testplan](docs/evaluation/README.md), [Testfälle mit Eingaben und erwarteten Ergebnissen](docs/evaluation/testfaelle.md), [Protokoll-Vorlage](docs/evaluation/protokoll-vorlage.md), [SUS](docs/evaluation/sus.md), [Auswertung](docs/evaluation/auswertung.md).
+- **Stichprobe:** Geplant sind 5 Testpersonen, davon mindestens 2 Mitstudierende im Unterricht, die den Prototyp noch nicht kennen, und wenn möglich Personen, die Social Media für einen Verein oder ein kleines Team betreuen. Pro Person werden nur ein Code (TP1–TP5), das ungefähre Alter, die Rolle und die Erfahrung mit Social-Media-Planung erfasst. _[TODO Aakash: tatsächliche Stichprobe eintragen]_
+- **Aufgaben/Szenarien:** ([Aufgabenblatt](docs/evaluation/aufgaben.md), als [PDF](docs/evaluation/aufgaben.pdf))
+
+  _Ausgangslage:_ Sie sind Alex Muster und machen im Volleyballclub «VBC Seeblick» seit Kurzem die Beiträge für Instagram und TikTok. Bisher landen Ideen für Beiträge im Gruppenchat und gehen dort unter. Der Vorstand hat Ihnen deshalb diese App empfohlen. Die App ist im Browser bereits geöffnet; einen Zugang haben Sie noch nicht. Sie wollen die App für den Verein einrichten und die ersten Beiträge zusammen mit Mia organisieren, die Ihnen hilft. (Angaben fürs Testkonto stehen auf dem Aufgabenblatt.)
+  1. Sie möchten in der App einen eigenen Zugang haben. Der VBC Seeblick soll darin als Team geführt werden, damit später alle Helferinnen und Helfer mitarbeiten können.
+  2. Mia möchte ab sofort mithelfen. Sie möchten dafür sorgen, dass Mia ins Team des VBC Seeblick kommt. Sagen Sie der Testleitung, was Mia dafür braucht; die Testleitung spielt Mia.
+  3. Im Training ist die Idee entstanden, die neuen Trikots des Vereins vorzustellen. Sie möchten diese Idee festhalten, bevor sie vergessen geht.
+  4. Der Beitrag zu den neuen Trikots soll am Freitag nächster Woche um 19:00 Uhr auf Instagram erscheinen. Mia übernimmt ihn. Sie möchten das so festlegen, dass alle im Team Bescheid wissen.
+  5. Am Freitag meldet sich Mia: Der Beitrag zu den Trikots ist online. Sie möchten das in der App festhalten.
+
+  Die Aufgaben vermeiden Begriffe aus der App («Konto erstellen», «Einladungscode», «einplanen», «Board», «Weiter zu …»), damit sie den Lösungsweg nicht verraten.
+- **Kennzahlen & Beobachtungen:** _[TODO Aakash: nach den Tests aus [docs/evaluation/auswertung.md](docs/evaluation/auswertung.md) übernehmen: Erfolgsquote und Zeit je Aufgabe, SUS-Mittelwert, wichtigste Beobachtungen]_
+- **Nachweise:** _[TODO Aakash: anonymisierte Protokolle in [docs/evaluation/protokolle/](docs/evaluation/protokolle/), Issue Map und Auswertung in [docs/evaluation/auswertung.md](docs/evaluation/auswertung.md), ausgefüllte SUS-Bögen (Scan oder Foto)]_
+- **Zusammenfassung der Resultate:** _[TODO Aakash: wichtigste Erkenntnisse in 2–4 Sätzen]_
+- **Abgeleitete Verbesserungen:** _[TODO Aakash: nach den Tests, priorisiert; Umsetzung in AP13 (#6)]_
 
 ## 4. Erweiterungen [Optional]
 Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erweiterung einem der beiden Unterkapitel zu und beschreibt sie einzeln.
@@ -386,6 +436,49 @@ _[TODO Aakash: Eintrag prüfen]_
 
 _[TODO Aakash: Eintrag prüfen]_
 
+#### 4.1.4 Vielfältige und eigene Kategorien
+_[TODO Aakash: Eintrag prüfen]_
+- **Beschreibung & Nutzen:** Statt fünf fester Kategorien hat jedes Team 16 Standard-Kategorien, die zu Social Media passen (z. B. Behind the Scenes, Gewinnspiel, Umfrage & Frage, Trend & Challenge, Humor & Meme), jede mit eigener Farbe. Wer eine Idee notiert oder einen Post bearbeitet, wählt die Kategorie als farbigen Chip oder legt mit «+ Neue Kategorie» eine eigene an; sie gilt sofort fürs ganze Team. Auf allen Karten (Ideen, Board, Wochenraster) zeigt ein farbiges Etikett die Kategorie. Auf der Team-Seite sieht man alle Kategorien, kann weitere hinzufügen, und der Admin kann selbst hinzugefügte wieder entfernen. Nutzen: Teams ordnen ihre Ideen so, wie sie arbeiten (ein Turnverein braucht «Trainingslager», ein KMU «Produktneuheit»), und erkennen auf einen Blick, welche Art von Inhalt wann kommt.
+- **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt das Erfassen und Bearbeiten von Daten mit Prüfung; bis AP15 war die Kategorie eine feste Liste im Code. Darüber hinaus gehen: Kategorien pro Team in der Datenbank, Anlegen beim Notieren, Farbvergabe, Etiketten und das Entfernen mit Rolle (nur Admin, nur eigene).
+- **Umsetzung:**
+  - Standardliste, Farben und Hilfsfunktionen in [config.js](https://github.com/aakset/content-planner/blob/dev/src/lib/config.js#L51-L110) (`STANDARD_KATEGORIEN`, `alleKategorien`, `findeKategorie`, `naechsteFarbe`: erste noch freie Farbe).
+  - Eigene Kategorien im Team-Dokument (`teams.kategorien`): [kategorien.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/kategorien.js); keine Umstellung der Datenbank nötig, Teams ohne eigene Kategorien nutzen die Standardliste.
+  - Prüfung: [pruefung.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/pruefung.js#L141-L170) (`kategorieAusFormular`: gewählt oder neu, gibt es den Namen schon, wird die bestehende verwendet; `pruefeKategorieName`). Die bisherige Kategorie eines Posts bleibt gültig, auch wenn sie entfernt wurde.
+  - Oberfläche: [KategorieAuswahl.svelte](https://github.com/aakset/content-planner/blob/dev/src/lib/components/KategorieAuswahl.svelte) (Chips, «+ Neue Kategorie» mit `<details>`, funktioniert auch ohne JavaScript), [KategorieEtikett.svelte](https://github.com/aakset/content-planner/blob/dev/src/lib/components/KategorieEtikett.svelte), Team-Seite mit den Actions `kategorieHinzufuegen` und `kategorieEntfernen` ([team/+page.server.js](https://github.com/aakset/content-planner/blob/dev/src/routes/team/%2Bpage.server.js#L33-L70)).
+  - Plan: [docs/plans/AP16-kategorien.md](docs/plans/AP16-kategorien.md), Issue [#16](https://github.com/aakset/content-planner/issues/16); User Story US-22.
+- **Nachweise:**
+
+  ![Kategorie wählen oder neu anlegen](docs/screenshots/kategorien.png)  
+  *Idee notieren: 16 Standard-Kategorien und zwei eigene als farbige Chips, darunter «+ Neue Kategorie» mit Eingabefeld.*
+
+  Geprüft mit 25 Anfragen und zwei Testkonten in einem Team (u. a. neue Kategorie für das ganze Team sichtbar, gleicher Name in anderer Schreibweise ergibt keine Doublette, Mitglied kann nicht entfernen, Standard-Kategorie nicht entfernbar, Post behält entfernte Kategorie) sowie 11 zusätzlichen Unit-Tests (`npm test`). Dabei fiel auf, dass nach dem Entfernen eine Farbe doppelt vergeben wurde; behoben und mit einem Test abgesichert (siehe KI-Protokoll).
+- **Bezug zur Evaluation:** Nein. Aus dem eigenen Test des Autors vor der Evaluation (Kategorien zu eng für Social Media).
+
+#### 4.1.5 Überarbeitete Bedienung und Optik
+_[TODO Aakash: Eintrag prüfen]_
+- **Beschreibung & Nutzen:** Nach dem eigenen Test des Prototyps wirkte der Ablauf noch technisch. Die Überarbeitung hat vier Teile: (1) **Optik nach Figma**: die Schriften Days One und Basic sowie Farben und Radien aus der Figma-Datei, ruhigere Karten, mehr Platz für das Wochenraster. (2) **Animationen mit Zweck**: Toast und Panel gleiten herein, Karten fliegen beim Weiterschalten oder Ziehen in die neue Spalte, Seitenwechsel blenden weich über, Karten heben sich beim Darüberfahren an; bei «Bewegung reduzieren» im System gibt es keine Bewegung. (3) **Weniger Seitenwechsel**: «+ Idee notieren» öffnet ein Fenster über der aktuellen Seite, und nach Notieren, Speichern, Weiterschalten oder Löschen kommt man dorthin zurück, wo man war (z. B. dieselbe Woche im Dashboard). (4) **Erste Schritte und leere Zustände**: Ein neues Team sieht, was als Nächstes zu tun ist (Idee notieren, einplanen, Team einladen, mit Häkchen), leere Bereiche bieten den passenden Knopf an, und der Admin kann den Einladungscode mit einem Klick kopieren. Nutzen: Man verliert beim Arbeiten den Ort nicht, sieht, was sich verändert hat, und findet sich als neues Team ohne Anleitung zurecht.
+- **Abgrenzung zum Mindestumfang:** Verlangt ist gute Bedienbarkeit mit verständlichen Bezeichnungen, nachvollziehbarer Navigation und sichtbarem Feedback; das war mit Seiten, Meldungen und Toast erfüllt. Darüber hinaus gehen: die Umsetzung des Mockups bis zu den Schriften, Animationen mit Rücksicht auf «Bewegung reduzieren», ein barrierearmes Fenster (natives `<dialog>`, Esc, Fokus bleibt im Fenster), der Rücksprung an den Ausgangsort und die geführten ersten Schritte.
+- **Umsetzung:**
+  - Schriften als Dateien im Projekt (keine Anfrage an Google) und Farben/Bewegung als CSS-Variablen: [app.css](https://github.com/aakset/content-planner/blob/dev/src/app.css), [static/fonts/](https://github.com/aakset/content-planner/blob/dev/static/fonts/).
+  - Animationen: [bewegung.js](https://github.com/aakset/content-planner/blob/dev/src/lib/bewegung.js) (`crossfade` und `flip` von Svelte, Dauer 0 bei «Bewegung reduzieren»), Einsatz im Board ([board/+page.svelte](https://github.com/aakset/content-planner/blob/dev/src/routes/board/%2Bpage.svelte)); Seitenübergänge mit der View-Transitions-Schnittstelle des Browsers in [+layout.svelte](https://github.com/aakset/content-planner/blob/dev/src/routes/%2Blayout.svelte#L17).
+  - Fenster: [IdeeFenster.svelte](https://github.com/aakset/content-planner/blob/dev/src/lib/components/IdeeFenster.svelte) mit [IdeeFelder.svelte](https://github.com/aakset/content-planner/blob/dev/src/lib/components/IdeeFelder.svelte) (dieselben Felder wie auf der Seite `/ideen/neu`, die ohne JavaScript bleibt).
+  - Rücksprung: [adresse.js](https://github.com/aakset/content-planner/blob/dev/src/lib/adresse.js) (`zurueckAdresse` erlaubt nur Pfade innerhalb der App, `mitMeldung`), verwendet in `/ideen/neu`, `/posts/[id]` und `rueckgaengig`.
+  - Erste Schritte: [ErsteSchritte.svelte](https://github.com/aakset/content-planner/blob/dev/src/lib/components/ErsteSchritte.svelte), Daten aus dem Dashboard-`load`; «Code kopieren» auf der Team-Seite.
+  - Plan: [docs/plans/AP17-ux-ui.md](docs/plans/AP17-ux-ui.md), Issue [#17](https://github.com/aakset/content-planner/issues/17).
+- **Nachweise:**
+
+  ![Dashboard nach der Überarbeitung](docs/screenshots/dashboard.png)  
+  *Dashboard mit Schriften und Farben aus Figma; Kategorie-Etiketten auf den Karten.*
+
+  ![Idee notieren im Fenster](docs/screenshots/idee-fenster.png)  
+  *«+ Idee notieren» öffnet ein Fenster über dem Board.*
+
+  ![Erste Schritte](docs/screenshots/erste-schritte.png)  
+  *Neues Team: «Erste Schritte» und leere Ideen-Ablage mit Knopf.*
+
+  Die Bewegung lässt sich auf Screenshots nicht zeigen; sie ist im Video sichtbar. Geprüft mit 17 Anfragen (Rücksprung an den Ausgangsort, fremde Rücksprung-Adressen abgelehnt, erste Schritte hakt ab und verschwindet), 6 Unit-Tests für die Rücksprung-Adressen und einem Klicktest in Chrome (Fenster öffnen, Fehler bleibt im Fenster, Speichern, Schliessen mit ×, Schriften geladen, bei «Bewegung reduzieren» Animationsdauer 0) sowie bei 375 px Breite (kein seitliches Scrollen); siehe KI-Protokoll.
+- **Bezug zur Evaluation:** Nein. Aus dem eigenen Test des Autors vor der Evaluation (Ablauf zu wenig intuitiv).
+
 ### 4.2 Weitere Erweiterungen
 Hierzu gehören beispielsweise zusätzliche Methoden, Planungs- und Analyseartefakte, Verbesserungen der Projektorganisation oder Anpassungen eines KI-Agenten-Workflows.
 
@@ -401,6 +494,34 @@ _[TODO Aakash: Entwurf prüfen und entscheiden, ob du dafür Punkte beanspruchst
   - Aus Fehlern wurden Regeln: Nachdem ein Testskript Daten von mir überschrieben hatte (AP4), testet der Agent nur noch an selbst angelegten, per ID geprüften Daten; nachdem ein «OK» ohne echten Test als bestanden eingetragen worden war (AP1), fragt der Agent nach einem konkreten Ergebnis.
 - **Nachweise:** Ein Screenshot ist hier nicht aussagekräftig, weil es sich um Konfigurations- und Textdateien handelt. Nachweise sind die Dateien selbst ([AGENTS.md](AGENTS.md), [.claude/settings.json](.claude/settings.json), [docs/plans/](docs/plans/), [docs/ki-einsatz.md](docs/ki-einsatz.md)) und die Git-Historie (je Arbeitspaket ein Commit «Plan für APx gespeichert» vor den Code-Commits).
 - **Bezug zur Evaluation:** Nein.
+
+#### 4.2.2 Automatisierte Tests mit Vitest
+_[TODO Aakash: Eintrag prüfen]_
+- **Beschreibung & Nutzen:** Die Logik, in der sich Fehler am leichtesten verstecken, ist mit 81 automatisierten Unit-Tests abgesichert, die mit einem Befehl (`npm test`) in unter einer Sekunde laufen: Datumsrechnung in Schweizer Zeit (Wochen, Kalenderwochen inklusive Jahr mit 53 Wochen, Sommerzeit, Begrüssung an den Grenzen 11 und 18 Uhr), die serverseitige Prüfung aller Formulare (Idee, Post, Konto) mit allen Fehlermeldungen und Grenzwerten, die Texte des Toasts und wann «Rückgängig» angeboten wird, die Status-Regeln und der Passwort-Hash. Nutzen: Jede Änderung lässt sich sofort gegen das erwartete Verhalten prüfen, auch die Fälle, die man im Browser kaum nachstellen kann (Mitternacht, Jahreswechsel, Sommerzeit). Die Tests beschreiben zugleich, was die Funktionen tun sollen, und sind mit den User Stories verknüpft ([Kap. 4.2.3](#423-user-stories-mit-akzeptanzkriterien)).
+- **Abgrenzung zum Mindestumfang:** Der Unterricht verlangt Prüfen im Browser; automatisierte Tests sind nicht Teil des Mindestumfangs. Bis AP14 wurde mit Typ-Prüfung, Build und einmaligen Skripten gegen den Entwicklungsserver geprüft (siehe KI-Protokoll). Neu ist eine dauerhafte, wiederholbare Testsuite im Repository.
+- **Umsetzung:**
+  - Vitest 5 als Entwicklungs-Abhängigkeit ([package.json](https://github.com/aakset/content-planner/blob/dev/package.json), Befehl `npm test`); es wird nicht mit der App ausgeliefert.
+  - Testdateien neben dem Code: [datum.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/datum.test.js) (24 Tests), [pruefung.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/pruefung.test.js) (21), [toast.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/toast.test.js) (14), [config.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/config.test.js) (12), [adresse.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/adresse.test.js) (6), [passwort.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/passwort.test.js) (4).
+  - Die Tests brauchen keine Datenbank. Datenbankzugriffe, Form Actions und die Trennung der Teams sind weiterhin über Anfragen an den Entwicklungsserver geprüft (z. B. 35 Prüfungen in AP11, im KI-Protokoll).
+  - Gegenprobe: Zwei absichtlich eingebaute Fehler (Begrüssung erst ab 12 statt 11 Uhr; «Zuständig» ohne Team-Prüfung) liessen 4 Tests scheitern; danach wurde der Code zurückgesetzt.
+  - Plan: [docs/plans/AP15-tests-user-stories.md](docs/plans/AP15-tests-user-stories.md), Issue [#8](https://github.com/aakset/content-planner/issues/8).
+- **Nachweise:** Ein Screenshot ist hier wenig aussagekräftig; Nachweis ist die Ausgabe von `npm test` und der Code der Tests (Links oben):
+
+  ```
+  RUN  v5.1.2
+  Test Files  6 passed (6)
+       Tests  81 passed (81)
+  ```
+  _[TODO Aakash: optional Screenshot der Testausgabe im Terminal von VS Code einfügen]_
+- **Bezug zur Evaluation:** Nein.
+
+#### 4.2.3 User Stories mit Akzeptanzkriterien
+_[TODO Aakash: Eintrag prüfen]_
+- **Beschreibung & Nutzen:** Die Anforderungen sind als 21 User Stories in fünf Epics festgehalten (Konto und Team, Ideen sammeln, Einplanen, Wochenübersicht, Status verfolgen), abgeleitet aus den Proto-Personas und der User Journey Map. Jede Story hat prüfbare Akzeptanzkriterien (Gegeben / Wenn / Dann), eine Priorität nach MoSCoW und einen Stand mit Rückverfolgung zu Arbeitspaket, Issue, Codestelle und Test. Nutzen: Man sieht auf einen Blick, welche Bedürfnisse von Lea und Oliver umgesetzt sind (alle 9 *Must*-Stories), welche bewusst fehlen (4 *Could*-Stories, 1 teilweise) und wo jede Anforderung im Code steht und wie sie geprüft ist. Die Stories sind die Grundlage für die Aufgaben der Evaluation.
+- **Abgrenzung zum Mindestumfang:** Im Unterricht verlangt sind Personas, Skizzen, User Journey Map und Mockup. User Stories mit Akzeptanzkriterien, MoSCoW-Priorisierung und Rückverfolgbarkeit sind eine zusätzliche Methode aus dem Requirements Engineering.
+- **Umsetzung:** [docs/user-stories.md](docs/user-stories.md): Methode, Übersichtstabelle, dann die Stories pro Epic. Die Stories wurden in AP15 nachträglich formuliert (aus Personas, User Journey Map, Mockup und den freigegebenen Entscheidungen der Arbeitspakete); vorher stand die Planung in den Arbeitspaket-Plänen. Jede Story verweist auf Code und Tests, die Akzeptanzkriterien nennen die genauen Meldungen der App. Nicht umgesetzte Stories verweisen auf die Abgrenzung in Kap. 2.
+- **Nachweise:** Ein Screenshot ist bei einem Textdokument nicht aussagekräftig; Nachweis ist [docs/user-stories.md](docs/user-stories.md) mit den Links auf Code und Tests (z. B. US-05 «Nur die Daten des eigenen Teams sehen» → [posts.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/posts.js) und der Test «zuständig kann nur ein Mitglied des eigenen Teams sein» in [pruefung.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/pruefung.test.js)).
+- **Bezug zur Evaluation:** Nein (die Stories liefern umgekehrt die Aufgaben für die Evaluation).
 
 ## 5. Projektorganisation [Optional]
 
@@ -418,8 +539,8 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
 _[TODO Aakash: Entwurf der KI prüfen und in deinen eigenen Worten bestätigen oder korrigieren]_
 
 ### 6.1 KI-Tools
-- **Eingesetzte Tools**: Claude (Chat, Modell Claude Opus 5.5) in den Phasen Sketch und Decide für Textentwürfe; Claude Code (Modell Claude Opus 5.5) als KI-Agent für die Implementierung und die Dokumentation, zuerst in der Desktop-App, ab 02.12.2026 als Erweiterung in VS Code. _[TODO Aakash: weitere Tools ergänzen, falls verwendet]_
-- **Zweck & Umfang**: In den frühen Phasen hat Claude auf Basis meiner Angaben die Texte der Reflexion und der User Journey Map entworfen (Abgabe Skizzieren) und das Dokument zum UI-Prototyp überarbeitet und korrigiert (Abgabe Woche 10); bei den Skizzen für den UI-Prototyp hat Claude unterstützt. Die Kapitel 1 bis 3.3 dieser README hat der Agent aus diesen beiden Abgaben zusammengestellt. In der Umsetzung hat der Agent den Code des Prototyps geschrieben (alle Dateien in `src/`, Konfiguration, Netlify-Anbindung), ihn geprüft (Typ-Prüfung, Build, eigene Tests per HTTP und im Browser), Commits erstellt und gepusht, die Pläne für die Arbeitspakete vorgeschlagen und die Dokumentation entworfen: [AGENTS.md](AGENTS.md), [docs/ki-einsatz.md](docs/ki-einsatz.md), [docs/plans/](docs/plans/) und in dieser README die Kapitel 3.4, 4.2.1, 5 und 6 sowie die Abgrenzung in Kapitel 2. Die Screenshots in Kapitel 3.4.1 hat der Agent erstellt. _[TODO Aakash: ergänzen]_
+- **Eingesetzte Tools**: Claude (Chat, Modell Claude Opus 5.5) in der Ideenfindung für Recherche und Korrekturen und in den Phasen Sketch und Decide für Textentwürfe; Claude Code (Modell Claude Opus 5.5) als KI-Agent für die Implementierung und die Dokumentation, zuerst in der Desktop-App, ab 02.12.2026 als Erweiterung in VS Code. _[TODO Aakash: weitere Tools ergänzen, falls verwendet]_
+- **Zweck & Umfang**: In der Ideenfindung wurde Claude für Recherche, Layout und sprachliche Korrekturen verwendet (Deklaration in [ideenfindung.pdf](docs/artefakte/ideenfindung.pdf)). In den Phasen Sketch und Decide hat Claude auf Basis meiner Angaben die Texte der Reflexion und der User Journey Map entworfen (Abgabe Skizzieren) und das Dokument zum UI-Prototyp überarbeitet und korrigiert (Abgabe Woche 10); bei den Skizzen für den UI-Prototyp hat Claude unterstützt. Die Kapitel 1 bis 3.3 dieser README hat der Agent aus diesen beiden Abgaben zusammengestellt. In der Umsetzung hat der Agent den Code des Prototyps geschrieben (alle Dateien in `src/`, Konfiguration, Netlify-Anbindung), ihn geprüft (Typ-Prüfung, Build, eigene Tests per HTTP und im Browser), Commits erstellt und gepusht, die Pläne für die Arbeitspakete vorgeschlagen und die Dokumentation entworfen: [AGENTS.md](AGENTS.md), [docs/ki-einsatz.md](docs/ki-einsatz.md), [docs/plans/](docs/plans/) und in dieser README die Kapitel 3.4, 4.2.1, 5 und 6 sowie die Abgrenzung in Kapitel 2. Die Screenshots in Kapitel 3.4.1 hat der Agent erstellt. _[TODO Aakash: ergänzen]_
 - **Eigene Leistung (Abgrenzung):** Projektidee, Personas als Annahmen, Feedback aus dem Unterricht und die Entscheidungen zum Konzept (Teams mit Invite-Code, Laptop plus Handy-Version); die handgezeichneten Crazy 8s und Skizzen; das Mockup in Figma; die Flowcharts in draw.io _[TODO Aakash: prüfen]_; Arbeitspakete und Umfang festgelegt; jeden Plan geprüft und freigegeben; alle Entscheidungen zu Design, Datenmodell, Umfang und sichtbaren Texten getroffen (insgesamt rund 20 Rückfragen des Agenten mit Optionen beantwortet); Datenbank (MongoDB Atlas) und Netlify eingerichtet; jedes Arbeitspaket im Browser getestet und abgenommen; Kapitel _[TODO Aakash]_ selbst geschrieben. _[TODO Aakash: ergänzen, was du am Code selbst geändert oder nachvollzogen hast]_
 
 ### 6.2 Vorgehen mit KI
@@ -432,6 +553,7 @@ _[TODO Aakash: Entwurf der KI prüfen und in deinen eigenen Worten bestätigen o
   - Werkzeuge des Agenten: Terminal (npm, git, curl, GitHub CLI `gh` für Issues und Meilensteine), Browser-Fenster der Desktop-App für Klicktests und Bildschirmfotos, Chrome im Headless-Modus für die Screenshots.
 - **Prüfung & Überarbeitung:**
   - Automatisch nach jedem Schritt: `svelte-check` (Typen) und Produktions-Build.
+  - Automatisierte Unit-Tests (seit AP15): `npm test` führt 81 Tests für Datumsrechnung, Prüfregeln, Toast, Status, Kategorien, Rücksprung-Adressen und Passwort-Hash aus ([Kap. 4.2.2](#422-automatisierte-tests-mit-vitest)).
   - Tests durch den Agenten: alle Fehlerfälle der Formulare, Speichern, Löschen, ungültige IDs, Handybreite; für die Datums- und Wochenfunktionen 20 Einzeltests mit Grenzfällen (Jahreswechsel, Woche 53, Sommerzeit). Diese Tests fanden einen Fehler in der Begrüssung, bevor er sichtbar wurde.
   - Meine Abnahme: konkrete Browser-Tests pro Paket, meist auf Netlify. Der Agent hat danach in der Datenbank nachgesehen, ob die Tests Spuren hinterlassen haben, und zweimal nachgefragt, als das nicht der Fall war.
   - Fehler, die passiert sind, stehen offen im [Protokoll](docs/ki-einsatz.md#nicht-gut-gelaufen--korrigiert), z. B.: AP1 wurde zu früh als bestanden eingetragen; ein Testskript hat eine Test-Idee von mir überschrieben; ein Plan nahm eine veraltete SvelteKit-Schnittstelle an (vom Agenten beim Umsetzen im installierten Paket nachgeprüft und korrigiert).
@@ -457,8 +579,11 @@ _[TODO Aakash: Reflexion in eigenen Worten schreiben. Stichpunkte aus dem Protok
   | MongoDB Node-Treiber `mongodb` 7.9 | https://github.com/mongodb/node-mongodb-native | Apache-2.0 |
   | TypeScript (nur für die Typ-Prüfung) | https://www.typescriptlang.org | Apache-2.0 |
   | `@types/node` (nur Typen) | https://github.com/DefinitelyTyped/DefinitelyTyped | MIT |
+  | Schrift «Days One» (Jovanny Lemonad) | https://fonts.google.com/specimen/Days+One, Dateien in [static/fonts/](static/fonts/) | SIL Open Font License 1.1 ([OFL-DaysOne.txt](static/fonts/OFL-DaysOne.txt)) |
+  | Schrift «Basic» (Sorkin Type) | https://fonts.google.com/specimen/Basic, Dateien in [static/fonts/](static/fonts/) | SIL Open Font License 1.1 ([OFL-Basic.txt](static/fonts/OFL-Basic.txt)) |
   | Favicon (Svelte-Logo aus der Projektvorlage `npx sv create`) | https://github.com/sveltejs/branding | _[TODO Aakash: Lizenz prüfen oder eigenes Favicon verwenden]_ |
   | README-Struktur | Vorlage aus Moodle, Modul Prototyping (ZHAW) | – |
+  | Recherche in Kap. 3.1 (Preise und Funktionen, abgerufen am 10.11.2026) | buffer.com/pricing; support.buffer.com/article/643-how-many-posts-can-i-schedule-in-advance; blog.hootsuite.com/how-to-schedule-facebook-posts; socialbu.com/blog/later-pricing; planable.io/pricing; socialrails.com/blog/planable-pricing | Zitiert, keine Inhalte übernommen |
 
 - **Testskript & Materialien:** _[TODO Aakash: Link/Datei]_  
 - **Rohdaten/Auswertung:** _[TODO Aakash: Link/Datei]_  

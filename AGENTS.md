@@ -22,10 +22,11 @@ Prototyp für das Modul **Prototyping (ZHAW)**, Autor: Aakash Sethi.
 - Datenbankverbindung über die Umgebungsvariable `DB_URI` (Vorlage: `.env.example`). **SvelteKit 3:** Umgebungsvariablen werden in `src/env.js` mit `defineEnvVars` deklariert und serverseitig aus `$app/env/private` importiert (`$env/dynamic/private` gibt es nicht mehr).
 - Datenbank `content_planner`, Collections `posts`, `benutzer`, `teams`, `sitzungen`; Zugriff nur über `src/lib/server/`
 - Dokument in `posts`: `titel`, `kategorie`, `notiz`, `status` (`idee` | `in_arbeit` | `geplant` | `veroeffentlicht`), `erstelltVon` (Konto-ID), `erstelltAm` (Date), `datum` ("JJJJ-MM-TT"), `uhrzeit` ("HH:MM"), `zustaendig` (Konto-ID), `plattform` (`instagram` | `tiktok`), `teamId`. Bei Status `idee` sind Datum, Uhrzeit, Zuständig und Plattform optional, sonst Pflicht.
-- `benutzer`: `name`, `email` (eindeutig, klein), `passwortHash` (scrypt «salt:hash»), `farbe`, `teamId`; `teams`: `name`, `code` (eindeutig, z. B. TV-22390), `adminId`; `sitzungen`: `token`, `benutzerId`, `ablauf` (TTL-Index).
+- `benutzer`: `name`, `email` (eindeutig, klein), `passwortHash` (scrypt «salt:hash»), `farbe`, `teamId`; `teams`: `name`, `code` (eindeutig, z. B. TV-22390), `adminId`, `kategorien` (eigene: Name, Farbe); `sitzungen`: `token`, `benutzerId`, `ablauf` (TTL-Index).
 - Jede Post-Abfrage enthält die `teamId` des angemeldeten Kontos (`imTeam(locals)` in `konten.js`).
 - Netlify: `netlify.toml` (Build-Befehl, Ausgabeordner `build`, Node 24)
 - Live-URL: https://contentplannnner.netlify.app (deployt automatisch bei jedem Push auf `main`). Öffentlich ohne Netlify-Login (Schutz am 01.12.2026 ausgeschaltet).
+- **Netlify-Credits aufgebraucht (Stand 08.12.2026, wieder ab 28.12.2026):** Live läuft noch die Version von AP9. Gearbeitet wird auf dem Branch `dev`; `main` wird erst nach Aakashs OK gemergt, wenn Netlify wieder baut (jeder Push auf `main` verbraucht Credits). Keine Pull Requests öffnen (Deploy Previews kosten ebenfalls). Getestet wird bis dahin lokal (`npm run dev`).
 - Paketmanager: npm
 - Import-Alias: `#lib` bzw. `#lib/*` (in `package.json` unter `imports` definiert)
 
@@ -43,11 +44,15 @@ src/
       db.js          Verbindung, Collection `posts`
       posts.js       Posts lesen/speichern/löschen, immer mit teamId (`allePosts`, `postLaden`, `ideeErstellen`, `postSpeichern`, `statusSetzen`, `postLoeschen`), Typ `Post`
       konten.js      Konten, Teams, Sitzungen, Einladungscode, `imTeam`, `mitgliederIds`, Cookie
+      kategorien.js  eigene Kategorien eines Teams (`kategorieNamen`, `kategorieHinzufuegen`, `kategorieEntfernen`)
       passwort.js    Passwort-Hash mit scrypt (auch von scripts/testdaten.js genutzt)
-      pruefung.js    serverseitige Prüfung der Formulare (`leseFormular`, `pruefeIdee`, `pruefePost`, `pruefeKonto`)
-    components/      wiederverwendbare Svelte-Komponenten (Sidebar, Avatar, Meldung, BoardSpalte, IdeaCard, PostCard, ChipAuswahl, WochenTag, WochenPost, EinplanenPanel, Toast, AnmeldeRahmen); Personen über `findePerson(id, page.data.mitglieder)`
+      pruefung.js    serverseitige Prüfung der Formulare (`leseFormular`, `pruefeIdee`, `pruefePost`, `pruefeKonto`, `kategorieAusFormular`, `pruefeKategorieName`)
+    components/      wiederverwendbare Svelte-Komponenten (Sidebar, Avatar, Meldung, BoardSpalte, IdeaCard, PostCard, ChipAuswahl, WochenTag, WochenPost, EinplanenPanel, Toast, AnmeldeRahmen, KategorieAuswahl, KategorieEtikett, IdeeFenster, IdeeFelder, ErsteSchritte); Personen über `findePerson(id, page.data.mitglieder)`
     datum.js         Datumsangaben («heute», «Fr, 27. Nov»), Wochen (Montag, KW, «KW 49 · 30. Nov – 6. Dez»), Gruss nach Tageszeit; Schweizer Zeit
-    config.js        feste Werte: Avatar-Farben, `initialen`, Plattformen, Kategorien, Status (`naechsterStatus` für «Weiter zu …», `STATUS_EINGEPLANT` für Drag & Drop und «Rückgängig», `STATUS_EINPLANEN` fürs Panel)
+    config.js        feste Werte: Avatar-Farben, `initialen`, Plattformen, 16 Standard-Kategorien mit Farben (`alleKategorien`, `findeKategorie`, `naechsteFarbe`), Status (`naechsterStatus` für «Weiter zu …», `STATUS_EINGEPLANT` für Drag & Drop und «Rückgängig», `STATUS_EINPLANEN` fürs Panel)
+    adresse.js       Rücksprung-Adressen (`zurueckAdresse` nur innerhalb der App, `mitMeldung`, `ohneMeldung`)
+    bewegung.js      Animationen (`senden`/`empfangen`, `flipDauer`, `bewegungReduziert`)
+    ideeFenster.svelte.js  ob das Fenster «Idee notieren» offen ist (`ideeFensterOeffnen`)
     toast.js         Toast-Text aus `?meldung=…&id=…&vorher=…` (`toastAusAdresse`), mit Angaben für «Rückgängig»
   routes/            Seiten und Form Actions
     +layout.server.js  Konto, Team (mit istAdmin) und Mitglieder für alle Seiten
@@ -57,16 +62,18 @@ src/
     abmelden/        Action zum Abmelden
     +page.*          Dashboard: Begrüssung, Wochenraster (?woche=JJJJ-MM-TT), Ideen-Ablage bzw. Panel «Post einplanen» (?einplanen=<id>); Actions `einplanen` und `rueckgaengig`
     board/           Ideen-Board: 4 Spalten nach Status (load aus MongoDB), Actions `weiter` (Status eine Stufe weiter) und `status` (Drag & Drop)
-    ideen/neu/       Idee notieren: Formular + Form Action, danach /board?meldung=neu
-    posts/[id]/      Bearbeiten: Actions `speichern`, `weiter` (speichert mit) und `loeschen`, danach /board?meldung=…&id=…
+    ideen/neu/       Idee notieren: Form Action (auch vom Fenster aus), danach zurück zur Ausgangsseite (`zurueck`) mit ?meldung=neu; die Seite selbst ist der Weg ohne JavaScript
+    posts/[id]/      Bearbeiten: Actions `speichern`, `weiter` (speichert mit) und `loeschen`, danach zurück zur Ausgangsseite (`?zurueck=`, sonst Board)
 scripts/testdaten.js  `npm run testdaten`: Demo-Team + Beispielposts neu, Testkonten (@test.invalid) weg; braucht DB_URI und TESTDATEN_PASSWORT in .env (führt Aakash aus)
-static/              Dateien, die 1:1 ausgeliefert werden
+static/              Dateien, die 1:1 ausgeliefert werden (fonts/: Days One, Basic, Lizenztexte)
 netlify.toml         Build-Einstellungen für Netlify
 docs/
   ki-einsatz.md      Protokoll des KI-Einsatzes (nach jedem Arbeitspaket)
+  user-stories.md    23 User Stories mit Akzeptanzkriterien, MoSCoW, Rückverfolgung zu Code und Tests
   plans/             freigegebene Arbeitspaket-Pläne (APx-name.md)
+  evaluation/        Usability-Evaluation (AP12): Testplan, Aufgaben, Testfälle mit erwarteten Ergebnissen, Protokoll-Vorlage, SUS, Auswertung, PDFs; protokolle/ für ausgefüllte Protokolle. Getesteter Stand: Tag evaluation-v1
   screenshots/       Bildschirmfotos für die README (Headless-Chrome, 1440 px breit)
-  artefakte/         Abgaben von Aakash (skizzieren.pdf, ui-prototyp-woche10.pdf) und Bilder daraus, Mockup-Seiten als PNG
+  artefakte/         Abgaben von Aakash (ideenfindung.pdf, skizzieren.pdf, ui-prototyp-woche10.pdf), workflows.drawio, Bilder daraus, Mockup-Seiten als PNG
 Content-Planer Mockup.pdf   Figma-Mockup (Design-Vorlage)
 ```
 
@@ -76,12 +83,12 @@ Ordner, die es noch nicht gibt, entstehen mit dem ersten Arbeitspaket, das sie b
 
 - **Arbeitspakete:** AP1 Deployment & DB · AP2 Layout & Design · AP3 Idee notieren + Ideen-Board · AP4 Einplanen/Bearbeiten · AP5 Wochenansicht (Dashboard) · AP6 Status weiterschalten · AP7 Abschluss.
 - **Datenmodell:** eine Collection `posts`. Eine Idee ist ein Post mit Status `idee` ohne Datum; Einplanen ändert nur Felder.
-- **Felder einer Idee:** Titel, Kategorie aus fester Liste (Event, Mitglieder, Sponsoring, Fun, Werbung), Notiz (optional). «Von» und Erstelldatum setzt die App.
+- **Felder einer Idee:** Titel, Kategorie (seit AP16: 16 Standard-Kategorien + eigene des Teams), Notiz (optional). «Von» und Erstelldatum setzt die App.
 - **Personen:** ~~feste Liste im Code~~ seit AP11 die Mitglieder des eigenen Teams aus der Datenbank.
 - **Status:** Idee → In Arbeit → Geplant → Veröffentlicht. Weiterschalten per Knopf «Weiter zu …» auf jeder Karte im Board und auf der Bearbeiten-Seite.
 - **Einplanen:** ~~eigene Seite `/posts/[id]`~~ ab AP9 als Panel im Dashboard (siehe unten); `/posts/[id]` ist die Bearbeiten-Seite.
 - **Dashboard:** Wochenraster mit Woche vor/zurück, Ideen-Ablage (3 neueste + Link zum Board), Begrüssung mit Zahlen.
-- **Styling:** eigenes CSS (globale CSS-Variablen + scoped Styles), kein Tailwind. Schriften: noch offen; vorläufig Systemschrift über `--font-heading` / `--font-body` in `src/app.css`.
+- **Styling:** eigenes CSS (globale CSS-Variablen + scoped Styles), kein Tailwind. Schriften Days One (Überschriften) und Basic (Text) aus Figma, als Dateien in `static/fonts/` (OFL). Bewegung über `--dauer`, `--kurve`; bei «Bewegung reduzieren» keine Animationen.
 - **Löschen:** Knopf «Löschen» auf der Bearbeiten-Seite.
 - **AP4 (27.11.2026):** Im Formular sind alle 4 Status wählbar; Datum und Uhrzeit als zwei Textfelder.
 - **AP5 (30.11.2026):** Begrüssung nach Tageszeit (Morgen bis 11 Uhr, Tag bis 18 Uhr, dann Abend); Zahlen immer für die aktuelle Woche; Wochenwahl mit «Zur aktuellen Woche».
@@ -93,10 +100,14 @@ Ordner, die es noch nicht gibt, entstehen mit dem ersten Arbeitspaket, das sie b
 - **AP9 (02.12.2026):** Einplanen als Panel im Dashboard an Stelle der Ideen-Ablage (auch aus dem Board), Platzhalter «Post landet hier», im Panel nur In Arbeit/Geplant; alle Erfolgsmeldungen als Toast unten (bleibt bis Schliessen), «Rückgängig» nach Einplanen und «Weiter zu …».
 - **AP10 (02.12.2026, Wunsch von Aakash):** Post-Karten im Board per Drag & Drop zwischen In Arbeit, Geplant und Veröffentlicht, in alle Richtungen; «Rückgängig» auf den genauen Status vorher (`&vorher=` in der Adresse); «Weiter zu …» bleibt für Tastatur und Handy.
 - **AP11 (02.12.2026):** Login und Teams mit Einladungscode; Rollen Admin (sieht Code) und Mitglied; ein Team pro Person; Demo-Team mit vier Testkonten, Passwort nur in `.env` (`TESTDATEN_PASSWORT`), bei der Abgabe auf Moodle angeben. «Invite-Code» heisst in der App «Einladungscode».
+- **Netlify-Pause (08.12.2026):** Arbeit auf `dev` bis 28.12.; Evaluation lokal auf Aakashs Laptop, getesteter Stand mit Git-Tag, danach separat deployt.
+- **AP15 (08.12.2026):** Zusätzliche Methoden: Unit-Tests mit Vitest (`npm test`) und User Stories mit Akzeptanzkriterien.
+- **AP16 (09.12.2026):** 16 Standard-Kategorien mit Farben; alle Mitglieder können beim Notieren eigene anlegen (gelten fürs Team); Admin entfernt eigene; farbige Etiketten auf allen Karten.
+- **AP17 (09.12.2026, freigegeben):** Optik nach Figma, Animationen, Notieren ohne Seitenwechsel, erste Schritte und leere Zustände.
 
 ### Nicht umgesetzt (README Kapitel 2, «Abgrenzung»)
 
-Passwort vergessen, E-Mail bestätigen, Team wechseln/verlassen, mehrere Teams pro Person, «Für dich diese/nächste Woche», Handy-Version nur zum Notieren, Drag & Drop zum Einplanen auf einen Tag, Team-Seite, Suche/Filter, «Weiter zu …» direkt auf den Karten im Dashboard.
+Passwort vergessen, E-Mail bestätigen, Team wechseln/verlassen, mehrere Teams pro Person, «Für dich diese/nächste Woche», Handy-Version nur zum Notieren, Drag & Drop zum Einplanen auf einen Tag, Hinweis bei belegtem Tag, vergessene Posts hervorheben, Suche/Filter, «Weiter zu …» direkt auf den Karten im Dashboard.
 
 ## Befehle
 
@@ -104,7 +115,9 @@ Passwort vergessen, E-Mail bestätigen, Team wechseln/verlassen, mehrere Teams p
 | --- | --- |
 | `npm run dev` | Entwicklungsserver |
 | `npm run check` | `svelte-kit sync` + `svelte-check` (Typ- und Svelte-Prüfung). Nicht nur `npx svelte-check`: ohne vorheriges sync fehlen die generierten Typen |
+| `npm test` | Unit-Tests mit Vitest (`src/**/*.test.js`, ohne Datenbank) |
 | `npm run build` | Produktions-Build (muss vor jedem Commit laufen) |
+| `npm run testdaten` | Demo-Team und Beispielposts neu anlegen (braucht `.env`, führt Aakash aus) |
 | `npm run preview` | Build lokal ansehen |
 
 ## Arbeitsregeln
@@ -112,8 +125,8 @@ Passwort vergessen, E-Mail bestätigen, Team wechseln/verlassen, mehrere Teams p
 1. **Selbständig:** Setup, Installationen, Code, Prüfungen, Commits und Pushes macht der Agent selbst. Was nur Aakash tun kann (DB_URI in `.env` eintragen, Netlify einrichten, Atlas freigeben), gibt der Agent als kurze Schritt-für-Schritt-Anleitung.
 2. **Fragen statt raten:** Bei Design, Datenmodell, Umfang, sichtbaren Texten und neuen Bibliotheken fragt der Agent nach, mit 2 bis 3 Optionen und einer Empfehlung. Kleine technische Details entscheidet der Agent selbst und hält sie in `docs/ki-einsatz.md` fest.
 3. **Arbeitspakete:** Jedes Arbeitspaket beginnt mit einem kurzen Plan, den Aakash freigibt, bevor Code geschrieben wird. Freigegebene Pläne liegen in `docs/plans/APx-name.md`.
-4. **Prüfen:** Nach jedem Schritt `npm run check` (= sync + `svelte-check`) und `npm run build`. Am Ende jedes Arbeitspakets höchstens 3 Dinge nennen, die Aakash im Browser testen soll, und auf sein OK warten.
-5. **Git:** Nach jedem funktionierenden Schritt committen und pushen. Kleine Commits mit kurzen deutschen Nachrichten, die sagen, was sich geändert hat. Ab AP8 verweist jede Commit-Nachricht auf das passende GitHub-Issue («… (#Nummer)»); Issues und Meilensteine mit `gh` pflegen, ein Issue erst nach Aakashs OK schliessen.
+4. **Prüfen:** Nach jedem Schritt `npm run check` (= sync + `svelte-check`), `npm test` und `npm run build`. Neue Logik ausserhalb der Datenbank bekommt Unit-Tests; User Stories in `docs/user-stories.md` nachführen. Am Ende jedes Arbeitspakets höchstens 3 Dinge nennen, die Aakash im Browser testen soll, und auf sein OK warten.
+5. **Git:** Nach jedem funktionierenden Schritt committen und pushen (bis Netlify wieder läuft: nur auf `dev`, siehe «Stack»). Kleine Commits mit kurzen deutschen Nachrichten, die sagen, was sich geändert hat. Ab AP8 verweist jede Commit-Nachricht auf das passende GitHub-Issue («… (#Nummer)»); Issues und Meilensteine mit `gh` pflegen, ein Issue erst nach Aakashs OK schliessen.
 6. **Sicherheit:** `.env` nie lesen, ändern oder ausgeben (auch `.env.example` nicht), keine Zugangsdaten in Dateien. Testkonten der KI haben E-Mail-Adressen auf `@test.invalid` (entfernt `npm run testdaten`); das Passwort der Demo-Konten kennt die KI nicht. `.claude/settings.json` verbietet `Read(./.env)` und `Read(./.env.*)`. Datenbankzugriffe nur in `src/lib/server/`.
 7. **Code:** Form Actions mit serverseitiger Prüfung und verständlichen Fehler- und Erfolgsmeldungen. Texte in der App auf Deutsch (Schweiz, «ss» statt «ß»), Du-Form. Einfach halten, sodass Aakash den Code erklären kann.
 

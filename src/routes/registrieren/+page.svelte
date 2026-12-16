@@ -115,7 +115,7 @@
 	}
 
 	.wechsel a {
-		font-weight: 700;
+		font-family: var(--font-heading);
 		text-decoration: none;
 	}
 

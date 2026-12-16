@@ -1,6 +1,8 @@
 <script>
 	import { page } from '$app/state';
+	import { ohneMeldung } from '#lib/adresse.js';
 	import Avatar from '#lib/components/Avatar.svelte';
+	import KategorieEtikett from '#lib/components/KategorieEtikett.svelte';
 	import { findePerson, PLATTFORMEN, STATUS } from '#lib/config.js';
 
 	/**
@@ -20,7 +22,7 @@
 	class:instagram={post.plattform === 'instagram'}
 	class:tiktok={post.plattform === 'tiktok'}
 	class:veroeffentlicht={post.status === 'veroeffentlicht'}
-	href="/posts/{post.id}"
+	href="/posts/{post.id}?zurueck={encodeURIComponent(ohneMeldung(page.url))}"
 >
 	<div class="kopf">
 		<span class="plattform">{plattform?.name ?? ''}</span>
@@ -29,6 +31,7 @@
 		{/if}
 	</div>
 	<span class="titel">{post.titel}</span>
+	<KategorieEtikett name={post.kategorie} />
 	<span class="status status-{post.status}">{status?.name ?? ''}</span>
 </a>
 
@@ -45,8 +48,16 @@
 		box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
 	}
 
+	.karte {
+		transition:
+			transform var(--dauer) var(--kurve),
+			box-shadow var(--dauer) var(--kurve);
+	}
+
+	/* Leicht anheben beim Darüberfahren */
 	.karte:hover {
-		box-shadow: 0 2px 6px rgb(0 0 0 / 0.12);
+		box-shadow: var(--schatten-hoch);
+		transform: translateY(-2px);
 	}
 
 	.instagram {
