@@ -1,12 +1,12 @@
 # Usability-Evaluation – Testplan
 
-Nach dem Aufgabenblatt «Übung – Usability Evaluation» (Moodle). Von Aakash am 16.12.2026 freigegeben.
+Nach dem Aufgabenblatt «Übung – Usability Evaluation» (Moodle). Von Aakash am 16.12.2026 freigegeben; am selben Tag auf seinen Wunsch umgestellt auf fünf Aufgaben, die zusammen den ganzen Ablauf zeigen (Konto erstellen bis «Veröffentlicht»).
 
 Unterlagen in diesem Ordner:
 
 | Datei | Wofür |
 |---|---|
-| [aufgaben.md](aufgaben.md) / [aufgaben.pdf](aufgaben.pdf) | Ausgangslage und Aufgaben für die Testpersonen (ausdrucken oder auf dem Handy zeigen) |
+| [aufgaben.md](aufgaben.md) / [aufgaben.pdf](aufgaben.pdf) | Leitfaden für die Testperson: Ausgangslage, Angaben fürs Testkonto, fünf Aufgaben (ausdrucken) |
 | [testfaelle.md](testfaelle.md) / [testfaelle.pdf](testfaelle.pdf) | Pro Aufgabe: Startzustand, Eingaben, erwartetes Ergebnis, wann gelöst; Probedurchlauf |
 | [protokoll-vorlage.md](protokoll-vorlage.md) | Pro Testperson: Kennzahlen je Aufgabe, Feedback Grid, Abschlussfragen |
 | [sus.md](sus.md) / [sus.pdf](sus.pdf) | Fragebogen System Usability Scale (SUS) zum Ausfüllen am Schluss, mit Auswertung |
@@ -19,17 +19,17 @@ Abgeleitet aus den Annahmen (README Kap. 2) und den User Stories ([docs/user-sto
 
 | Nr. | Fragestellung | Aufgabe | User Stories |
 |---|---|---|---|
-| F1 | Erfassen die Testpersonen die Wochenübersicht auf Anhieb (was erscheint wann, wer ist zuständig)? | A1 | US-15 |
-| F2 | Lässt sich eine Idee in wenigen Sekunden festhalten, auch mit einer neuen Kategorie? | A2 | US-07, US-22 |
-| F3 | Finden die Testpersonen ohne Hilfe den Weg von der Idee zum eingeplanten Beitrag? | A3 | US-10, US-11 |
-| F4 | Wird der Stand eines Beitrags nachgeführt, und welcher Weg wird gewählt (Knopf «Weiter zu …» oder Ziehen)? | A4 | US-18, US-19 |
-| F5 | Ist verständlich, wie neue Leute ins Team kommen (Einladungscode)? | A5 | US-03, US-04 |
+| F1 | Schaffen neue Nutzende ohne Hilfe den Einstieg (Konto erstellen, Team gründen)? | A1 | US-01, US-03 |
+| F2 | Ist verständlich, wie neue Leute ins Team kommen (Einladungscode statt Einladung per E-Mail)? | A2 | US-03, US-04 |
+| F3 | Lässt sich eine Idee in wenigen Sekunden festhalten? | A3 | US-07, US-22 |
+| F4 | Finden die Testpersonen ohne Hilfe den Weg von der Idee zum eingeplanten und zugeteilten Beitrag? | A4 | US-10, US-11, US-15 |
+| F5 | Wird der Stand bis «Veröffentlicht» nachgeführt, und über welchen Weg (Knopf «Weiter zu …», Ziehen, Bearbeiten-Seite)? | A5 | US-18, US-19 |
 | F6 | Wie gebrauchstauglich wirkt die App insgesamt? | SUS | – |
 
 ## Vorgehen
 
 - **Moderiert, vor Ort** (on-site), am Laptop des Testleiters; lautes Denken.
-- **Dauer** pro Testperson ca. 10 Minuten (wie im Unterricht): 1 Min. Begrüssung, 6–7 Min. Aufgaben, 2 Min. SUS und Abschlussfragen.
+- **Dauer** pro Testperson ca. 10 Minuten (wie im Unterricht): 1 Min. Begrüssung, 7 Min. Aufgaben, 2 Min. SUS und Abschlussfragen.
 - **Testleiter** (Aakash) stellt die Aufgaben schriftlich bereit, beobachtet, misst die Zeit, greift so wenig wie möglich ein, Diskussion erst am Schluss.
 - **Getestete Version:** Branch `dev`, Git-Tag `evaluation-v1`; lokal gestartet mit `npm run dev`, weil Netlify bis 28.12. nicht baut. Nach dem 28.12. wird dieser Stand separat deployt.
 
@@ -41,9 +41,10 @@ Abgeleitet aus den Annahmen (README Kap. 2) und den User Stories ([docs/user-sto
 
 ## Vorbereitung vor jeder Testperson (ca. 1 Minute)
 
-1. Im Terminal von VS Code: `npm run testdaten` (gleiche Startdaten für alle: Demo-Team, Beispielposts dieser Woche).
-2. App läuft mit `npm run dev`; im Browser als `lea@musterhausen.test` anmelden, Dashboard öffnen, Fenster gross (Laptop-Breite).
+1. Im Terminal von VS Code: `npm run testdaten`. Das löscht die Konten der letzten Runde (`alex@test.invalid`, `mia@test.invalid`) samt Team und Posts.
+2. App läuft mit `npm run dev`; im Browser http://localhost:5173 neu laden, bis die Seite «Anmelden» erscheint. Fenster gross (Laptop-Breite), private Fenster der letzten Runde schliessen.
 3. Protokoll-Vorlage für die Testperson bereitlegen (Datei kopieren nach `protokolle/TPx.md` oder ausgedruckt), Stoppuhr bereit.
+4. Bei Aufgabe 2 spielt der Testleiter Mia: privates Fenster, Konto `mia@test.invalid` erstellen, mit dem Code der Testperson beitreten (Details in [testfaelle.md](testfaelle.md#t2--mia-ins-team-einladen-aufgabe-2-f2)).
 
 ## Ablauf und Moderation
 
@@ -60,16 +61,17 @@ Abgeleitet aus den Annahmen (README Kap. 2) und den User Stories ([docs/user-sto
 | Erfolg je Aufgabe | ✓ selbständig · ◐ mit Hinweis · ✗ nicht gelöst |
 | Zeit je Aufgabe | Sekunden vom Lesen bis zur Lösung |
 | Fehler / Umwege | Anzahl falscher Klicks, abgebrochener Wege oder falscher Eingaben |
-| Gewählter Weg | z. B. bei A4: Knopf «Weiter zu …» oder Ziehen; bei A2: Fenster oder Seite |
+| Gewählter Weg | z. B. bei A5: Knopf «Weiter zu …», Ziehen oder Bearbeiten-Seite; bei A3/A4: Seitenleiste oder «Erste Schritte» |
 | SUS-Wert | 0–100 pro Person, danach Mittelwert (über 68 gilt als überdurchschnittlich) |
 
 ## Erwartete Lösungswege (nur für den Testleiter)
 
 | Aufgabe | Erwarteter Weg | Gelöst, wenn |
 |---|---|---|
-| A1 | Dashboard → Samstag im Wochenraster | nennt «Trainings-Challenge» und Tim (TikTok, 12:00) |
-| A2 | «+ Idee notieren» → Titel → «+ Neue Kategorie» «Trainingstipps» → «Idee speichern» | Idee mit Kategorie «Trainingstipps» in der Ablage/im Board |
-| A3 | Ablage oder Board → «Einplanen» → Datum, 18:00, Tim, TikTok → «Post einplanen» (Woche wechselt) | Post am Mittwoch nächster Woche, TikTok, Tim |
-| A4 | Board → «Neue Trainingszeiten im Winter» → «Weiter zu Geplant» oder in «Geplant» ziehen (auch über die Bearbeiten-Seite möglich) | Status «Geplant» |
-| A5 | «Team» → Einladungscode (`TV-22390`), «Code kopieren» | nennt den Code bzw. kopiert ihn |
-| Zusatz | Post im Wochenraster oder Board öffnen → Datum ändern → «Änderungen speichern» | Datum Donnerstag nächster Woche |
+| A1 | «Konto erstellen» → Name, E-Mail, Passwort → «Neues Team erstellen» «VBC Seeblick» → «Erstellen» | Dashboard des VBC Seeblick |
+| A2 | «Team» → Einladungscode (`VB-…`) weitergeben; Testleiter tritt als Mia bei | Mia ist Mitglied |
+| A3 | «+ Idee notieren» → Titel, Kategorie → «Idee speichern» | Idee in der Ablage/im Board |
+| A4 | Ablage → «Einplanen» → Fr nächster Woche, 19:00, Mia, Instagram → «Post einplanen» | Post am Freitag nächster Woche, Instagram, Mia |
+| A5 | Board → «Weiter zu …» bis Veröffentlicht oder in «Veröffentlicht» ziehen (auch über die Bearbeiten-Seite) | Status «Veröffentlicht» |
+
+Eingaben und erwartete Ergebnisse im Detail: [testfaelle.md](testfaelle.md).

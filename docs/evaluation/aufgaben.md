@@ -1,47 +1,54 @@
 # Testaufgaben – Content-Planer
 
-_Dieses Blatt liegt während des Tests neben dem Laptop (ausgedruckt oder auf dem Handy). Bitte denken Sie während der Aufgaben laut: Was suchen Sie, was erwarten Sie, was überrascht Sie? Es gibt kein Richtig oder Falsch; getestet wird die App, nicht Sie._
+_Dieses Blatt ist Ihr Leitfaden für den Test. Bitte lösen Sie die Aufgaben der Reihe nach und denken Sie dabei laut: Was suchen Sie, was erwarten Sie, was überrascht Sie? Es gibt kein Richtig oder Falsch; getestet wird die App, nicht Sie. Wenn Sie nicht weiterkommen, sagen Sie es einfach._
 
 ---
 
 ## Ausgangslage
 
-**Sie sind** Lea Mustermann und betreuen im Vorstand des Turnvereins «TV Musterhausen» zusammen mit Tim, Sara und Oli den Instagram- und den TikTok-Auftritt des Vereins. Ideen für Beiträge entstehen bei Ihnen oft spontan, zum Beispiel im Training. Sie sind am Laptop bereits angemeldet.
+**Sie sind** Alex Muster und machen im Volleyballclub «VBC Seeblick» seit Kurzem die Beiträge für Instagram und TikTok. Bisher landen Ideen für Beiträge im Gruppenchat und gehen dort unter. Der Vorstand hat Ihnen deshalb diese App empfohlen. Die App ist im Browser bereits geöffnet; einen Zugang haben Sie noch nicht.
 
-**Sie wollen** die Beiträge des Vereins für die nächsten Tage organisieren.
+**Sie wollen** die App für den Verein einrichten und die ersten Beiträge zusammen mit Mia organisieren, die Ihnen hilft.
+
+**Ihre Angaben für den Test** (bitte nicht Ihre echten Daten verwenden):
+
+| | |
+|---|---|
+| Name | Alex Muster |
+| E-Mail | alex@test.invalid |
+| Passwort | frei wählbar, mindestens 8 Zeichen (nicht Ihr echtes Passwort) |
+| Name des Vereins | VBC Seeblick |
 
 ---
 
 ## Aufgabe 1
 
-Sie möchten wissen, welcher Beitrag diese Woche am Samstag erscheint und wer sich darum kümmert.
+Sie möchten in der App einen eigenen Zugang haben. Der VBC Seeblick soll darin als Team geführt werden, damit später alle Helferinnen und Helfer mitarbeiten können.
 
 ---
 
 ## Aufgabe 2
 
-Im Training ist die Idee entstanden, ein kurzes Video mit den Aufwärmübungen zu drehen. Sie möchten diese Idee festhalten, bevor sie vergessen geht. Inhaltlich gehört sie zum Thema «Trainingstipps», das es bei Ihnen bisher noch nicht gibt.
+Mia möchte ab sofort mithelfen. Sie möchten dafür sorgen, dass Mia ins Team des VBC Seeblick kommt. Sagen Sie der Testleitung, was Mia dafür braucht; die Testleitung spielt Mia.
 
 ---
 
 ## Aufgabe 3
 
-Das Aufwärmvideo soll am Mittwoch nächster Woche um 18:00 Uhr auf TikTok erscheinen, und Tim übernimmt den Dreh. Sie möchten das so festlegen, damit alle im Team Bescheid wissen.
+Im Training ist die Idee entstanden, die neuen Trikots des Vereins vorzustellen. Sie möchten diese Idee festhalten, bevor sie vergessen geht.
 
 ---
 
 ## Aufgabe 4
 
-Sara meldet Ihnen, dass der Beitrag zu den neuen Trainingszeiten fertig vorbereitet ist und nur noch zum vorgesehenen Zeitpunkt erscheinen muss. Sie möchten das in der App nachführen.
+Der Beitrag zu den neuen Trikots soll am Freitag nächster Woche um 19:00 Uhr auf Instagram erscheinen. Mia übernimmt ihn. Sie möchten das so festlegen, dass alle im Team Bescheid wissen.
 
 ---
 
 ## Aufgabe 5
 
-Mia, ein neues Vereinsmitglied, möchte im Social-Media-Team mithelfen. Sie möchten herausfinden, was Mia braucht, um mitarbeiten zu können, und ihr das weitergeben.
+Am Freitag meldet sich Mia: Der Beitrag zu den Trikots ist online. Sie möchten das in der App festhalten.
 
 ---
 
-## Zusatzaufgabe (falls noch Zeit bleibt)
-
-Sie merken, dass Sie sich beim Aufwärmvideo vertan haben: Es soll erst am Donnerstag nächster Woche erscheinen. Sie möchten das korrigieren.
+**Danke!** Zum Schluss bekommen Sie einen kurzen Fragebogen und ein paar Fragen zu Ihrem Eindruck.

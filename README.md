@@ -324,27 +324,26 @@ Fasst die technische Realisierung zusammen.
 
 _[TODO Aakash: Ergebnisse nach den Tests eintragen (Kennzahlen, Nachweise, Zusammenfassung, Verbesserungen)]_
 
-- **Getestete Version:** Git-Tag [`evaluation-v1`](https://github.com/aakset/content-planner/tree/evaluation-v1) auf Branch `dev`, lokal mit `npm run dev` auf dem Laptop des Testleiters (Netlify baut bis 28.12.2026 nicht). Vor jeder Testperson setzt `npm run testdaten` die gleichen Startdaten. Link auf das separate Deployment siehe [Projektübersicht](#projektübersicht--zugänge).
+- **Getestete Version:** Git-Tag [`evaluation-v1`](https://github.com/aakset/content-planner/tree/evaluation-v1) auf Branch `dev`, lokal mit `npm run dev` auf dem Laptop des Testleiters (Netlify baut bis 28.12.2026 nicht). Jede Testperson startet ohne Konto; vor jeder Person löscht `npm run testdaten` die Testkonten der letzten Runde. Link auf das separate Deployment siehe [Projektübersicht](#projektübersicht--zugänge).
 - **Ziele der Prüfung:** Die Evaluation prüft die Annahmen aus [Kap. 2](#2-lösungsidee) und die zentralen User Stories ([docs/evaluation/README.md](docs/evaluation/README.md)):
-  - F1: Erfassen die Testpersonen die Wochenübersicht auf Anhieb (was erscheint wann, wer ist zuständig)?
-  - F2: Lässt sich eine Idee in wenigen Sekunden festhalten, auch mit einer neuen Kategorie?
-  - F3: Finden die Testpersonen ohne Hilfe den Weg von der Idee zum eingeplanten Post?
-  - F4: Wird der Stand eines Posts nachgeführt, und über welchen Weg (Knopf «Weiter zu …» oder Ziehen im Board)?
-  - F5: Ist verständlich, wie neue Leute über den Einladungscode ins Team kommen?
+  - F1: Schaffen neue Nutzende ohne Hilfe den Einstieg (Konto erstellen, Team gründen)?
+  - F2: Ist verständlich, wie neue Leute über den Einladungscode ins Team kommen?
+  - F3: Lässt sich eine Idee in wenigen Sekunden festhalten?
+  - F4: Finden die Testpersonen ohne Hilfe den Weg von der Idee zum eingeplanten und zugeteilten Post?
+  - F5: Wird der Stand bis «Veröffentlicht» nachgeführt, und über welchen Weg (Knopf «Weiter zu …», Ziehen im Board, Bearbeiten-Seite)?
   - F6: Wie gebrauchstauglich wirkt die App insgesamt (SUS)?
-- **Vorgehen:** Moderierter Test vor Ort am Laptop, etwa 10 Minuten pro Person, mit lautem Denken. Die Aufgaben liegen schriftlich vor. Der Testleiter greift möglichst nicht ein und gibt erst nach etwa 2 Minuten ohne Fortschritt einen Hinweis; diskutiert wird am Schluss. Erhoben werden pro Aufgabe Erfolg (selbständig, mit Hinweis, nicht gelöst), Zeit, Fehler und Umwege sowie der gewählte Weg. Am Schluss folgen der Fragebogen System Usability Scale (SUS) und vier Abschlussfragen. Festgehalten wird pro Person in einem Protokoll mit Feedback Grid; ausgewertet wird mit einer Issue Map mit Schweregrad 0–4 nach Nielsen. Unterlagen: [Testplan](docs/evaluation/README.md), [Testfälle mit Eingaben und erwarteten Ergebnissen](docs/evaluation/testfaelle.md), [Protokoll-Vorlage](docs/evaluation/protokoll-vorlage.md), [SUS](docs/evaluation/sus.md), [Auswertung](docs/evaluation/auswertung.md).
+- **Vorgehen:** Moderierter Test vor Ort am Laptop, etwa 10 Minuten pro Person, mit lautem Denken. Die Aufgaben liegen schriftlich vor. Der Testleiter greift möglichst nicht ein und gibt erst nach etwa 2 Minuten ohne Fortschritt einen Hinweis; diskutiert wird am Schluss. Erhoben werden pro Aufgabe Erfolg (selbständig, mit Hinweis, nicht gelöst), Zeit, Fehler und Umwege sowie der gewählte Weg. Die fünf Aufgaben bilden zusammen den ganzen Ablauf der App, vom eigenen Konto bis zum veröffentlichten Post; bei Aufgabe 2 spielt der Testleiter das neue Mitglied Mia und tritt in einem privaten Browserfenster mit dem Code bei. Am Schluss folgen der Fragebogen System Usability Scale (SUS) und vier Abschlussfragen. Festgehalten wird pro Person in einem Protokoll mit Feedback Grid; ausgewertet wird mit einer Issue Map mit Schweregrad 0–4 nach Nielsen. Unterlagen: [Testplan](docs/evaluation/README.md), [Testfälle mit Eingaben und erwarteten Ergebnissen](docs/evaluation/testfaelle.md), [Protokoll-Vorlage](docs/evaluation/protokoll-vorlage.md), [SUS](docs/evaluation/sus.md), [Auswertung](docs/evaluation/auswertung.md).
 - **Stichprobe:** Geplant sind 5 Testpersonen, davon mindestens 2 Mitstudierende im Unterricht, die den Prototyp noch nicht kennen, und wenn möglich Personen, die Social Media für einen Verein oder ein kleines Team betreuen. Pro Person werden nur ein Code (TP1–TP5), das ungefähre Alter, die Rolle und die Erfahrung mit Social-Media-Planung erfasst. _[TODO Aakash: tatsächliche Stichprobe eintragen]_
 - **Aufgaben/Szenarien:** ([Aufgabenblatt](docs/evaluation/aufgaben.md), als [PDF](docs/evaluation/aufgaben.pdf))
 
-  _Ausgangslage:_ Sie sind Lea Mustermann und betreuen im Vorstand des Turnvereins «TV Musterhausen» zusammen mit Tim, Sara und Oli den Instagram- und den TikTok-Auftritt des Vereins. Ideen für Beiträge entstehen bei Ihnen oft spontan, zum Beispiel im Training. Sie sind am Laptop bereits angemeldet. Sie wollen die Beiträge des Vereins für die nächsten Tage organisieren.
-  1. Sie möchten wissen, welcher Beitrag diese Woche am Samstag erscheint und wer sich darum kümmert.
-  2. Im Training ist die Idee entstanden, ein kurzes Video mit den Aufwärmübungen zu drehen. Sie möchten diese Idee festhalten, bevor sie vergessen geht. Inhaltlich gehört sie zum Thema «Trainingstipps», das es bei Ihnen bisher noch nicht gibt.
-  3. Das Aufwärmvideo soll am Mittwoch nächster Woche um 18:00 Uhr auf TikTok erscheinen, und Tim übernimmt den Dreh. Sie möchten das so festlegen, damit alle im Team Bescheid wissen.
-  4. Sara meldet Ihnen, dass der Beitrag zu den neuen Trainingszeiten fertig vorbereitet ist und nur noch zum vorgesehenen Zeitpunkt erscheinen muss. Sie möchten das in der App nachführen.
-  5. Mia, ein neues Vereinsmitglied, möchte im Social-Media-Team mithelfen. Sie möchten herausfinden, was Mia braucht, um mitarbeiten zu können, und ihr das weitergeben.
-  - Zusatz (falls Zeit bleibt): Sie merken, dass Sie sich beim Aufwärmvideo vertan haben: Es soll erst am Donnerstag nächster Woche erscheinen. Sie möchten das korrigieren.
+  _Ausgangslage:_ Sie sind Alex Muster und machen im Volleyballclub «VBC Seeblick» seit Kurzem die Beiträge für Instagram und TikTok. Bisher landen Ideen für Beiträge im Gruppenchat und gehen dort unter. Der Vorstand hat Ihnen deshalb diese App empfohlen. Die App ist im Browser bereits geöffnet; einen Zugang haben Sie noch nicht. Sie wollen die App für den Verein einrichten und die ersten Beiträge zusammen mit Mia organisieren, die Ihnen hilft. (Angaben fürs Testkonto stehen auf dem Aufgabenblatt.)
+  1. Sie möchten in der App einen eigenen Zugang haben. Der VBC Seeblick soll darin als Team geführt werden, damit später alle Helferinnen und Helfer mitarbeiten können.
+  2. Mia möchte ab sofort mithelfen. Sie möchten dafür sorgen, dass Mia ins Team des VBC Seeblick kommt. Sagen Sie der Testleitung, was Mia dafür braucht; die Testleitung spielt Mia.
+  3. Im Training ist die Idee entstanden, die neuen Trikots des Vereins vorzustellen. Sie möchten diese Idee festhalten, bevor sie vergessen geht.
+  4. Der Beitrag zu den neuen Trikots soll am Freitag nächster Woche um 19:00 Uhr auf Instagram erscheinen. Mia übernimmt ihn. Sie möchten das so festlegen, dass alle im Team Bescheid wissen.
+  5. Am Freitag meldet sich Mia: Der Beitrag zu den Trikots ist online. Sie möchten das in der App festhalten.
 
-  Die Aufgaben vermeiden Begriffe aus der App («einplanen», «Board», «Weiter zu …»), damit sie den Lösungsweg nicht verraten.
+  Die Aufgaben vermeiden Begriffe aus der App («Konto erstellen», «Einladungscode», «einplanen», «Board», «Weiter zu …»), damit sie den Lösungsweg nicht verraten.
 - **Kennzahlen & Beobachtungen:** _[TODO Aakash: nach den Tests aus [docs/evaluation/auswertung.md](docs/evaluation/auswertung.md) übernehmen: Erfolgsquote und Zeit je Aufgabe, SUS-Mittelwert, wichtigste Beobachtungen]_
 - **Nachweise:** _[TODO Aakash: anonymisierte Protokolle in [docs/evaluation/protokolle/](docs/evaluation/protokolle/), Issue Map und Auswertung in [docs/evaluation/auswertung.md](docs/evaluation/auswertung.md), ausgefüllte SUS-Bögen (Scan oder Foto)]_
 - **Zusammenfassung der Resultate:** _[TODO Aakash: wichtigste Erkenntnisse in 2–4 Sätzen]_

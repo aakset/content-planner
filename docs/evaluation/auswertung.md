@@ -18,14 +18,13 @@ Erfolg: ✓ selbständig · ◐ mit Hinweis · ✗ nicht gelöst; Zeit in Sekund
 
 | Aufgabe | TP1 | TP2 | TP3 | TP4 | TP5 | Erfolgsquote (✓) | Zeit Median |
 |---|---|---|---|---|---|---|---|
-| A1 Beitrag am Samstag | | | | | | | |
-| A2 Idee festhalten | | | | | | | |
-| A3 Einplanen | | | | | | | |
-| A4 Stand nachführen | | | | | | | |
-| A5 Mia ins Team holen | | | | | | | |
-| Zusatz: Datum korrigieren | | | | | | | |
+| A1 Konto und Team | | | | | | | |
+| A2 Mia einladen | | | | | | | |
+| A3 Idee festhalten | | | | | | | |
+| A4 Einplanen und zuteilen | | | | | | | |
+| A5 Bis «Veröffentlicht» | | | | | | | |
 
-**Gewählter Weg bei A4:** Knopf «Weiter zu …»: _ · Ziehen: _ · Bearbeiten-Seite: _
+**Gewählter Weg bei A5:** Knopf «Weiter zu …»: _ · Ziehen: _ · Bearbeiten-Seite: _
 
 **SUS:** TP1 _ · TP2 _ · TP3 _ · TP4 _ · TP5 _ · **Mittelwert _**
 
@@ -33,7 +32,7 @@ Erfolg: ✓ selbständig · ◐ mit Hinweis · ✗ nicht gelöst; Zeit in Sekund
 
 Zeilen: Testpersonen; Spalten: Arbeitsschritte mit Fragestellung. Jedes Issue bekommt eine ID (z. B. I-3.2 = Aufgabe 3, zweites Issue).
 
-| | A1 Wochenübersicht (F1) | A2 Idee festhalten (F2) | A3 Einplanen (F3) | A4 Stand nachführen (F4) | A5 Team (F5) |
+| | A1 Konto und Team (F1) | A2 Einladen (F2) | A3 Idee festhalten (F3) | A4 Einplanen und zuteilen (F4) | A5 Bis «Veröffentlicht» (F5) |
 |---|---|---|---|---|---|
 | **TP1** | | | | | |
 | **TP2** | | | | | |

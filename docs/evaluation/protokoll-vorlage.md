@@ -11,12 +11,11 @@ _Vorlage: pro Testperson kopieren nach `protokolle/TPx.md`. Keine Namen eintrage
 
 | Aufgabe | Erfolg (✓ / ◐ / ✗) | Zeit (s) | Fehler / Umwege | Gewählter Weg, Beobachtung |
 |---|---|---|---|---|
-| A1 Beitrag am Samstag und zuständige Person | | | | |
-| A2 Idee festhalten mit neuem Thema | | | | |
-| A3 Idee einplanen (Mi nächster Woche, 18:00, TikTok, Tim) | | | | |
-| A4 Stand «fertig vorbereitet» nachführen | | | | Knopf / Ziehen / Bearbeiten-Seite |
-| A5 Mia ins Team holen | | | | |
-| Zusatz: Datum korrigieren | | | | |
+| A1 Konto erstellen, Team «VBC Seeblick» gründen | | | | |
+| A2 Mia ins Team einladen (Code weitergeben) | | | | Zeit ohne Mias Teil |
+| A3 Idee «Trikots» festhalten | | | | Seitenleiste / «Erste Schritte» |
+| A4 Einplanen: Fr nächster Woche, 19:00, Instagram, Mia | | | | Zuständig geändert? ja / nein |
+| A5 Stand bis «Veröffentlicht» nachführen | | | | Knopf / Ziehen / Bearbeiten-Seite |
 
 ✓ selbständig gelöst · ◐ mit Hinweis gelöst · ✗ nicht gelöst
 
