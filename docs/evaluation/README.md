@@ -8,7 +8,8 @@ Unterlagen in diesem Ordner:
 |---|---|
 | [aufgaben.md](aufgaben.md) / [aufgaben.pdf](aufgaben.pdf) | Leitfaden für die Testperson: Ausgangslage, Angaben fürs Testkonto, fünf Aufgaben (ausdrucken) |
 | [testfaelle.md](testfaelle.md) / [testfaelle.pdf](testfaelle.pdf) | Pro Aufgabe: Startzustand, Eingaben, erwartetes Ergebnis, wann gelöst; Probedurchlauf |
-| [protokoll-vorlage.md](protokoll-vorlage.md) | Pro Testperson: Kennzahlen je Aufgabe, Feedback Grid, Abschlussfragen |
+| [auswertungsformular.pdf](auswertungsformular.pdf) | Zum Ausdrucken, ein Exemplar pro Testperson: Ablauf (10 Min.), Protokoll mit Erfolg und Zeit je Aufgabe, Feedback-Grid, Issue-Tabelle mit Schweregrad, Ziele und Lösungsweg. Quelle: [auswertungsformular.html](auswertungsformular.html) |
+| [protokoll-vorlage.md](protokoll-vorlage.md) | Pro Testperson: Kennzahlen je Aufgabe, Feedback Grid, Abschlussfragen | (gleicher Inhalt zum Abtippen)
 | [sus.md](sus.md) / [sus.pdf](sus.pdf) | Fragebogen System Usability Scale (SUS) zum Ausfüllen am Schluss, mit Auswertung |
 | [auswertung.md](auswertung.md) | Nach den Tests: Kennzahlen, SUS, Issue Map mit Schweregrad, Handlungsempfehlungen |
 | `protokolle/` | Ausgefüllte, anonymisierte Protokolle (TP1, TP2, …) |
@@ -29,7 +30,7 @@ Abgeleitet aus den Annahmen (README Kap. 2) und den User Stories ([docs/user-sto
 ## Vorgehen
 
 - **Moderiert, vor Ort** (on-site), am Laptop des Testleiters; lautes Denken.
-- **Dauer** pro Testperson ca. 10 Minuten (wie im Unterricht): 1 Min. Begrüssung, 7 Min. Aufgaben, 2 Min. SUS und Abschlussfragen.
+- **Dauer** pro Testperson ca. 10 Minuten (wie im Unterricht): 1 Min. Begrüssung, 1 Min. Vorfragen, 6 Min. Aufgaben, 2 Min. SUS und Abschlussfragen.
 - **Testleiter** (Aakash) stellt die Aufgaben schriftlich bereit, beobachtet, misst die Zeit, greift so wenig wie möglich ein, Diskussion erst am Schluss.
 - **Getestete Version:** Branch `dev`, Git-Tag `evaluation-v1`; lokal gestartet mit `npm run dev`, weil Netlify bis 28.12. nicht baut. Nach dem 28.12. wird dieser Stand separat deployt.
 
@@ -49,6 +50,7 @@ Abgeleitet aus den Annahmen (README Kap. 2) und den User Stories ([docs/user-sto
 ## Ablauf und Moderation
 
 1. **Begrüssung** (sinngemäss): «Danke, dass du mitmachst. Getestet wird die App, nicht du; Fehler sind für mich wertvoll. Bitte sag laut, was du denkst und suchst. Ich helfe nur, wenn du gar nicht weiterkommst. Die Notizen sind anonym.»
+   **Vorfragen:** Machst du Social Media für einen Verein, ein Team oder nur privat? Womit planst du Posts heute?
 2. **Ausgangslage** vorlesen lassen, dann Aufgabe für Aufgabe. Zeit ab dem Lesen der Aufgabe bis zur Lösung messen.
 3. **Während der Aufgabe:** nicht erklären. Bei längerem Stocken nachfragen: «Was suchst du gerade?», «Was erwartest du hier?». Nach etwa 2 Minuten ohne Fortschritt einen kleinen Hinweis geben und im Protokoll als «mit Hinweis» markieren.
 4. **Nach jeder Aufgabe** kurz: «Wie sicher bist du, dass das geklappt hat?» und «War etwas unklar?»

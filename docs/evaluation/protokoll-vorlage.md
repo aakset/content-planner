@@ -7,6 +7,8 @@ _Vorlage: pro Testperson kopieren nach `protokolle/TPx.md`. Keine Namen eintrage
 **Datum:**
 **Profil:** Alter ca. __ · Rolle: Studium / Verein / Betrieb · Erfahrung mit Social-Media-Planung: keine / etwas / viel
 
+**Vorfragen:** Social Media für Verein, Team oder privat? Womit plant die Person heute?
+
 ## Kennzahlen je Aufgabe
 
 | Aufgabe | Erfolg (✓ / ◐ / ✗) | Zeit (s) | Fehler / Umwege | Gewählter Weg, Beobachtung |
