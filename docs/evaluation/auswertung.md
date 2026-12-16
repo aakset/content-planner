@@ -2,12 +2,14 @@
 
 _Wird nach den Tests ausgefüllt (aus den Protokollen in `protokolle/`). Grundlage: Aufgabenblatt «Übung – Usability Evaluation»._
 
+**Getestete Version:** Git-Tag [`evaluation-v1`](https://github.com/aakset/content-planner/tree/evaluation-v1) (Branch `dev`, Commit [430f448](https://github.com/aakset/content-planner/commit/430f44860725f0b3015c12d8fb45c89e1bccc71e)), lokal mit `npm run dev`. Ausdruckbare Übersicht mit Version und Feedback: [auswertungsformular.pdf](auswertungsformular.pdf), ab Seite 2.
+
 ## Stichprobe
 
 | Code | Profil (Alter ca., Rolle, Erfahrung Social-Media-Planung) | Datum | Ort |
 |---|---|---|---|
-| TP1 | | | ZHAW, Unterricht |
-| TP2 | | | ZHAW, Unterricht |
+| TP1 | _[TODO Aakash]_ | 16.12.2026 | _[TODO Aakash]_ |
+| TP2 | _[TODO Aakash]_ | 16.12.2026 | _[TODO Aakash]_ |
 | TP3 | | | |
 | TP4 | | | |
 | TP5 | | | |
@@ -44,9 +46,16 @@ Zeilen: Testpersonen; Spalten: Arbeitsschritte mit Fragestellung. Jedes Issue be
 
 Schweregrad nach Nielsen: 0 kein Problem · 1 kosmetisch · 2 klein · 3 gross · 4 Katastrophe. Priorität: hoch / tief / nichts ändern.
 
+Feedback von TP1 und TP2 gemeinsam festgehalten. Die Ursache stammt aus dem Code; Schweregrad, Priorität und Empfehlung sind Vorschläge der KI, die Aakash prüft. «Idee» = neue Anforderung, kein Fehler.
+
 | ID | Issue (Beobachtung) | Wie oft (TP) | Schweregrad | Priorität | Handlungsempfehlung |
 |---|---|---|---|---|---|
-| | | | | | |
+| I-1 | Benennung der Navigation unklar: Unterschied der Bereiche (z. B. «Workspace», «Kalender») nicht klar. Ursache: «Dashboard», «Ideen-Board», «Team» sagen nicht, was dort zu finden ist | TP1, TP2 | 3 | hoch | Bereiche nach ihrem Inhalt benennen |
+| I-2 | «Team» sollte «Team & Einstellungen» heissen. Ursache: Die Team-Seite enthält auch Einstellungen (Kategorien) | TP1, TP2 | 2 | hoch | Umbenennen in «Team & Einstellungen» |
+| I-3 | «Team» wirkt immer markiert. Ursache: Der Kasten mit dem Teamnamen in der Seitenleiste hat dieselbe Hintergrundfarbe wie der aktive Menüpunkt | TP1, TP2 | 2 | hoch | Teamnamen anders darstellen, nur die aktuelle Seite hervorheben |
+| I-4 | Beim Ziehen im Board hängt der Link am Mauszeiger, nicht die Karte. Ursache: Der Link in der Karte ist selbst ziehbar | TP1, TP2 | 3 | hoch | Link nicht ziehbar machen, ganze Karte als Vorschau |
+| I-5 | Bis zu 3 Kategorien pro Post auswählen können (heute genau eine) | TP1, TP2 | Idee | offen | Mehrfachauswahl, höchstens 3 |
+| I-6 | Profilverwaltung fehlt (Name, Rolle, Profilbild) | TP1, TP2 | Idee | offen | Profil unter «Einstellungen» bearbeiten |
 
 ## Zusammenfassung und Folgerungen
 

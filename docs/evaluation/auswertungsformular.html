@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Auswertungsformular – Usability-Test Content-Planer</title>
-<!-- Quelle für auswertungsformular.pdf (A4, 2 Seiten). PDF neu erzeugen mit Headless-Chrome:
+<!-- Quelle für auswertungsformular.pdf (A4; Seite 1 leer pro Testperson, ab Seite 2 Übersicht und Auswertung). PDF neu erzeugen mit Headless-Chrome:
      "Google Chrome" --headless=new --no-pdf-header-footer --print-to-pdf=auswertungsformular.pdf auswertungsformular.html -->
 <style>
 	@page { size: A4; margin: 14mm 15mm; }
@@ -27,7 +27,11 @@
 	.klein { font-size: 7.5pt; color: #444; }
 	.grid td { height: 13mm; }
 	.grid td:first-child { width: 62mm; }
-	.issues td { height: 14mm; }
+	.issues td { height: 11mm; }
+	.issues td:nth-child(3), .issues td:nth-child(4), .issues td:nth-child(7) { font-size: 8pt; }
+	.uebersicht td:first-child { width: 38mm; font-weight: bold; }
+	a { color: #111; }
+	.vorschlag { font-size: 7.5pt; color: #444; margin-top: -1mm; }
 	.issues th:nth-child(1) { width: 9mm; }
 	.issues th:nth-child(2) { width: 20mm; }
 	.issues th:nth-child(5) { width: 17mm; }
@@ -73,16 +77,27 @@
 </table>
 </div>
 
+<h1>Testübersicht</h1>
+<table class="uebersicht">
+	<tr><td>Getestete Version</td><td>Git-Tag <b>evaluation-v1</b> (Branch dev, Commit 430f448), lokal mit npm run dev<br><a href="https://github.com/aakset/content-planner/tree/evaluation-v1">github.com/aakset/content-planner/tree/evaluation-v1</a></td></tr>
+	<tr><td>Testpersonen</td><td>TP1, TP2 · Profil: ______________________ · weitere: ______________</td></tr>
+	<tr><td>Datum</td><td>16.12.2026</td></tr>
+	<tr><td>Unterlagen</td><td>Aufgaben: aufgaben.pdf · Testfälle mit erwarteten Ergebnissen: testfaelle.pdf · SUS: sus.pdf (alle in docs/evaluation/)</td></tr>
+</table>
+
 <h1>Auswertung</h1>
-<p>Schweregrad: 0 kein Problem · 1 kosmetisch · 2 klein · 3 gross, sollte behoben werden · 4 muss vor Release behoben werden.</p>
+<p>Schweregrad: 0 kein Problem · 1 kosmetisch · 2 klein · 3 gross, sollte behoben werden · 4 muss vor Release behoben werden. «Idee» = neue Anforderung, kein Fehler.</p>
 <table class="issues">
 	<tr><th>Nr.</th><th>Aufgabe / Ort</th><th>Problem</th><th>Ursache</th><th>Test-<br>personen</th><th>Grad</th><th>Empfehlung</th></tr>
-	<tr><td>I-1</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-	<tr><td>I-2</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-	<tr><td>I-3</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-	<tr><td>I-4</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-	<tr><td>I-5</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+	<tr><td>I-1</td><td>Seitenleiste</td><td>Benennung der Navigation unklar: Unterschied der Bereiche (z. B. «Workspace», «Kalender») nicht klar</td><td>«Dashboard», «Ideen-Board», «Team» sagen nicht, was dort zu finden ist (Wochenplan, Ideen und Status)</td><td>TP1, TP2</td><td>3</td><td>Bereiche nach ihrem Inhalt benennen</td></tr>
+	<tr><td>I-2</td><td>Seitenleiste, Team-Seite</td><td>«Team» sollte «Team &amp; Einstellungen» heissen</td><td>Die Team-Seite enthält auch Einstellungen (Kategorien), der Name zeigt das nicht</td><td>TP1, TP2</td><td>2</td><td>Umbenennen in «Team &amp; Einstellungen»</td></tr>
+	<tr><td>I-3</td><td>Seitenleiste</td><td>«Team» wirkt immer markiert, das verwirrt</td><td>Der Kasten mit dem Teamnamen hat dieselbe Hintergrundfarbe wie der aktive Menüpunkt</td><td>TP1, TP2</td><td>2</td><td>Teamnamen anders darstellen, nur die aktuelle Seite hervorheben</td></tr>
+	<tr><td>I-4</td><td>A5, Board</td><td>Beim Ziehen hängt der Link am Mauszeiger, nicht die Karte</td><td>Der Link in der Karte ist selbst ziehbar; der Browser zeigt dann die Adresse statt der Karte</td><td>TP1, TP2</td><td>3</td><td>Link nicht ziehbar machen, ganze Karte als Vorschau beim Ziehen</td></tr>
+	<tr><td>I-5</td><td>A3, Idee notieren</td><td>Bis zu 3 Kategorien pro Post auswählen können</td><td>Heute genau eine Kategorie pro Post</td><td>TP1, TP2</td><td>Idee</td><td>Mehrfachauswahl, höchstens 3</td></tr>
+	<tr><td>I-6</td><td>Einstellungen</td><td>Profilverwaltung fehlt (Name, Rolle, Profilbild)</td><td>Name nur bei der Registrierung, Profilfarbe fest, Rolle nur Admin/Mitglied</td><td>TP1, TP2</td><td>Idee</td><td>Profil unter «Einstellungen» bearbeiten</td></tr>
+	<tr><td>I-7</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
 </table>
+<p class="vorschlag">Feedback von TP1 und TP2 gemeinsam festgehalten. Ursache aus dem Code ermittelt; Grad und Empfehlung sind Vorschläge der KI, von Aakash zu prüfen.</p>
 
 <h2>Ziele und Lösungsweg</h2>
 <ul>
