@@ -6,7 +6,7 @@ Stand 02.12.2026. Entscheidungen von Aakash sind freigegeben; der Plan für AP8 
 
 - Aufgabenstellung «PT Projekt – Anforderungen und Bewertung», Übung 11, Infofolien «Informationen zur Projektarbeit» (nicht im Repo, liegen bei Aakash).
 - Eigene Abgaben von Aakash: «Abgabe_Skizzieren.pdf» (Proto-Personas Lea und Oliver, Crazy 8s mit Feedback, Reflexion, ausgearbeitete Skizzen, User Journey Map SOLL) und «Abgabe_Woche10_UI-Prototyp.pdf» (Figma-Link, 6 Seiten, 3 Workflows als draw.io-Flowcharts, Designentscheide). Klasse: WIN.25HS.VZBISa.
-- Zu Woche 8 (Ideenfindung) gibt es kein eigenes Artefakt.
+- Woche 8 (Ideenfindung): `Ideenfindung_Prototyping_Sethi.pdf` lag im iCloud-Projektordner; am 16.12. als `docs/artefakte/ideenfindung.pdf` übernommen.
 - Abgabe: GitHub-Repo (URL + Zip) mit README nach Vorlage, kommentiertes Video (ca. 5, max. 10 Min., selbst gesprochen, nur Funktionalität). Frist: 2 Wochen nach Semesterende (genau auf Moodle).
 - Bestehensvoraussetzungen u. a.: Evaluation mit Auswertung gemäss Übungen (Woche 14, Pflichttermin, braucht eine deployte Version), Urheberrecht, KI-Einsatz transparent.
 

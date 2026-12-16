@@ -69,10 +69,10 @@ static/              Dateien, die 1:1 ausgeliefert werden (fonts/: Days One, Bas
 netlify.toml         Build-Einstellungen für Netlify
 docs/
   ki-einsatz.md      Protokoll des KI-Einsatzes (nach jedem Arbeitspaket)
-  user-stories.md    21 User Stories mit Akzeptanzkriterien, MoSCoW, Rückverfolgung zu Code und Tests
+  user-stories.md    23 User Stories mit Akzeptanzkriterien, MoSCoW, Rückverfolgung zu Code und Tests
   plans/             freigegebene Arbeitspaket-Pläne (APx-name.md)
   screenshots/       Bildschirmfotos für die README (Headless-Chrome, 1440 px breit)
-  artefakte/         Abgaben von Aakash (skizzieren.pdf, ui-prototyp-woche10.pdf) und Bilder daraus, Mockup-Seiten als PNG
+  artefakte/         Abgaben von Aakash (ideenfindung.pdf, skizzieren.pdf, ui-prototyp-woche10.pdf), workflows.drawio, Bilder daraus, Mockup-Seiten als PNG
 Content-Planer Mockup.pdf   Figma-Mockup (Design-Vorlage)
 ```
 

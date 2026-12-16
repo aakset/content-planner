@@ -11,7 +11,7 @@
 | Getestete Version | _[TODO Aakash: Link auf das separate Deployment der getesteten Version; Commit/Tag]_ |
 | Testzugänge | Demo-Team «TV Musterhausen» mit vier Testkonten (Lea Mustermann als Admin, Tim, Sara, Oli), z. B. `lea@musterhausen.test`. Das Passwort steht bewusst nicht im öffentlichen Repository; es wird bei der Abgabe auf Moodle mitgeliefert. Alternativ ein eigenes Konto registrieren und ein Team erstellen. |
 | Figma / Referenz-Mockup | [Figma-Prototyp (klickbar)](https://www.figma.com/proto/tQ42FcbI6El99cKelcj09L/Content-Planer-Mockup?node-id=1-7&p=f&viewport=-211%2C239%2C0.1&t=KktlcfWTkZNC5a1k-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A3&page-id=0%3A1) · PDF-Export: [Content-Planer Mockup.pdf](Content-Planer%20Mockup.pdf) |
-| Weitere Artefakte [Optional] | Skizzieren (Proto-Personas, Crazy 8s, Skizzen, User Journey Map): [docs/artefakte/skizzieren.pdf](docs/artefakte/skizzieren.pdf) · UI-Prototyp Woche 10 (Workflows, Designentscheide): [docs/artefakte/ui-prototyp-woche10.pdf](docs/artefakte/ui-prototyp-woche10.pdf) · Projektboard: [Issues](https://github.com/aakset/content-planner/issues) und [Meilensteine](https://github.com/aakset/content-planner/milestones) · User Stories: [docs/user-stories.md](docs/user-stories.md) · Arbeitspaket-Pläne: [docs/plans/](docs/plans/) · KI-Protokoll: [docs/ki-einsatz.md](docs/ki-einsatz.md) |
+| Weitere Artefakte [Optional] | Ideenfindung (Problemräume, Problemraum-Analyse, HMW, Recherche): [docs/artefakte/ideenfindung.pdf](docs/artefakte/ideenfindung.pdf) · Skizzieren (Proto-Personas, Crazy 8s, Skizzen, User Journey Map): [docs/artefakte/skizzieren.pdf](docs/artefakte/skizzieren.pdf) · UI-Prototyp Woche 10 (Workflows, Designentscheide): [docs/artefakte/ui-prototyp-woche10.pdf](docs/artefakte/ui-prototyp-woche10.pdf), Flowcharts als draw.io-Datei: [docs/artefakte/workflows.drawio](docs/artefakte/workflows.drawio) · Projektboard: [Issues](https://github.com/aakset/content-planner/issues) und [Meilensteine](https://github.com/aakset/content-planner/milestones) · User Stories: [docs/user-stories.md](docs/user-stories.md) · Arbeitspaket-Pläne: [docs/plans/](docs/plans/) · KI-Protokoll: [docs/ki-einsatz.md](docs/ki-einsatz.md) |
 
 > **Zugriff:** Stellt sicher, dass alle Dozierenden auf das Repository, die App und die verlinkten Artefakte zugreifen können.
 
@@ -59,7 +59,7 @@ Beschreibt die Lösungsidee.
   - **Einplanen über das Ideen-Board:** Im Board sind alle Ideen und Posts nach Stand sortiert (Ideen, In Arbeit, Geplant, Veröffentlicht); von dort lässt sich jede Idee einplanen und jeder Post bearbeiten.
   - **Anmelden und Team beitreten** (Mockup-Workflow 1): Konto erstellen → einem Team mit Einladungscode beitreten oder ein neues Team erstellen → Dashboard des Teams. Umgesetzt als Erweiterung ([Kap. 4.1.3](#413-login-und-teams-mit-einladungscode)).
 - **Annahmen [Optional]:** Aus den Proto-Personas und den offenen Fragen der Nutzerforschung:
-  - Kleine Teams nutzen heute kein eigenes Tool, sondern Chats und Notizen.
+  - Kleine Teams nutzen heute kein eigenes Tool, sondern Chats, Notizen und Tabellen; bestehende Tools sind für sie zu teuer oder zu kompliziert.
   - Ein gemeinsamer Ort für Ideen und Wochenplan verhindert vergessene Ideen und Posts in letzter Minute.
   - Geplant wird am Laptop; notieren muss in wenigen Sekunden gehen, deshalb sind beim Notieren nur Titel und Kategorie Pflicht.
   - Der Status wird nachgeführt, wenn das Weiterschalten nur einen Klick braucht.
@@ -79,7 +79,37 @@ Beschreibt die Lösungsidee.
 Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse je Phase.
 
 ### 3.1 Understand & Define
-- **Zielgruppenverständnis:** Zwei Proto-Personas halten die Annahmen über die Zielgruppe fest. Sie unterscheiden sich vor allem darin, woher die Ideen kommen: Oliver bekommt sie von anderen und muss sie ordnen, Lea hat sie selbst, aber spontan und unterwegs. Die Personas sind Annahmen und werden in der Evaluation mit echten Nutzenden überprüft. Quelle: [Skizzieren, S. 1](docs/artefakte/skizzieren.pdf).
+- **Zielgruppenverständnis:**
+
+  **Ideenfindung und Problemraum** ([Ideenfindung, 10.11.2026](docs/artefakte/ideenfindung.pdf)). Drei Problemräume aus dem eigenen Alltag standen zur Wahl:
+
+  | Beobachtung | Problemraum |
+  |---|---|
+  | In kleinen Teams werden Ideen für Social-Media-Posts in Chats, Notizen und Excel verstreut; gute Ideen gehen verloren, und oft weiss niemand, was wann gepostet wird. | Digitalisierung, Zusammenarbeit |
+  | Kleine Artists gehen in Playlists unter, vor allem neben immer mehr KI-generierter Musik. | Freizeit, Kultur |
+  | Für Filme gibt es Letterboxd zum Loggen und Bewerten, für Musik fehlt etwas Ähnliches. | Freizeit, Kultur |
+
+  Gewählt wurde das erste Thema: Es hat einen klaren Ablauf von der Idee bis zum fertigen Post, und Testpersonen aus der Zielgruppe sind leicht zu finden. Die Musik-Ideen wären wegen urheberrechtlich geschützter Cover und Songs schwieriger umzusetzen, und es gibt schon viele ähnliche Apps (z. B. Musicboard, Record Club).
+
+  **Problemraum-Analyse:** Nutzer:innen sind kleine Teams (2 bis 5 Personen), die nebenbei Social Media machen, z. B. Vereine, Studierendengruppen, kleine Betriebe. Sie wollen Ideen schnell festhalten, Posts im Voraus planen und sehen, was wann erscheint. Heute liegen die Ideen verteilt auf WhatsApp, Notizen und Excel, gute Ideen gehen vergessen, es fehlt ein gemeinsamer Überblick, wer was macht, und es gibt kaum Budget. Beispiel: Ein Sportverein postet zweimal pro Woche auf Instagram; Ideen entstehen im Training oder im Gruppenchat, werden aber nirgends festgehalten. Kurz vor dem Posttag fehlt eine Idee, niemand weiss, wer zuständig ist, und der Post zum Trainingsstart erscheint zu spät.
+
+  **How Might We:**
+  - Wie könnten wir kleinen Teams helfen, Post-Ideen schnell festzuhalten, bevor sie vergessen gehen?
+  - Wie könnten wir aus gesammelten Ideen einfach einen Plan für die nächsten Wochen machen?
+  - Wie könnten wir allen im Team zeigen, was wann gepostet wird und wer daran arbeitet?
+
+  **Recherche bestehender Lösungen** (Stand 10.11.2026; ohne Tool führen Teams meist einen Redaktionsplan in Excel oder Google Sheets):
+
+  | Tool | Was es gut macht | Was für kleine Teams fehlt |
+  |---|---|---|
+  | Meta Business Suite | Gratis, Facebook und Instagram in einem Kalender | Nur Meta-Plattformen, Planung nur rund 29 Tage im Voraus |
+  | Buffer | Gratisplan mit 3 Kanälen und Ideensammlung (bis 100 Ideen) | Gratis nur für 1 Person, Teamfunktionen kosten extra |
+  | Later | Übersichtlicher visueller Kalender | Ab 25 USD pro Monat, dann nur für 1 Person |
+  | Planable | Stark bei Teamarbeit, Feed- und Kalenderansicht | Ab 33 USD pro Monat und Workspace, Gratisplan nur 50 Posts |
+
+  Die meisten Tools zielen auf das Veröffentlichen und auf Auswertungen; sobald mehrere Personen mitarbeiten, wird es fast überall kostenpflichtig, und für einen Verein lohnt sich das kaum. Übernommen wurden die Ideensammlung, einfache Status (Idee, in Arbeit, geplant, veröffentlicht) und die Kalenderansicht; das automatische Posten bleibt bewusst weg (Quellen in [Kap. 7](#7-anhang-optional)).
+
+  **Proto-Personas:** Zwei Proto-Personas halten die Annahmen über die Zielgruppe fest. Sie unterscheiden sich vor allem darin, woher die Ideen kommen: Oliver bekommt sie von anderen und muss sie ordnen, Lea hat sie selbst, aber spontan und unterwegs. Die Personas sind Annahmen und werden in der Evaluation mit echten Nutzenden überprüft. Quelle: [Skizzieren, S. 1](docs/artefakte/skizzieren.pdf).
 
   | | **Lea**, 19, Lernende, Vorstand eines Turnvereins | **Oliver**, 22, Branding Head in einem KMU |
   |---|---|---|
@@ -88,10 +118,9 @@ Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse
   | Aufgaben | Account betreuen, Ideen sammeln, Posts zu Events rechtzeitig planen | Social-Media-Präsenz leiten, Ideen sichten und bestätigen, Posts planen und verteilen |
   | Frustpunkte | Ideen landen in Handy-Notizen und gehen vergessen; merkt kurz vor einem Event, dass nichts geplant ist; muss improvisieren | Ideen kommen in verschiedenen Formaten an; muss sie manuell ordnen oder suchen; gute Ideen gehen im Chat unter |
 
-  Zur Ideenfindung (Woche 8) gibt es kein separates Artefakt. _[TODO Aakash: optional ein bis zwei Sätze, wie die Projektidee entstanden ist]_
 - **Wesentliche Erkenntnisse:**
   - Ideen entstehen spontan und unterwegs, Planen braucht dagegen Überblick und Ruhe. Daraus folgt die Aufteilung: planen am Laptop, notieren schnell (später auch am Handy).
-  - Das Hauptproblem ist nicht das Posten, sondern dass Ideen verstreut sind und nicht rechtzeitig zu einem Plan werden.
+  - Das Hauptproblem ist nicht das Posten, sondern dass Ideen verstreut sind und nicht rechtzeitig zu einem Plan werden. Die Recherche bestätigt die Lücke: Bestehende Tools decken Teamarbeit nur kostenpflichtig ab.
   - Notieren muss in Sekunden gehen, sonst bricht man unterwegs ab.
   - Social Media ist Teamarbeit: Ideen kommen von mehreren Personen, Posts werden verteilt. Deshalb braucht es zuständige Personen und später Teams.
   - Offene Fragen für die Nutzerforschung: Nutzen kleine Teams wirklich kein Tool? Reicht am Handy das Notieren, oder wollen sie dort auch die Woche sehen? Wie viele Ideen sammeln sie pro Monat?
@@ -495,8 +524,8 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
 _[TODO Aakash: Entwurf der KI prüfen und in deinen eigenen Worten bestätigen oder korrigieren]_
 
 ### 6.1 KI-Tools
-- **Eingesetzte Tools**: Claude (Chat, Modell Claude Opus 5.5) in den Phasen Sketch und Decide für Textentwürfe; Claude Code (Modell Claude Opus 5.5) als KI-Agent für die Implementierung und die Dokumentation, zuerst in der Desktop-App, ab 02.12.2026 als Erweiterung in VS Code. _[TODO Aakash: weitere Tools ergänzen, falls verwendet]_
-- **Zweck & Umfang**: In den frühen Phasen hat Claude auf Basis meiner Angaben die Texte der Reflexion und der User Journey Map entworfen (Abgabe Skizzieren) und das Dokument zum UI-Prototyp überarbeitet und korrigiert (Abgabe Woche 10); bei den Skizzen für den UI-Prototyp hat Claude unterstützt. Die Kapitel 1 bis 3.3 dieser README hat der Agent aus diesen beiden Abgaben zusammengestellt. In der Umsetzung hat der Agent den Code des Prototyps geschrieben (alle Dateien in `src/`, Konfiguration, Netlify-Anbindung), ihn geprüft (Typ-Prüfung, Build, eigene Tests per HTTP und im Browser), Commits erstellt und gepusht, die Pläne für die Arbeitspakete vorgeschlagen und die Dokumentation entworfen: [AGENTS.md](AGENTS.md), [docs/ki-einsatz.md](docs/ki-einsatz.md), [docs/plans/](docs/plans/) und in dieser README die Kapitel 3.4, 4.2.1, 5 und 6 sowie die Abgrenzung in Kapitel 2. Die Screenshots in Kapitel 3.4.1 hat der Agent erstellt. _[TODO Aakash: ergänzen]_
+- **Eingesetzte Tools**: Claude (Chat, Modell Claude Opus 5.5) in der Ideenfindung für Recherche und Korrekturen und in den Phasen Sketch und Decide für Textentwürfe; Claude Code (Modell Claude Opus 5.5) als KI-Agent für die Implementierung und die Dokumentation, zuerst in der Desktop-App, ab 02.12.2026 als Erweiterung in VS Code. _[TODO Aakash: weitere Tools ergänzen, falls verwendet]_
+- **Zweck & Umfang**: In der Ideenfindung wurde Claude für Recherche, Layout und sprachliche Korrekturen verwendet (Deklaration in [ideenfindung.pdf](docs/artefakte/ideenfindung.pdf)). In den Phasen Sketch und Decide hat Claude auf Basis meiner Angaben die Texte der Reflexion und der User Journey Map entworfen (Abgabe Skizzieren) und das Dokument zum UI-Prototyp überarbeitet und korrigiert (Abgabe Woche 10); bei den Skizzen für den UI-Prototyp hat Claude unterstützt. Die Kapitel 1 bis 3.3 dieser README hat der Agent aus diesen beiden Abgaben zusammengestellt. In der Umsetzung hat der Agent den Code des Prototyps geschrieben (alle Dateien in `src/`, Konfiguration, Netlify-Anbindung), ihn geprüft (Typ-Prüfung, Build, eigene Tests per HTTP und im Browser), Commits erstellt und gepusht, die Pläne für die Arbeitspakete vorgeschlagen und die Dokumentation entworfen: [AGENTS.md](AGENTS.md), [docs/ki-einsatz.md](docs/ki-einsatz.md), [docs/plans/](docs/plans/) und in dieser README die Kapitel 3.4, 4.2.1, 5 und 6 sowie die Abgrenzung in Kapitel 2. Die Screenshots in Kapitel 3.4.1 hat der Agent erstellt. _[TODO Aakash: ergänzen]_
 - **Eigene Leistung (Abgrenzung):** Projektidee, Personas als Annahmen, Feedback aus dem Unterricht und die Entscheidungen zum Konzept (Teams mit Invite-Code, Laptop plus Handy-Version); die handgezeichneten Crazy 8s und Skizzen; das Mockup in Figma; die Flowcharts in draw.io _[TODO Aakash: prüfen]_; Arbeitspakete und Umfang festgelegt; jeden Plan geprüft und freigegeben; alle Entscheidungen zu Design, Datenmodell, Umfang und sichtbaren Texten getroffen (insgesamt rund 20 Rückfragen des Agenten mit Optionen beantwortet); Datenbank (MongoDB Atlas) und Netlify eingerichtet; jedes Arbeitspaket im Browser getestet und abgenommen; Kapitel _[TODO Aakash]_ selbst geschrieben. _[TODO Aakash: ergänzen, was du am Code selbst geändert oder nachvollzogen hast]_
 
 ### 6.2 Vorgehen mit KI
@@ -539,6 +568,7 @@ _[TODO Aakash: Reflexion in eigenen Worten schreiben. Stichpunkte aus dem Protok
   | Schrift «Basic» (Sorkin Type) | https://fonts.google.com/specimen/Basic, Dateien in [static/fonts/](static/fonts/) | SIL Open Font License 1.1 ([OFL-Basic.txt](static/fonts/OFL-Basic.txt)) |
   | Favicon (Svelte-Logo aus der Projektvorlage `npx sv create`) | https://github.com/sveltejs/branding | _[TODO Aakash: Lizenz prüfen oder eigenes Favicon verwenden]_ |
   | README-Struktur | Vorlage aus Moodle, Modul Prototyping (ZHAW) | – |
+  | Recherche in Kap. 3.1 (Preise und Funktionen, abgerufen am 10.11.2026) | buffer.com/pricing; support.buffer.com/article/643-how-many-posts-can-i-schedule-in-advance; blog.hootsuite.com/how-to-schedule-facebook-posts; socialbu.com/blog/later-pricing; planable.io/pricing; socialrails.com/blog/planable-pricing | Zitiert, keine Inhalte übernommen |
 
 - **Testskript & Materialien:** _[TODO Aakash: Link/Datei]_  
 - **Rohdaten/Auswertung:** _[TODO Aakash: Link/Datei]_  
