@@ -1,0 +1,11 @@
+# AP12 – Evaluation vorbereiten (#3)
+
+**Stand:** Entwurf vom 16.12.2026, wartet auf Aakashs Freigabe der Aufgabentexte. Vorgaben von Aakash: Evaluation steht noch bevor; Kennzahlen Erfolg, Zeit, Fehler + SUS; 5 Testpersonen. Grundlage: Aufgabenblatt «Übung – Usability Evaluation» (Moodle).
+
+1. **Unterlagen in `docs/evaluation/`:** Testplan mit Fragestellungen F1–F6, Vorgehen, Stichprobe, Moderation und erwarteten Lösungswegen (`README.md`); Aufgabenblatt für die Testpersonen nach der Vorlage «Ausgangslage – Sie sind … Sie wollen …» (`aufgaben.md`); Protokoll-Vorlage mit Kennzahlen und Feedback Grid (`protokoll-vorlage.md`); SUS-Fragebogen mit Auswertung (`sus.md`); Vorlage für die Auswertung mit Issue Map, Schweregrad 0–4 und Handlungsempfehlungen (`auswertung.md`).
+2. **Aufgaben** neutral formuliert, ohne Begriffe aus der App («einplanen», «Board», «Weiter zu …»): A1 Wochenübersicht lesen, A2 Idee mit neuem Thema festhalten, A3 Idee auf einen Tag legen, A4 Stand nachführen, A5 neues Mitglied ins Team holen, Zusatz Datum korrigieren.
+3. **Gleiche Startdaten** für alle: vor jeder Testperson `npm run testdaten` (Aakash).
+4. **Getestete Version:** Git-Tag `evaluation-v1` auf `dev`, gesetzt nach der Freigabe und vor dem ersten Test.
+5. **README Kap. 3.5:** Ziele, Vorgehen, Stichprobe und Aufgaben eintragen; Ergebnisse nach den Tests (#5).
+
+Nach der Freigabe: Aufgabenblatt und SUS als PDF zum Ausdrucken.
