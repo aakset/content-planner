@@ -138,7 +138,7 @@ Werkzeug: Claude Code (Desktop-App), Modell Claude Opus 5.5. Die Arbeitsregeln s
 - **AP7:** Lange Wörter in den schmalen Spalten des Wochenrasters werden mit Trennstrich umbrochen (`hyphens: auto`) statt an beliebiger Stelle (`overflow-wrap: anywhere`).
 - **AP7:** Screenshots mit Chrome im Headless-Modus und eigenem, temporärem Profil (nicht Aakashs Chrome-Profil), 1440 px breit, vom lokalen Server mit den Beispieldaten.
 - **AP7:** Beispieldaten über die Form Actions der App angelegt (nicht direkt in die Datenbank), damit sie genau so gespeichert sind wie echte Eingaben; alle mit «von Lea», weil sie die fest eingestellte Person ist.
-- **AP7:** Das Favicon ist noch das Svelte-Logo aus der Projektvorlage; in der README als `[TODO Aakash]` vermerkt (Lizenz prüfen oder eigenes Favicon).
+- **AP7:** Das Favicon ist noch das Svelte-Logo aus der Projektvorlage; in der README als `[TODO Aakash]` vermerkt (Lizenz prüfen oder eigenes Favicon). Erledigt in AP13: eigenes Favicon (Entscheid von Aakash).
 - **AP8:** Bilder aus den PDFs mit dem macOS-eigenen PDFKit gerendert und mit `sips` zugeschnitten (keine neue Software); Skizzen als JPEG (kleiner), Flowcharts und Mockup als PNG (scharfe Schrift).
 - **AP8:** Die User Journey Map und die Designentscheide stehen als Tabellen in der README statt als Bild, damit sie lesbar und durchsuchbar sind.
 - **AP8:** Labels `evaluation` und `aakash` neu; ein Issue wird erst nach Aakashs OK geschlossen.

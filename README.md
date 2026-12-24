@@ -648,9 +648,10 @@ _[TODO Aakash: Reflexion in eigenen Worten schreiben. Stichpunkte aus dem Protok
   | `@types/node` (nur Typen) | https://github.com/DefinitelyTyped/DefinitelyTyped | MIT |
   | Schrift «Days One» (Jovanny Lemonad) | https://fonts.google.com/specimen/Days+One, Dateien in [static/fonts/](static/fonts/) | SIL Open Font License 1.1 ([OFL-DaysOne.txt](static/fonts/OFL-DaysOne.txt)) |
   | Schrift «Basic» (Sorkin Type) | https://fonts.google.com/specimen/Basic, Dateien in [static/fonts/](static/fonts/) | SIL Open Font License 1.1 ([OFL-Basic.txt](static/fonts/OFL-Basic.txt)) |
-  | Favicon (Svelte-Logo aus der Projektvorlage `npx sv create`) | https://github.com/sveltejs/branding | _[TODO Aakash: Lizenz prüfen oder eigenes Favicon verwenden]_ |
+  | Favicon (Kalenderblatt mit «P») | eigene Gestaltung, [src/lib/assets/favicon.svg](src/lib/assets/favicon.svg), seit AP13 (vorher Svelte-Logo der Projektvorlage) | eigenes Werk |
+  | Profilbilder auf den Screenshots | eigene, mit einem Skript erzeugte Silhouetten | eigenes Werk |
   | README-Struktur | Vorlage aus Moodle, Modul Prototyping (ZHAW) | – |
   | Recherche in Kap. 3.1 (Preise und Funktionen, abgerufen am 10.11.2026) | buffer.com/pricing; support.buffer.com/article/643-how-many-posts-can-i-schedule-in-advance; blog.hootsuite.com/how-to-schedule-facebook-posts; socialbu.com/blog/later-pricing; planable.io/pricing; socialrails.com/blog/planable-pricing | Zitiert, keine Inhalte übernommen |
 
-- **Testskript & Materialien:** _[TODO Aakash: Link/Datei]_  
-- **Rohdaten/Auswertung:** _[TODO Aakash: Link/Datei]_  
+- **Testskript & Materialien:** [Testplan](docs/evaluation/README.md), [Aufgabenblatt](docs/evaluation/aufgaben.pdf), [Testfälle](docs/evaluation/testfaelle.pdf), [SUS-Fragebogen](docs/evaluation/sus.pdf), [Protokoll-Vorlage](docs/evaluation/protokoll-vorlage.md), [Auswertungsformular](docs/evaluation/auswertungsformular.pdf)  
+- **Rohdaten/Auswertung:** [Notizen der Tests](docs/evaluation/protokolle/eingabe.md), Protokolle [TP1](docs/evaluation/protokolle/TP1.md) und [TP2](docs/evaluation/protokolle/TP2.md), SUS-Bögen [TP1](docs/evaluation/protokolle/TP1-sus.pdf) und [TP2](docs/evaluation/protokolle/TP2-sus.pdf), [Auswertung mit Issue Map](docs/evaluation/auswertung.md)  
