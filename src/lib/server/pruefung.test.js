@@ -1,6 +1,16 @@
 // Tests für die serverseitige Prüfung der Formulare. Ausführen mit: npm test
 import { describe, expect, test } from 'vitest';
-import { kategorieAusFormular, leseFormular, pruefeIdee, pruefeKategorieName, pruefeKonto, pruefePost } from './pruefung.js';
+import {
+	bildTyp,
+	kategorieAusFormular,
+	leseFormular,
+	pruefeBild,
+	pruefeIdee,
+	pruefeKategorieName,
+	pruefeKonto,
+	pruefePost,
+	pruefeProfil
+} from './pruefung.js';
 
 /** Ein gültiger eingeplanter Post; einzelne Felder werden pro Test überschrieben. */
 const gueltig = {
@@ -179,5 +189,57 @@ describe('kategorieAusFormular', () => {
 		const ergebnis = kategorieAusFormular(formular({ neueKategorie: 'x'.repeat(31) }), kategorien);
 		expect(ergebnis.neu).toBe('');
 		expect(ergebnis.fehler).toBe('Der Name darf höchstens 30 Zeichen lang sein.');
+	});
+});
+
+describe('pruefeProfil', () => {
+	const profil = { name: 'Lea Muster', farbe: '#2C6FF7', rolle: 'Fotos und Reels' };
+
+	test('gültiges Profil, Rolle darf leer sein', () => {
+		expect(pruefeProfil(profil)).toEqual({});
+		expect(pruefeProfil({ ...profil, rolle: '' })).toEqual({});
+	});
+
+	test('Name fehlt oder ist zu lang', () => {
+		expect(pruefeProfil({ ...profil, name: '' }).name).toBe('Gib deinen Namen ein.');
+		expect(pruefeProfil({ ...profil, name: 'x'.repeat(61) }).name).toMatch(/höchstens 60/);
+	});
+
+	test('Farbe nicht aus der Liste', () => {
+		expect(pruefeProfil({ ...profil, farbe: '#000000' }).farbe).toBe('Wähle eine Farbe aus der Liste.');
+	});
+
+	test('Rolle zu lang', () => {
+		expect(pruefeProfil({ ...profil, rolle: 'x'.repeat(41) }).rolle).toMatch(/höchstens 40/);
+		expect(pruefeProfil({ ...profil, rolle: 'x'.repeat(40) })).toEqual({});
+	});
+});
+
+describe('bildTyp und pruefeBild', () => {
+	const jpg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 0x10]);
+	const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0]);
+	const webp = new Uint8Array([0x52, 0x49, 0x46, 0x46, 1, 2, 3, 4, 0x57, 0x45, 0x42, 0x50]);
+	const text = new TextEncoder().encode('<svg onload="alert(1)">');
+
+	test('erkennt JPG, PNG und WebP an den ersten Bytes', () => {
+		expect(bildTyp(jpg)).toBe('image/jpeg');
+		expect(bildTyp(png)).toBe('image/png');
+		expect(bildTyp(webp)).toBe('image/webp');
+	});
+
+	test('andere Dateien (z. B. SVG mit Skript) werden abgelehnt', () => {
+		expect(bildTyp(text)).toBe('');
+		expect(pruefeBild(text).fehler).toBe('Wähle ein Bild im Format JPG, PNG oder WebP.');
+	});
+
+	test('leere Datei: zuerst ein Bild wählen', () => {
+		expect(pruefeBild(new Uint8Array()).fehler).toBe('Wähle zuerst ein Bild aus.');
+	});
+
+	test('höchstens 300 KB', () => {
+		const gross = new Uint8Array(300 * 1024 + 1);
+		gross.set(jpg);
+		expect(pruefeBild(gross).fehler).toMatch(/zu gross/);
+		expect(pruefeBild(gross.subarray(0, 300 * 1024))).toEqual({ typ: 'image/jpeg', fehler: '' });
 	});
 });

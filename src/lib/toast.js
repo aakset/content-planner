@@ -23,7 +23,10 @@ const EINFACH = {
 	'team-erstellt': 'Team erstellt. Den Einladungscode findest du unter «Team & Einstellungen».',
 	abgemeldet: 'Du bist abgemeldet.',
 	'kategorie-hinzugefuegt': 'Kategorie hinzugefügt.',
-	'kategorie-entfernt': 'Kategorie entfernt.'
+	'kategorie-entfernt': 'Kategorie entfernt.',
+	'profil-gespeichert': 'Profil gespeichert.',
+	'bild-gespeichert': 'Profilbild gespeichert.',
+	'bild-entfernt': 'Profilbild entfernt.'
 };
 
 /**

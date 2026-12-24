@@ -19,9 +19,9 @@ export async function load({ locals }) {
 	}
 
 	return {
-		konto: { id: konto.id, name: konto.name, initialen: konto.initialen, farbe: konto.farbe },
+		konto: { id: konto.id, name: konto.name, initialen: konto.initialen, farbe: konto.farbe, bild: konto.bild },
 		team: { id: team.id, name: team.name, istAdmin: team.adminId === konto.id },
-		mitglieder: mitglieder.map(({ id, name, initialen, farbe }) => ({ id, name, initialen, farbe })),
+		mitglieder: mitglieder.map(({ id, name, initialen, farbe, bild }) => ({ id, name, initialen, farbe, bild })),
 		// Standard- und eigene Kategorien mit Farben (für Auswahl und Etiketten)
 		kategorien: alleKategorien(team.kategorien)
 	};

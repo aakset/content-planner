@@ -48,7 +48,8 @@
 			<Avatar person={konto} gross />
 		{/if}
 		<div class="wer">
-			<span>{konto?.name}</span>
+			<!-- Eigener Name führt zum Profil (Evaluation I-6) -->
+			<a class="profil" href="/team#profil" title="Profil bearbeiten">{konto?.name}</a>
 			<!-- Abmelden ist ein Formular (POST), damit kein Link aus Versehen abmeldet -->
 			<form method="POST" action="/abmelden">
 				<button class="abmelden" type="submit">Abmelden</button>
@@ -124,6 +125,15 @@
 		flex-direction: column;
 		align-items: flex-start;
 		gap: 0.2rem;
+	}
+
+	.profil {
+		color: var(--c-weiss);
+		text-decoration: none;
+	}
+
+	.profil:hover {
+		text-decoration: underline;
 	}
 
 	.wer form {

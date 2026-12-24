@@ -8,10 +8,19 @@
  * @property {string} name
  * @property {string} initialen
  * @property {string} farbe  Hintergrundfarbe des Avatars
+ * @property {string} [bild]  Stand des Profilbilds (für die Adresse), leer ohne Bild (seit AP13)
  */
 
 /** Farben für Avatare; ein neues Konto bekommt zufällig eine davon. */
 export const AVATAR_FARBEN = ['#F14D67', '#2C6FF7', '#67C553', '#8B5CF6', '#E59E40', '#0E9F8E'];
+/** Namen der Avatar-Farben (gleiche Reihenfolge), für Screenreader im Profil. */
+export const AVATAR_FARB_NAMEN = ['Rot', 'Blau', 'Grün', 'Violett', 'Orange', 'Petrol'];
+
+/** Profil (seit AP13): höchstens so viele Zeichen für «Rolle im Team». */
+export const ROLLE_MAX = 40;
+/** Profilbild: Seitenlänge nach dem Verkleinern im Browser und grösste erlaubte Datei. */
+export const BILD_PIXEL = 256;
+export const BILD_MAX_KB = 300;
 
 /**
  * Initialen aus dem Namen, z. B. «Lea Mustermann» → «LM», «Tim» → «T».
