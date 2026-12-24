@@ -65,12 +65,12 @@ Beschreibt die Lösungsidee.
   - Der Status wird nachgeführt, wenn das Weiterschalten nur einen Klick braucht.
 
   Diese Annahmen werden in der Evaluation geprüft ([Kap. 3.5](#35-validate)).
-- **Abgrenzung [Optional]:** Der Prototyp deckt den Hauptworkflow ab: Idee notieren → einplanen (Datum, Uhrzeit, zuständige Person, Plattform) → in der Wochenansicht sehen → Status bis «Veröffentlicht» weiterschalten. Nicht umgesetzt sind (Stand 08.12.2026; die nicht umgesetzten User Stories stehen in [docs/user-stories.md](docs/user-stories.md)):
+- **Abgrenzung [Optional]:** Der Prototyp deckt den Hauptworkflow ab: Idee notieren → einplanen (Datum, Uhrzeit, zuständige Person, Plattform) → in der Wochenansicht sehen → Status bis «Veröffentlicht» weiterschalten. Nicht umgesetzt sind (Stand 24.12.2026; die nicht umgesetzten User Stories stehen in [docs/user-stories.md](docs/user-stories.md)):
   - **Rund ums Konto:** Passwort vergessen, E-Mail-Adresse bestätigen, Team wechseln oder verlassen, Mitglieder entfernen, mehrere Teams pro Person.
   - **Handy-Version nur zum Notieren** (Quick-Note aus den Skizzen). Der Prototyp passt sich schmalen Bildschirmen an, eine eigene Handy-Ansicht gibt es nicht.
   - **Kalender mit Drag & Drop** (Crazy 8s): Ideen per Ziehen auf einen Tag einplanen. Umgesetzt ist Drag & Drop nur für den Status im Board ([Kap. 4.1.2](#412-karten-im-board-per-drag--drop-verschieben)).
   - **«Für dich diese/nächste Woche»** (Mockup S. 3–5): eine persönliche Übersicht der eigenen Aufgaben.
-  - **Hinweise aus der User Journey Map:** Warnung, wenn ein Tag schon belegt ist (US-14), und vergangene Posts ohne «Veröffentlicht» hervorheben (US-21).
+  - **Hinweis aus der User Journey Map:** Warnung, wenn ein Tag schon belegt ist (US-14). Vergessene Posts hervorheben (US-21) ist seit AP13 umgesetzt ([Kap. 4.1.8](#418-vergessene-posts-hervorheben)).
   - Suche und Filter.
   - **«Weiter zu …» direkt auf den Karten im Dashboard** (heute im Board und auf der Bearbeiten-Seite).
   - Tatsächliches Veröffentlichen auf Instagram oder TikTok: Der Planer verfolgt nur den Status.
@@ -209,7 +209,7 @@ Beschreibt die Gestaltung und Interaktion.
 - **User Interface Design:**
 
   ![Anmelden](docs/screenshots/login.png)  
-  *Anmelden (wie Mockup S. 1):* links der Slogan, rechts E-Mail und Passwort. Bei falschen Angaben erscheint «E-Mail oder Passwort stimmt nicht.». «Konto erstellen» führt zur Registrierung mit Name, E-Mail und Passwort.
+  *Anmelden (wie Mockup S. 1):* links der Slogan, rechts E-Mail und Passwort. Bei falschen Angaben erscheint «E-Mail oder Passwort stimmt nicht. Noch kein Konto? Konto erstellen». Der Knopf «Konto erstellen» unter «Anmelden» führt zur Registrierung mit Name, E-Mail und Passwort; bis zur Evaluation war das nur ein kleiner Link (I-7).
 
   ![Team wählen](docs/screenshots/team-beitreten.png)  
   *Team wählen (wie Mockup S. 2):* direkt nach der Registrierung. Links mit dem Einladungscode einem Team beitreten (hervorgehoben, weil das der häufigere Weg ist), rechts ein neues Team erstellen und damit Admin werden.
@@ -271,7 +271,7 @@ Beschreibt die Gestaltung und Interaktion.
 #### 3.4.2. Umsetzung (Technik)
 Fasst die technische Realisierung zusammen.
 - **Technologie-Stack:** SvelteKit 3 (verbindliche Vorgabe) mit Svelte 5 (Runes-Modus), JavaScript mit JSDoc-Typen (`strict`), MongoDB Atlas über den offiziellen Treiber `mongodb`, Deployment mit `@sveltejs/adapter-netlify`. Eigenes CSS (globale CSS-Variablen in [src/app.css](src/app.css) und scoped Styles in den Komponenten), keine UI-Bibliothek.
-- **Tooling:** Visual Studio Code (Code lesen und prüfen; ab 02.12.2026 mit der Erweiterung Claude Code) _[TODO Aakash: weitere VS-Code-Erweiterungen ergänzen, z. B. Svelte for VS Code]_, Figma (Mockup), draw.io (Flowcharts), npm, Git/GitHub, Netlify (automatisches Deployment bei jedem Push auf `main`), MongoDB Atlas. Prüfung mit `npm run check` (`svelte-kit sync` + `svelte-check`), `npm test` (Vitest, 91 Unit-Tests) und `npm run build`. Zum Einsatz von KI siehe [Kapitel 6](#6-ki-deklaration).
+- **Tooling:** Visual Studio Code (Code lesen und prüfen; ab 02.12.2026 mit der Erweiterung Claude Code) _[TODO Aakash: weitere VS-Code-Erweiterungen ergänzen, z. B. Svelte for VS Code]_, Figma (Mockup), draw.io (Flowcharts), npm, Git/GitHub, Netlify (automatisches Deployment bei jedem Push auf `main`), MongoDB Atlas. Prüfung mit `npm run check` (`svelte-kit sync` + `svelte-check`), `npm test` (Vitest, 95 Unit-Tests) und `npm run build`. Zum Einsatz von KI siehe [Kapitel 6](#6-ki-deklaration).
 - **Vorgehen bei der Implementierung:** Die Umsetzung war in sieben Arbeitspakete aufgeteilt: AP1 Deployment & DB · AP2 Layout & Design · AP3 Idee notieren + Ideen-Board · AP4 Einplanen/Bearbeiten · AP5 Wochenansicht · AP6 Status weiterschalten · AP7 Abschluss. Jedes Paket begann mit einem kurzen Plan (Ziel, Schritte, sichtbare Texte, Browser-Test), den ich freigegeben habe; die Pläne liegen in [docs/plans/](docs/plans/). Umgesetzt hat der KI-Agent Claude Code, nach jedem Schritt mit Typ-Prüfung und Build, danach Commit und Push. Am Ende jedes Pakets habe ich höchstens drei konkrete Tests im Browser (meist auf Netlify) gemacht; erst nach bestandenem Test ging es weiter. Details zur Aufgabenteilung mit der KI in [Kapitel 6](#6-ki-deklaration).
 - **Struktur & Komponenten:**
 
@@ -362,7 +362,7 @@ Fasst die technische Realisierung zusammen.
   3. I-3 (2): Teamname sieht nicht mehr aus wie ein Menüpunkt, der aktive Punkt ist deutlicher. Umgesetzt.
   4. I-5 (Idee): bis zu 3 Kategorien pro Post, siehe [Kap. 4.1.6](#416-bis-zu-drei-kategorien-pro-post). Umgesetzt.
   5. I-6 (Idee): Profil mit Name, Farbe, Rolle und Profilbild, siehe [Kap. 4.1.7](#417-profil-mit-rolle-und-profilbild). Umgesetzt.
-  6. I-7 (2): «Konto erstellen» auf der Anmeldeseite deutlicher. _[TODO Aakash: Entscheid offen]_
+  6. I-7 (2): «Konto erstellen» ist auf der Anmeldeseite ein eigener Knopf, und die Fehlermeldung bei falschen Angaben nennt den Weg dorthin. Umgesetzt.
 
 ## 4. Erweiterungen [Optional]
 Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erweiterung einem der beiden Unterkapitel zu und beschreibt sie einzeln.
@@ -529,6 +529,23 @@ _[TODO Aakash: Eintrag prüfen]_
   Geprüft mit 22 Anfragen und drei eigenen Testkonten in zwei Teams (Fehlermeldungen für Name, Farbe und Rolle, getarnte SVG-Datei und 400-KB-Datei abgelehnt, Bild für das eigene Team sichtbar, für ein fremdes Team «nicht gefunden», ohne Login zur Anmeldung, Entfernen zeigt wieder die Initialen), einem Klicktest in Chrome (ein Foto mit 2,7 MB wurde im Browser zu einem JPG mit 15 KB und 256 × 256 Pixeln) und 8 Unit-Tests (`npm test`).
 - **Bezug zur Evaluation:** Ja, Issue I-6: Beide Testpersonen vermissten eine Profilverwaltung mit Name, Rolle und Profilbild ([Auswertung](docs/evaluation/auswertung.md#bewertete-issues)).
 
+#### 4.1.8 Vergessene Posts hervorheben
+_[TODO Aakash: Eintrag prüfen]_
+- **Beschreibung & Nutzen:** Ist der Tag eines Posts vorbei und steht er noch auf «In Arbeit» oder «Geplant», zeigt seine Karte im Wochenplan und in «Alle Posts» in Rot «⚠ Noch nicht veröffentlicht?». Die Begrüssung im Wochenplan nennt die Anzahl, auch aus früheren Wochen, und verlinkt auf «Alle Posts», wo man den Post mit einem Zug oder «Weiter zu …» nachführt. Nutzen: Die Übersicht bleibt verlässlich, auch wenn jemand vergisst, einen Post als veröffentlicht zu markieren. Das war in der User Journey Map das Risiko von Schritt 4 («Status wird nicht nachgeführt»), mit genau dieser Mitigation ([Kap. 3.3](#33-decide)).
+- **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt nur das Weiterschalten des Status. Neu ist, dass die App selbst auf veraltete Angaben hinweist. Bis AP13 stand das unter «Abgrenzung» in Kap. 2.
+- **Umsetzung:**
+  - Regel als kleine Funktion `istVergessen(post, heute)` in [config.js](https://github.com/aakset/content-planner/blob/dev/src/lib/config.js) (Status «In Arbeit» oder «Geplant», Datum vor heute; heute zählt noch nicht).
+  - Das heutige Datum in Schweizer Zeit kommt vom Server (`heuteText` aus [datum.js](https://github.com/aakset/content-planner/blob/dev/src/lib/datum.js)), damit Server und Browser gleich rechnen: [+page.server.js](https://github.com/aakset/content-planner/blob/dev/src/routes/%2Bpage.server.js) (zusätzlich die Anzahl für die Begrüssung) und [board/+page.server.js](https://github.com/aakset/content-planner/blob/dev/src/routes/board/%2Bpage.server.js).
+  - Anzeige in [WochenPost.svelte](https://github.com/aakset/content-planner/blob/dev/src/lib/components/WochenPost.svelte), [PostCard.svelte](https://github.com/aakset/content-planner/blob/dev/src/lib/components/PostCard.svelte) und der Begrüssung in [+page.svelte](https://github.com/aakset/content-planner/blob/dev/src/routes/%2Bpage.svelte).
+  - Issue [#6](https://github.com/aakset/content-planner/issues/6); User Story US-21.
+- **Nachweise:**
+
+  ![Vergessener Post im Wochenplan](docs/screenshots/vergessen.png)  
+  *Wochenplan am 24. Dezember: Der Post vom 23. steht noch auf «Geplant»; Karte und Begrüssung weisen darauf hin.*
+
+  Geprüft mit einem eigenen Testpost im eigenen Test-Team (für gestern eingeplant: Hinweis in der Begrüssung, genau eine Markierung im Wochenplan und im Board; nach «Veröffentlicht» keine mehr) und 4 Unit-Tests für die Regel, auch für heute, veröffentlichte Posts und Ideen (`npm test`).
+- **Bezug zur Evaluation:** Indirekt. In der Evaluation wurde der Status von allen nachgeführt; der Hinweis stammt aus der User Journey Map und ist nach der Evaluation als Vorschlag der KI von Aakash ausgewählt worden.
+
 ### 4.2 Weitere Erweiterungen
 Hierzu gehören beispielsweise zusätzliche Methoden, Planungs- und Analyseartefakte, Verbesserungen der Projektorganisation oder Anpassungen eines KI-Agenten-Workflows.
 
@@ -547,11 +564,11 @@ _[TODO Aakash: Entwurf prüfen und entscheiden, ob du dafür Punkte beanspruchst
 
 #### 4.2.2 Automatisierte Tests mit Vitest
 _[TODO Aakash: Eintrag prüfen]_
-- **Beschreibung & Nutzen:** Die Logik, in der sich Fehler am leichtesten verstecken, ist mit 91 automatisierten Unit-Tests abgesichert, die mit einem Befehl (`npm test`) in unter einer Sekunde laufen: Datumsrechnung in Schweizer Zeit (Wochen, Kalenderwochen inklusive Jahr mit 53 Wochen, Sommerzeit, Begrüssung an den Grenzen 11 und 18 Uhr), die serverseitige Prüfung aller Formulare (Idee, Post, Konto, Profil und Profilbild) mit allen Fehlermeldungen und Grenzwerten, die Texte des Toasts und wann «Rückgängig» angeboten wird, die Status-Regeln und der Passwort-Hash. Nutzen: Jede Änderung lässt sich sofort gegen das erwartete Verhalten prüfen, auch die Fälle, die man im Browser kaum nachstellen kann (Mitternacht, Jahreswechsel, Sommerzeit). Die Tests beschreiben zugleich, was die Funktionen tun sollen, und sind mit den User Stories verknüpft ([Kap. 4.2.3](#423-user-stories-mit-akzeptanzkriterien)).
+- **Beschreibung & Nutzen:** Die Logik, in der sich Fehler am leichtesten verstecken, ist mit 95 automatisierten Unit-Tests abgesichert, die mit einem Befehl (`npm test`) in unter einer Sekunde laufen: Datumsrechnung in Schweizer Zeit (Wochen, Kalenderwochen inklusive Jahr mit 53 Wochen, Sommerzeit, Begrüssung an den Grenzen 11 und 18 Uhr), die serverseitige Prüfung aller Formulare (Idee, Post, Konto, Profil und Profilbild) mit allen Fehlermeldungen und Grenzwerten, die Texte des Toasts und wann «Rückgängig» angeboten wird, die Status-Regeln und der Passwort-Hash. Nutzen: Jede Änderung lässt sich sofort gegen das erwartete Verhalten prüfen, auch die Fälle, die man im Browser kaum nachstellen kann (Mitternacht, Jahreswechsel, Sommerzeit). Die Tests beschreiben zugleich, was die Funktionen tun sollen, und sind mit den User Stories verknüpft ([Kap. 4.2.3](#423-user-stories-mit-akzeptanzkriterien)).
 - **Abgrenzung zum Mindestumfang:** Der Unterricht verlangt Prüfen im Browser; automatisierte Tests sind nicht Teil des Mindestumfangs. Bis AP14 wurde mit Typ-Prüfung, Build und einmaligen Skripten gegen den Entwicklungsserver geprüft (siehe KI-Protokoll). Neu ist eine dauerhafte, wiederholbare Testsuite im Repository.
 - **Umsetzung:**
   - Vitest 5 als Entwicklungs-Abhängigkeit ([package.json](https://github.com/aakset/content-planner/blob/dev/package.json), Befehl `npm test`); es wird nicht mit der App ausgeliefert.
-  - Testdateien neben dem Code: [datum.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/datum.test.js) (24 Tests), [pruefung.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/pruefung.test.js) (31), [toast.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/toast.test.js) (14), [config.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/config.test.js) (12), [adresse.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/adresse.test.js) (6), [passwort.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/passwort.test.js) (4).
+  - Testdateien neben dem Code: [datum.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/datum.test.js) (24 Tests), [pruefung.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/pruefung.test.js) (31), [toast.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/toast.test.js) (14), [config.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/config.test.js) (16), [adresse.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/adresse.test.js) (6), [passwort.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/passwort.test.js) (4).
   - Die Tests brauchen keine Datenbank. Datenbankzugriffe, Form Actions und die Trennung der Teams sind weiterhin über Anfragen an den Entwicklungsserver geprüft (z. B. 35 Prüfungen in AP11, im KI-Protokoll).
   - Gegenprobe: Zwei absichtlich eingebaute Fehler (Begrüssung erst ab 12 statt 11 Uhr; «Zuständig» ohne Team-Prüfung) liessen 4 Tests scheitern; danach wurde der Code zurückgesetzt.
   - Plan: [docs/plans/AP15-tests-user-stories.md](docs/plans/AP15-tests-user-stories.md), Issue [#8](https://github.com/aakset/content-planner/issues/8).
@@ -567,7 +584,7 @@ _[TODO Aakash: Eintrag prüfen]_
 
 #### 4.2.3 User Stories mit Akzeptanzkriterien
 _[TODO Aakash: Eintrag prüfen]_
-- **Beschreibung & Nutzen:** Die Anforderungen sind als 25 User Stories in fünf Epics festgehalten (Konto und Team, Ideen sammeln, Einplanen, Wochenübersicht, Status verfolgen), abgeleitet aus den Proto-Personas und der User Journey Map. Jede Story hat prüfbare Akzeptanzkriterien (Gegeben / Wenn / Dann), eine Priorität nach MoSCoW und einen Stand mit Rückverfolgung zu Arbeitspaket, Issue, Codestelle und Test. Nutzen: Man sieht auf einen Blick, welche Bedürfnisse von Lea und Oliver umgesetzt sind (alle 11 *Must*-Stories), welche bewusst fehlen (4 *Could*-Stories, 1 teilweise) und wo jede Anforderung im Code steht und wie sie geprüft ist. Die Stories sind die Grundlage für die Aufgaben der Evaluation.
+- **Beschreibung & Nutzen:** Die Anforderungen sind als 25 User Stories in fünf Epics festgehalten (Konto und Team, Ideen sammeln, Einplanen, Wochenübersicht, Status verfolgen), abgeleitet aus den Proto-Personas und der User Journey Map. Jede Story hat prüfbare Akzeptanzkriterien (Gegeben / Wenn / Dann), eine Priorität nach MoSCoW und einen Stand mit Rückverfolgung zu Arbeitspaket, Issue, Codestelle und Test. Nutzen: Man sieht auf einen Blick, welche Bedürfnisse von Lea und Oliver umgesetzt sind (alle 11 *Must*-Stories), welche bewusst fehlen (3 *Could*-Stories, 1 teilweise) und wo jede Anforderung im Code steht und wie sie geprüft ist. Die Stories sind die Grundlage für die Aufgaben der Evaluation.
 - **Abgrenzung zum Mindestumfang:** Im Unterricht verlangt sind Personas, Skizzen, User Journey Map und Mockup. User Stories mit Akzeptanzkriterien, MoSCoW-Priorisierung und Rückverfolgbarkeit sind eine zusätzliche Methode aus dem Requirements Engineering.
 - **Umsetzung:** [docs/user-stories.md](docs/user-stories.md): Methode, Übersichtstabelle, dann die Stories pro Epic. Die Stories wurden in AP15 nachträglich formuliert (aus Personas, User Journey Map, Mockup und den freigegebenen Entscheidungen der Arbeitspakete); vorher stand die Planung in den Arbeitspaket-Plänen. Jede Story verweist auf Code und Tests, die Akzeptanzkriterien nennen die genauen Meldungen der App. Nicht umgesetzte Stories verweisen auf die Abgrenzung in Kap. 2.
 - **Nachweise:** Ein Screenshot ist bei einem Textdokument nicht aussagekräftig; Nachweis ist [docs/user-stories.md](docs/user-stories.md) mit den Links auf Code und Tests (z. B. US-05 «Nur die Daten des eigenen Teams sehen» → [posts.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/posts.js) und der Test «zuständig kann nur ein Mitglied des eigenen Teams sein» in [pruefung.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/pruefung.test.js)).

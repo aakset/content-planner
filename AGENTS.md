@@ -106,11 +106,11 @@ Ordner, die es noch nicht gibt, entstehen mit dem ersten Arbeitspaket, das sie b
 - **AP15 (08.12.2026):** Zusätzliche Methoden: Unit-Tests mit Vitest (`npm test`) und User Stories mit Akzeptanzkriterien.
 - **AP16 (09.12.2026):** 16 Standard-Kategorien mit Farben; alle Mitglieder können beim Notieren eigene anlegen (gelten fürs Team); Admin entfernt eigene; farbige Etiketten auf allen Karten.
 - **AP17 (09.12.2026, freigegeben):** Optik nach Figma, Animationen, Notieren ohne Seitenwechsel, erste Schritte und leere Zustände.
-- **AP13 (24.12.2026, aus der Evaluation):** Navigation «Wochenplan», «Alle Posts», «Team & Einstellungen»; Teamname ohne Hintergrund; ganze Karte beim Ziehen; eigenes Favicon; bis zu 3 Kategorien pro Post; Profil (Name, Farbe, Rolle im Team, Profilbild 256 px aus dem Browser, max. 300 KB, in MongoDB).
+- **AP13 (24.12.2026, aus der Evaluation):** Navigation «Wochenplan», «Alle Posts», «Team & Einstellungen»; Teamname ohne Hintergrund; ganze Karte beim Ziehen; eigenes Favicon; bis zu 3 Kategorien pro Post; Profil (Name, Farbe, Rolle im Team, Profilbild 256 px aus dem Browser, max. 300 KB, in MongoDB); «Konto erstellen» als Knopf (I-7); vergessene Posts markiert (US-21, Vorschlag der KI, von Aakash gewählt).
 
 ### Nicht umgesetzt (README Kapitel 2, «Abgrenzung»)
 
-Passwort vergessen, E-Mail bestätigen, Team wechseln/verlassen, mehrere Teams pro Person, «Für dich diese/nächste Woche», Handy-Version nur zum Notieren, Drag & Drop zum Einplanen auf einen Tag, Hinweis bei belegtem Tag, vergessene Posts hervorheben, Suche/Filter, «Weiter zu …» direkt auf den Karten im Dashboard.
+Passwort vergessen, E-Mail bestätigen, Team wechseln/verlassen, mehrere Teams pro Person, «Für dich diese/nächste Woche», Handy-Version nur zum Notieren, Drag & Drop zum Einplanen auf einen Tag, Hinweis bei belegtem Tag, Suche/Filter, «Weiter zu …» direkt auf den Karten im Dashboard.
 
 ## Befehle
 

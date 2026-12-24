@@ -81,4 +81,4 @@ Feedback von TP1 und TP2 gemeinsam festgehalten. Die Ursache stammt aus dem Code
   | I-4 | Ganze Karte als Vorschau beim Ziehen, Link in der Karte nicht mehr ziehbar | [f71f995](https://github.com/aakset/content-planner/commit/f71f995) |
   | I-5 | Bis zu 3 Kategorien pro Idee und Post (Auswahl, Prüfung auf dem Server, Etiketten, alte Posts übernommen) | [064e31a](https://github.com/aakset/content-planner/commit/064e31a) |
   | I-6 | Profil unter «Team & Einstellungen»: Name, Avatar-Farbe, Rolle im Team, Profilbild | [04d8084](https://github.com/aakset/content-planner/commit/04d8084) |
-  | I-7 | _offen, Vorschlag an Aakash_ | – |
+  | I-7 | «Konto erstellen» als eigener Knopf unter «Anmelden»; Fehlermeldung bei falschen Angaben mit «Noch kein Konto? Konto erstellen» | [95ee660](https://github.com/aakset/content-planner/commit/95ee660) |

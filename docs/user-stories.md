@@ -40,13 +40,13 @@ Die Anforderungen sind als **User Stories** nach dem Muster «Als … möchte ic
 | US-18 | Status mit einem Klick weiterschalten | Must | umgesetzt (AP6) |
 | US-19 | Status per Drag & Drop ändern | Should | umgesetzt (AP10) |
 | US-20 | Statuswechsel rückgängig machen | Should | umgesetzt (AP9, AP10) |
-| US-21 | Vergessene Posts hervorheben | Could | nicht umgesetzt |
+| US-21 | Vergessene Posts hervorheben | Could | umgesetzt (AP13) |
 | US-22 | Eigene Kategorien fürs Team anlegen | Should | umgesetzt (AP16) |
 | US-23 | Als neues Team wissen, was zu tun ist | Should | umgesetzt (AP17) |
 | US-24 | Bis zu 3 Kategorien pro Post wählen | Should | umgesetzt (AP13, aus der Evaluation) |
 | US-25 | Eigenes Profil mit Rolle und Bild | Could | umgesetzt (AP13, aus der Evaluation) |
 
-**Stand:** 20 umgesetzt, 1 teilweise, 4 nicht umgesetzt. Alle *Must*-Stories sind umgesetzt.
+**Stand:** 21 umgesetzt, 1 teilweise, 3 nicht umgesetzt. Alle *Must*-Stories sind umgesetzt.
 
 ---
 
@@ -57,6 +57,7 @@ Die Anforderungen sind als **User Stories** nach dem Muster «Als … möchte ic
 
 - Gegeben ich habe kein Konto, wenn ich Name, eine gültige E-Mail-Adresse und ein Passwort mit mindestens 8 Zeichen eingebe, dann bin ich angemeldet und sehe «Team wählen».
 - Wenn es die E-Mail-Adresse schon gibt (auch anders geschrieben, z. B. gross), dann erscheint «Diese E-Mail-Adresse hat schon ein Konto.».
+- Gegeben ich bin auf «Anmelden», dann ist «Konto erstellen» ein eigener Knopf unter «Anmelden»; melde ich mich ohne Konto an, nennt die Fehlermeldung den Weg «Noch kein Konto? Konto erstellen» (Evaluation I-7).
 - Wenn ein Feld fehlt oder ungültig ist, dann erscheint die Meldung beim Feld, und Name und E-Mail bleiben stehen.
 - Das Passwort wird nie im Klartext gespeichert.
 
@@ -276,7 +277,11 @@ Nicht umgesetzt; siehe README Kap. 2 «Abgrenzung».
 
 **Nachweis:** [toast.js](../src/lib/toast.js), Action `rueckgaengig` · Tests «nach Weiter zu … oder Ziehen» in [toast.test.js](../src/lib/toast.test.js) · Prüfungen AP9, AP10
 
-### US-21 Vergessene Posts hervorheben · Could · nicht umgesetzt
+### US-21 Vergessene Posts hervorheben · Could · umgesetzt
 **Als** Lea **möchte ich**, dass vergangene Posts ohne «Veröffentlicht» auffallen, **damit** die Übersicht stimmt, auch wenn ich das Nachführen vergesse (Mitigation aus der User Journey, Schritt 4).
 
-Nicht umgesetzt; siehe README Kap. 2 «Abgrenzung».
+- Gegeben ein Post steht auf «In Arbeit» oder «Geplant» und sein Tag ist vorbei (Schweizer Zeit), dann zeigt seine Karte im Wochenplan und in «Alle Posts» «⚠ Noch nicht veröffentlicht?».
+- Gegeben es gibt solche Posts, auch aus früheren Wochen, dann sagt die Begrüssung im Wochenplan, wie viele es sind, mit dem Link «In «Alle Posts» nachführen».
+- Posts von heute, veröffentlichte Posts und Ideen werden nie markiert; nach «Veröffentlicht» verschwindet die Markierung.
+
+**Nachweis:** `istVergessen` in [config.js](../src/lib/config.js), [WochenPost](../src/lib/components/WochenPost.svelte), [PostCard](../src/lib/components/PostCard.svelte), [+page.server.js](../src/routes/+page.server.js) · Tests «istVergessen» in [config.test.js](../src/lib/config.test.js) · Prüfungen AP13 · Issue #6
