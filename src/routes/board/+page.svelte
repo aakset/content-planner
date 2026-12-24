@@ -41,10 +41,10 @@
 </script>
 
 <svelte:head>
-	<title>Ideen-Board · Planer</title>
+	<title>Alle Posts · Planer</title>
 </svelte:head>
 
-<h1>Ideen-Board</h1>
+<h1>Alle Posts</h1>
 
 <!-- Erfolgsmeldungen erscheinen als Toast unten (siehe +layout.svelte) -->
 {#if form?.fehler}

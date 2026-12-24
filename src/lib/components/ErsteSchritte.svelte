@@ -56,7 +56,7 @@
 				{:else}
 					<a href="/team">Lade dein Team ein</a>
 				{/if}
-				<small>{istAdmin ? 'Den Einladungscode findest du unter «Team».' : 'Den Einladungscode hat dein Team-Admin.'}</small>
+				<small>{istAdmin ? 'Den Einladungscode findest du unter «Team & Einstellungen».' : 'Den Einladungscode hat dein Team-Admin.'}</small>
 			</span>
 			{#if team}<span class="unsichtbar">(erledigt)</span>{/if}
 		</li>

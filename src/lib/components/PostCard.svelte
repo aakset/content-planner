@@ -18,6 +18,11 @@
 
 	/** @param {DragEvent} event */
 	function start(event) {
+		// Die ganze Karte als Vorschau am Mauszeiger, nicht der Link darin (Evaluation I-4)
+		const karte = /** @type {HTMLElement} */ (event.currentTarget);
+		const rahmen = karte.getBoundingClientRect();
+		event.dataTransfer?.setDragImage(karte, event.clientX - rahmen.left, event.clientY - rahmen.top);
+		if (event.dataTransfer) event.dataTransfer.effectAllowed = 'move';
 		event.dataTransfer?.setData('text/plain', post.id);
 		gezogen = true;
 		ziehen?.(post);
@@ -45,7 +50,8 @@
 	ondragend={ende}
 >
 	<!-- Link und Knopf getrennt: ein Knopf darf nicht in einem Link stehen -->
-	<a class="link" href="/posts/{post.id}">
+	<!-- draggable="false": sonst zieht der Browser den Link statt der Karte -->
+	<a class="link" href="/posts/{post.id}" draggable="false">
 		<div class="inhalt">
 			<span class="plattform">{plattform?.name ?? ''}</span>
 			<span class="titel">{post.titel}</span>

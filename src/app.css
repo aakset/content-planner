@@ -33,7 +33,7 @@
 :root {
 	/* Farben (aus dem Mockup bzw. der Figma-Datei) */
 	--c-dunkel: #1b2332; /* Seitenleiste, Toast, aktiver Status */
-	--c-dunkel-aktiv: #7f8592; /* Team-Box und aktiver Menüpunkt */
+	--c-dunkel-aktiv: #7f8592; /* aktiver Menüpunkt */
 	--c-gelb: #fff0b1; /* Ideen, «+ Idee notieren» */
 	--c-instagram: #e26f8f;
 	--c-tiktok: #54ab8f;

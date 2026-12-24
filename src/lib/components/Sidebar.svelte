@@ -8,9 +8,10 @@
 	const team = $derived(page.data.team);
 
 	const links = [
-		{ href: '/', text: 'Dashboard' },
-		{ href: '/board', text: 'Ideen-Board' },
-		{ href: '/team', text: 'Team' }
+		// Namen nach dem Inhalt (Evaluation I-1, I-2)
+		{ href: '/', text: 'Wochenplan' },
+		{ href: '/board', text: 'Alle Posts' },
+		{ href: '/team', text: 'Team & Einstellungen' }
 	];
 
 	/**
@@ -77,8 +78,9 @@
 		display: flex;
 		flex-direction: column;
 		padding: 0.6rem 0.8rem;
-		border-radius: var(--radius);
-		background: var(--c-dunkel-aktiv);
+		/* Nur Text, kein Kasten: sah sonst aus wie ein aktiver Menüpunkt (Evaluation I-3) */
+		padding: 0 0 0.8rem;
+		border-bottom: 1px solid var(--c-rand);
 	}
 
 	nav {
@@ -100,6 +102,7 @@
 
 	nav a.aktiv {
 		background: var(--c-dunkel-aktiv);
+		box-shadow: inset 4px 0 0 var(--c-gelb);
 		color: var(--c-weiss);
 	}
 

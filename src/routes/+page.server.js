@@ -28,7 +28,7 @@ export async function load({ url, locals }) {
 		posts = await allePosts(team.id);
 	} catch (err) {
 		console.error('Dashboard laden fehlgeschlagen:', err);
-		error(503, 'Das Dashboard konnte nicht geladen werden. Versuch es später nochmals.');
+		error(503, 'Der Wochenplan konnte nicht geladen werden. Versuch es später nochmals.');
 	}
 
 	const heute = heuteText();

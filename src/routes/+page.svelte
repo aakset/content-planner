@@ -40,7 +40,7 @@
 </script>
 
 <svelte:head>
-	<title>Dashboard · Planer</title>
+	<title>Wochenplan · Planer</title>
 </svelte:head>
 
 <header class="begruessung">
@@ -108,7 +108,7 @@
 			{#if z.ideen > 1}
 				<a class="knopf knopf-hell alle" href="/board">Alle {z.ideen} Ideen ansehen</a>
 			{:else if z.ideen === 1}
-				<a class="knopf knopf-hell alle" href="/board">Zum Ideen-Board</a>
+				<a class="knopf knopf-hell alle" href="/board">Alle Posts ansehen</a>
 			{/if}
 		</aside>
 	{/if}

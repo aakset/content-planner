@@ -25,7 +25,7 @@
 </script>
 
 <svelte:head>
-	<title>Team · Planer</title>
+	<title>Team & Einstellungen · Planer</title>
 </svelte:head>
 
 <h1>{data.team?.name}</h1>

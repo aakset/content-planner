@@ -20,7 +20,7 @@ const EINFACH = {
 	gespeichert: 'Post gespeichert.',
 	geloescht: 'Post gelöscht.',
 	'zurueck-idee': 'Rückgängig gemacht: Die Idee ist wieder in der Ablage.',
-	'team-erstellt': 'Team erstellt. Den Einladungscode findest du unter «Team».',
+	'team-erstellt': 'Team erstellt. Den Einladungscode findest du unter «Team & Einstellungen».',
 	abgemeldet: 'Du bist abgemeldet.',
 	'kategorie-hinzugefuegt': 'Kategorie hinzugefügt.',
 	'kategorie-entfernt': 'Kategorie entfernt.'
