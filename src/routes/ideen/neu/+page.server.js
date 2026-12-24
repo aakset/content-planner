@@ -12,23 +12,23 @@ export const actions = {
 		const formData = await request.formData();
 		const werte = leseFormular(formData);
 
-		// Kategorie: gewählt oder neu eingetippt («+ Neue Kategorie»)
+		// Kategorien: angekreuzt und/oder neu eingetippt («+ Neue Kategorie»)
 		const namen = kategorieNamen(team);
 		const kat = kategorieAusFormular(formData, namen);
-		werte.kategorie = kat.kategorie;
+		werte.kategorien = kat.kategorien;
 
 		// Serverseitige Prüfung: bei Fehlern Formular mit den eingegebenen Werten wieder anzeigen
-		const fehler = pruefeIdee(werte, kat.neu ? [...namen, kat.kategorie] : namen);
-		if (kat.fehler) fehler.kategorie = kat.fehler;
+		const fehler = pruefeIdee(werte, kat.neu ? [...namen, kat.neu] : namen);
+		if (kat.fehler) fehler.kategorien = kat.fehler;
 		if (Object.keys(fehler).length > 0) {
 			return fail(400, { werte, neueKategorie: kat.eingetippt, fehler });
 		}
 
 		try {
-			if (kat.neu) await kategorieHinzufuegen(team, kat.kategorie);
+			if (kat.neu) await kategorieHinzufuegen(team, kat.neu);
 			await ideeErstellen({
 				titel: werte.titel,
-				kategorie: werte.kategorie,
+				kategorien: werte.kategorien,
 				notiz: werte.notiz,
 				erstelltVon: konto.id,
 				teamId: team.id

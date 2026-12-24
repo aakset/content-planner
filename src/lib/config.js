@@ -76,6 +76,9 @@ export const FARBE_UNBEKANNT = '#9EA2A9';
 /** Höchstlänge eines Kategorienamens */
 export const KATEGORIE_MAX = 30;
 
+/** Höchstens so viele Kategorien pro Idee bzw. Post (Wunsch aus der Evaluation, I-5). */
+export const KATEGORIEN_PRO_POST = 3;
+
 /**
  * Alle Kategorien eines Teams: zuerst die Standard-Kategorien, dann die eigenen.
  * @param {{ name: string, farbe: string }[] | undefined} eigene

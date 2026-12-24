@@ -11,7 +11,7 @@ function post(felder) {
 	return {
 		id: 'p1',
 		titel: 'Chlausturnier',
-		kategorie: 'Event',
+		kategorien: ['Event'],
 		notiz: '',
 		status: 'geplant',
 		datum: '2026-12-04',

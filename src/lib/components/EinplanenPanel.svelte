@@ -2,7 +2,7 @@
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
 	import ChipAuswahl from '#lib/components/ChipAuswahl.svelte';
-	import KategorieEtikett from '#lib/components/KategorieEtikett.svelte';
+	import KategorieEtiketten from '#lib/components/KategorieEtiketten.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
 	import { findePerson, PLATTFORMEN, STATUS_EINPLANEN } from '#lib/config.js';
 	import { erstelltText } from '#lib/datum.js';
@@ -27,7 +27,7 @@
 <section class="panel" id="einplanen" aria-labelledby="einplanen-titel">
 	<div class="idee">
 		<h2 id="einplanen-titel">{idee.titel}</h2>
-		<p class="meta"><KategorieEtikett name={idee.kategorie} /> von {von}, {erstelltText(idee.erstelltAm)}</p>
+		<div class="meta"><KategorieEtiketten namen={idee.kategorien} /> <span>von {von}, {erstelltText(idee.erstelltAm)}</span></div>
 	</div>
 
 	<!-- Die Adresse behält Idee und Woche, damit das Panel bei Fehlern offen bleibt -->
@@ -141,6 +141,10 @@
 	}
 
 	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.4rem;
 		margin: 0;
 		font-size: 0.85rem;
 		color: var(--c-text-grau);

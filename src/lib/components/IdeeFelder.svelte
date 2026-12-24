@@ -5,7 +5,7 @@
 	 * Felder einer neuen Idee (Titel, Kategorie, Notiz); gleich auf der Seite «Idee notieren»
 	 * und im Fenster, das «+ Idee notieren» öffnet.
 	 * @type {{
-	 *   werte?: { titel?: string, kategorie?: string, notiz?: string },
+	 *   werte?: { titel?: string, kategorien?: string[], notiz?: string },
 	 *   fehler?: Record<string, string | undefined>,
 	 *   neueKategorie?: string,
 	 *   id?: string
@@ -30,7 +30,7 @@
 </div>
 
 <div class="feld">
-	<KategorieAuswahl gewaehlt={werte.kategorie ?? ''} neu={neueKategorie} fehler={fehler.kategorie} id="{id}-kategorie" />
+	<KategorieAuswahl gewaehlt={werte.kategorien ?? []} neu={neueKategorie} fehler={fehler.kategorien} id="{id}-kategorie" />
 </div>
 
 <div class="feld">

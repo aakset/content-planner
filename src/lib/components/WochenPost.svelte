@@ -2,7 +2,7 @@
 	import { page } from '$app/state';
 	import { ohneMeldung } from '#lib/adresse.js';
 	import Avatar from '#lib/components/Avatar.svelte';
-	import KategorieEtikett from '#lib/components/KategorieEtikett.svelte';
+	import KategorieEtiketten from '#lib/components/KategorieEtiketten.svelte';
 	import { findePerson, PLATTFORMEN, STATUS } from '#lib/config.js';
 
 	/**
@@ -31,7 +31,7 @@
 		{/if}
 	</div>
 	<span class="titel">{post.titel}</span>
-	<KategorieEtikett name={post.kategorie} />
+	<KategorieEtiketten namen={post.kategorien} kompakt />
 	<span class="status status-{post.status}">{status?.name ?? ''}</span>
 </a>
 

@@ -1,11 +1,11 @@
 // Serverseitige Prüfung der Formulare «Idee notieren» und «Post einplanen/bearbeiten».
-import { KATEGORIE_MAX, PLATTFORMEN, STATUS } from '#lib/config.js';
+import { KATEGORIE_MAX, KATEGORIEN_PRO_POST, PLATTFORMEN, STATUS } from '#lib/config.js';
 
 /**
- * Alle Felder eines Posts, wie sie aus dem Formular kommen (immer Text).
+ * Alle Felder eines Posts, wie sie aus dem Formular kommen (Text, Kategorien als Liste).
  * @typedef {object} PostWerte
  * @property {string} titel
- * @property {string} kategorie
+ * @property {string[]} kategorien  1 bis 3 Namen (seit AP13)
  * @property {string} notiz
  * @property {string} status
  * @property {string} datum     JJJJ-MM-TT oder leer
@@ -29,7 +29,7 @@ export function leseFormular(formData) {
 	const text = (name) => String(formData.get(name) ?? '').trim();
 	return {
 		titel: text('titel'),
-		kategorie: text('kategorie'),
+		kategorien: kategorienAusFeld(formData),
 		notiz: text('notiz'),
 		status: text('status'),
 		datum: text('datum'),
@@ -40,7 +40,17 @@ export function leseFormular(formData) {
 }
 
 /**
- * Prüft Titel, Kategorie und Notiz (gilt für Ideen und Posts).
+ * Die angekreuzten Kategorien (Feld «kategorie», mehrfach), ohne leere und doppelte.
+ * @param {FormData} formData
+ * @returns {string[]}
+ */
+function kategorienAusFeld(formData) {
+	const namen = formData.getAll('kategorie').map((wert) => String(wert).trim());
+	return [...new Set(namen.filter((name) => name !== ''))];
+}
+
+/**
+ * Prüft Titel, Kategorien und Notiz (gilt für Ideen und Posts).
  * @param {PostWerte} werte
  * @param {string[]} kategorien  Namen der Kategorien, die gewählt werden dürfen (die des Teams)
  * @returns {Fehler}
@@ -53,8 +63,12 @@ export function pruefeIdee(werte, kategorien) {
 	} else if (werte.titel.length > 100) {
 		fehler.titel = 'Der Titel darf höchstens 100 Zeichen lang sein.';
 	}
-	if (!kategorien.includes(werte.kategorie)) {
-		fehler.kategorie = 'Wähle eine Kategorie.';
+	if (werte.kategorien.length === 0) {
+		fehler.kategorien = 'Wähle mindestens eine Kategorie.';
+	} else if (werte.kategorien.length > KATEGORIEN_PRO_POST) {
+		fehler.kategorien = `Wähle höchstens ${KATEGORIEN_PRO_POST} Kategorien.`;
+	} else if (!werte.kategorien.every((name) => kategorien.includes(name))) {
+		fehler.kategorien = 'Wähle Kategorien aus der Liste.';
 	}
 	if (werte.notiz.length > 500) {
 		fehler.notiz = 'Die Notiz darf höchstens 500 Zeichen lang sein.';
@@ -131,23 +145,26 @@ export function pruefeKonto({ name, email, passwort }) {
 }
 
 /**
- * Kategorie aus einem Formular: die gewählte oder eine neu eingetippte («+ Neue Kategorie»).
- * Gibt es die eingetippte schon (gross/klein egal), wird die bestehende verwendet.
+ * Kategorien aus einem Formular: die angekreuzten und eine neu eingetippte («+ Neue Kategorie»).
+ * Die eingetippte kommt dazu; gibt es sie schon (gross/klein egal), wird die bestehende verwendet.
  * @param {FormData} formData
  * @param {string[]} vorhandene  Namen der Kategorien des Teams
- * @returns {{ kategorie: string, eingetippt: string, neu: boolean, fehler: string }}
- *   `neu`: muss beim Speichern im Team angelegt werden; `fehler`: Meldung zum eingetippten Namen
+ * @returns {{ kategorien: string[], eingetippt: string, neu: string, fehler: string }}
+ *   `neu`: Name, der beim Speichern im Team angelegt werden muss (sonst leer);
+ *   `fehler`: Meldung zum eingetippten Namen
  */
 export function kategorieAusFormular(formData, vorhandene) {
-	const gewaehlt = String(formData.get('kategorie') ?? '').trim();
+	const gewaehlt = kategorienAusFeld(formData);
 	const eingetippt = String(formData.get('neueKategorie') ?? '').trim();
-	if (eingetippt === '') return { kategorie: gewaehlt, eingetippt, neu: false, fehler: '' };
+	if (eingetippt === '') return { kategorien: gewaehlt, eingetippt, neu: '', fehler: '' };
 
+	/** @param {string} name */
+	const dazu = (name) => (gewaehlt.includes(name) ? gewaehlt : [...gewaehlt, name]);
 	const bestehend = vorhandene.find((k) => k.toLowerCase() === eingetippt.toLowerCase());
-	if (bestehend) return { kategorie: bestehend, eingetippt: '', neu: false, fehler: '' };
+	if (bestehend) return { kategorien: dazu(bestehend), eingetippt: '', neu: '', fehler: '' };
 
 	const fehler = pruefeKategorieName(eingetippt, vorhandene);
-	return { kategorie: eingetippt, eingetippt, neu: fehler === '', fehler };
+	return { kategorien: dazu(eingetippt), eingetippt, neu: fehler === '' ? eingetippt : '', fehler };
 }
 
 /**

@@ -1,6 +1,6 @@
 <script>
 	import { page } from '$app/state';
-	import KategorieEtikett from '#lib/components/KategorieEtikett.svelte';
+	import KategorieEtiketten from '#lib/components/KategorieEtiketten.svelte';
 	import { findePerson } from '#lib/config.js';
 	import { erstelltText } from '#lib/datum.js';
 
@@ -20,7 +20,7 @@
 </script>
 
 <article class="karte">
-	<KategorieEtikett name={post.kategorie} />
+	<KategorieEtiketten namen={post.kategorien} />
 	<h3>{post.titel}</h3>
 	<p class="meta">von {von}, {erstelltText(post.erstelltAm)}</p>
 	<a class="einplanen" href={einplanenLink}>Einplanen</a>

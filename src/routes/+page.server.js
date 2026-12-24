@@ -108,8 +108,8 @@ export const actions = {
 		}
 
 		// Kategorie und Notiz stehen nicht im Panel: die gespeicherten Werte der Idee behalten
-		const werte = { ...eingabe, kategorie: idee.kategorie, notiz: idee.notiz };
-		const fehler = pruefePost(werte, personen, [...kategorieNamen(team), idee.kategorie]);
+		const werte = { ...eingabe, kategorien: idee.kategorien, notiz: idee.notiz };
+		const fehler = pruefePost(werte, personen, [...kategorieNamen(team), ...idee.kategorien]);
 		// Im Panel sind nur «In Arbeit» und «Geplant» wählbar
 		if (!STATUS_EINPLANEN.some((s) => s.id === werte.status)) {
 			fehler.status = 'Wähle einen Status.';

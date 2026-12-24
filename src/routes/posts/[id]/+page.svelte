@@ -111,7 +111,7 @@
 		</div>
 
 		<div class="feld">
-			<KategorieAuswahl gewaehlt={werte.kategorie} neu={String((form && 'neueKategorie' in form && form.neueKategorie) || '')} fehler={fehler.kategorie} />
+			<KategorieAuswahl gewaehlt={werte.kategorien} neu={String((form && 'neueKategorie' in form && form.neueKategorie) || '')} fehler={fehler.kategorien} />
 		</div>
 
 		<div class="feld">

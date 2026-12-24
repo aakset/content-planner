@@ -5,7 +5,7 @@ import { kategorieAusFormular, leseFormular, pruefeIdee, pruefeKategorieName, pr
 /** Ein gültiger eingeplanter Post; einzelne Felder werden pro Test überschrieben. */
 const gueltig = {
 	titel: 'Chlausturnier: Anmeldung offen',
-	kategorie: 'Event & Termin',
+	kategorien: ['Event & Termin'],
 	notiz: '',
 	status: 'geplant',
 	datum: '2026-12-04',
@@ -25,7 +25,7 @@ describe('leseFormular', () => {
 		formData.set('kategorie', 'Fun');
 		expect(leseFormular(formData)).toEqual({
 			titel: 'Neue Idee',
-			kategorie: 'Fun',
+			kategorien: ['Fun'],
 			notiz: '',
 			status: '',
 			datum: '',
@@ -36,16 +36,31 @@ describe('leseFormular', () => {
 	});
 });
 
+describe('leseFormular: mehrere Kategorien', () => {
+	test('liest alle angekreuzten Kategorien, ohne leere und doppelte', () => {
+		const formData = new FormData();
+		for (const name of ['Rückblick', ' Event & Termin ', '', 'Rückblick']) formData.append('kategorie', name);
+		expect(leseFormular(formData).kategorien).toEqual(['Rückblick', 'Event & Termin']);
+	});
+});
+
 describe('pruefeIdee', () => {
 	test('gültige Idee: keine Fehler', () => {
 		expect(pruefeIdee({ ...gueltig, status: 'idee' }, kategorien)).toEqual({});
 	});
 	test('leerer Titel, unbekannte Kategorie, zu lange Notiz', () => {
-		expect(pruefeIdee({ ...gueltig, titel: '', kategorie: 'Sonstiges', notiz: 'x'.repeat(501) }, kategorien)).toEqual({
+		expect(pruefeIdee({ ...gueltig, titel: '', kategorien: ['Sonstiges'], notiz: 'x'.repeat(501) }, kategorien)).toEqual({
 			titel: 'Gib einen Titel ein.',
-			kategorie: 'Wähle eine Kategorie.',
+			kategorien: 'Wähle Kategorien aus der Liste.',
 			notiz: 'Die Notiz darf höchstens 500 Zeichen lang sein.'
 		});
+	});
+	test('Kategorien: mindestens 1, höchstens 3', () => {
+		expect(pruefeIdee({ ...gueltig, kategorien: [] }, kategorien).kategorien).toBe('Wähle mindestens eine Kategorie.');
+		expect(pruefeIdee({ ...gueltig, kategorien: ['Event & Termin', 'Rückblick', 'Vereinsreise'] }, kategorien)).toEqual({});
+		expect(pruefeIdee({ ...gueltig, kategorien: [...kategorien, 'Fun'] }, [...kategorien, 'Fun']).kategorien).toBe(
+			'Wähle höchstens 3 Kategorien.'
+		);
 	});
 	test('Grenzen: 100 Zeichen Titel und 500 Zeichen Notiz sind erlaubt', () => {
 		expect(pruefeIdee({ ...gueltig, titel: 'x'.repeat(100), notiz: 'x'.repeat(500) }, kategorien)).toEqual({});
@@ -130,38 +145,39 @@ describe('pruefeKategorieName', () => {
 
 describe('kategorieAusFormular', () => {
 	/** @param {Record<string, string>} felder */
+	/** @param {Record<string, string | string[]>} felder */
 	const formular = (felder) => {
 		const formData = new FormData();
-		for (const [k, v] of Object.entries(felder)) formData.set(k, v);
+		for (const [k, v] of Object.entries(felder)) for (const wert of [v].flat()) formData.append(k, wert);
 		return formData;
 	};
-	test('ohne neue Kategorie: die gewählte', () => {
-		expect(kategorieAusFormular(formular({ kategorie: 'Rückblick' }), kategorien)).toEqual({
-			kategorie: 'Rückblick',
+	test('ohne neue Kategorie: die angekreuzten', () => {
+		expect(kategorieAusFormular(formular({ kategorie: ['Rückblick', 'Event & Termin'] }), kategorien)).toEqual({
+			kategorien: ['Rückblick', 'Event & Termin'],
 			eingetippt: '',
-			neu: false,
+			neu: '',
 			fehler: ''
 		});
 	});
-	test('neu eingetippt hat Vorrang und wird angelegt', () => {
+	test('neu eingetippt kommt dazu und wird angelegt', () => {
 		expect(kategorieAusFormular(formular({ kategorie: 'Rückblick', neueKategorie: ' Trainingslager ' }), kategorien)).toEqual({
-			kategorie: 'Trainingslager',
+			kategorien: ['Rückblick', 'Trainingslager'],
 			eingetippt: 'Trainingslager',
-			neu: true,
+			neu: 'Trainingslager',
 			fehler: ''
 		});
 	});
-	test('eingetippt, aber schon vorhanden: die bestehende wird verwendet', () => {
-		expect(kategorieAusFormular(formular({ neueKategorie: 'vereinsreise' }), kategorien)).toEqual({
-			kategorie: 'Vereinsreise',
+	test('eingetippt, aber schon vorhanden: die bestehende wird verwendet (nicht doppelt)', () => {
+		expect(kategorieAusFormular(formular({ kategorie: 'Vereinsreise', neueKategorie: 'vereinsreise' }), kategorien)).toEqual({
+			kategorien: ['Vereinsreise'],
 			eingetippt: '',
-			neu: false,
+			neu: '',
 			fehler: ''
 		});
 	});
 	test('zu langer Name: Fehler, nichts anlegen', () => {
 		const ergebnis = kategorieAusFormular(formular({ neueKategorie: 'x'.repeat(31) }), kategorien);
-		expect(ergebnis.neu).toBe(false);
+		expect(ergebnis.neu).toBe('');
 		expect(ergebnis.fehler).toBe('Der Name darf höchstens 30 Zeichen lang sein.');
 	});
 });

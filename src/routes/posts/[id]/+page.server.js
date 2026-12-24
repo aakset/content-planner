@@ -35,7 +35,7 @@ export const actions = {
 		const werte = leseFormular(formData);
 		const namen = kategorieNamen(team);
 		const kat = kategorieAusFormular(formData, namen);
-		werte.kategorie = kat.kategorie;
+		werte.kategorien = kat.kategorien;
 
 		// Serverseitige Prüfung: bei Fehlern Formular mit den eingegebenen Werten wieder anzeigen
 		let personen;
@@ -49,17 +49,17 @@ export const actions = {
 			const fehler = { allgemein: 'Der Post konnte nicht gespeichert werden. Versuch es nochmals.' };
 			return fail(500, { werte, fehler });
 		}
-		// Erlaubt: Kategorien des Teams, eine neue und die bisherige des Posts (auch wenn sie entfernt wurde)
-		const erlaubt = [...namen, ...(kat.neu ? [kat.kategorie] : []), gespeichert?.kategorie ?? ''];
+		// Erlaubt: Kategorien des Teams, eine neue und die bisherigen des Posts (auch wenn sie entfernt wurden)
+		const erlaubt = [...namen, ...(kat.neu ? [kat.neu] : []), ...(gespeichert?.kategorien ?? [])];
 		const fehler = pruefePost(werte, personen, erlaubt);
-		if (kat.fehler) fehler.kategorie = kat.fehler;
+		if (kat.fehler) fehler.kategorien = kat.fehler;
 		if (Object.keys(fehler).length > 0) {
 			return fail(400, { werte, neueKategorie: kat.eingetippt, fehler });
 		}
 
 		let gefunden;
 		try {
-			if (kat.neu) await kategorieHinzufuegen(team, kat.kategorie);
+			if (kat.neu) await kategorieHinzufuegen(team, kat.neu);
 			gefunden = await postSpeichern(params.id, team.id, werte);
 		} catch (err) {
 			console.error('Post speichern fehlgeschlagen:', err);
@@ -80,7 +80,7 @@ export const actions = {
 		const werte = leseFormular(formData);
 		const namen = kategorieNamen(team);
 		const kat = kategorieAusFormular(formData, namen);
-		werte.kategorie = kat.kategorie;
+		werte.kategorien = kat.kategorien;
 
 		// Die nächste Stufe richtet sich nach dem gespeicherten Status (davon hängt die Beschriftung ab)
 		let post;
@@ -106,15 +106,15 @@ export const actions = {
 
 		// Prüfen mit dem neuen Status. Bei Fehlern bleibt im Formular der bisherige Status gewählt.
 		const neu = { ...werte, status: naechster.id };
-		const erlaubt = [...namen, ...(kat.neu ? [kat.kategorie] : []), post.kategorie];
+		const erlaubt = [...namen, ...(kat.neu ? [kat.neu] : []), ...post.kategorien];
 		const fehler = pruefePost(neu, personen, erlaubt);
-		if (kat.fehler) fehler.kategorie = kat.fehler;
+		if (kat.fehler) fehler.kategorien = kat.fehler;
 		if (Object.keys(fehler).length > 0) {
 			return fail(400, { werte, neueKategorie: kat.eingetippt, fehler });
 		}
 
 		try {
-			if (kat.neu) await kategorieHinzufuegen(team, kat.kategorie);
+			if (kat.neu) await kategorieHinzufuegen(team, kat.neu);
 			await postSpeichern(params.id, team.id, neu);
 		} catch (err) {
 			console.error('Post speichern fehlgeschlagen:', err);

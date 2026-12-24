@@ -53,7 +53,7 @@ export const actions = {
 		}
 
 		// Sicherheitshalber: ab «In Arbeit» müssen Datum, Uhrzeit, Person und Plattform stimmen
-		const fehler = pruefePost({ ...post, status: naechster.id }, personen, [post.kategorie]);
+		const fehler = pruefePost({ ...post, status: naechster.id }, personen, post.kategorien);
 		if (Object.keys(fehler).length > 0) {
 			return fail(400, { fehler: STATUS_FEHLER });
 		}
@@ -94,7 +94,7 @@ export const actions = {
 			redirect(303, '/board'); // in dieselbe Spalte gezogen: nichts zu tun
 		}
 
-		const fehler = pruefePost({ ...post, status: ziel }, personen, [post.kategorie]);
+		const fehler = pruefePost({ ...post, status: ziel }, personen, post.kategorien);
 		if (Object.keys(fehler).length > 0) {
 			return fail(400, { fehler: STATUS_FEHLER });
 		}

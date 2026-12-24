@@ -1,32 +1,43 @@
 <script>
 	import { page } from '$app/state';
-	import { KATEGORIE_MAX } from '#lib/config.js';
+	import { FARBE_UNBEKANNT, KATEGORIE_MAX, KATEGORIEN_PRO_POST } from '#lib/config.js';
 
 	/**
-	 * Auswahl der Kategorie als farbige Chips (Radio-Buttons) und «+ Neue Kategorie».
-	 * Eine neu eingetippte Kategorie hat Vorrang; der Server legt sie beim Speichern im Team an.
+	 * Auswahl von 1 bis 3 Kategorien als farbige Chips (Checkboxen) und «+ Neue Kategorie».
+	 * Eine neu eingetippte Kategorie kommt dazu; der Server legt sie beim Speichern im Team an.
+	 * Sind 3 angekreuzt, lassen sich die übrigen nicht mehr wählen (der Server prüft es auch).
 	 * `<details>` klappt das Eingabefeld auch ohne JavaScript auf.
 	 * `id`: Vorsilbe für die IDs, falls das Formular zweimal auf der Seite steht (Seite und Fenster).
-	 * @type {{ gewaehlt: string, neu?: string, fehler?: string, id?: string }}
+	 * @type {{ gewaehlt: string[], neu?: string, fehler?: string, id?: string }}
 	 */
 	let { gewaehlt, neu = '', fehler, id = 'kategorie' } = $props();
 
+	// Was gerade angekreuzt ist: startet mit den gespeicherten bzw. eingegebenen Kategorien
+	// und folgt ihnen, wenn das Formular neu kommt (z. B. nach einem Fehler)
+	let angekreuzt = $derived([...gewaehlt]);
+	const voll = $derived(angekreuzt.length >= KATEGORIEN_PRO_POST);
+
 	/** @type {import('#lib/config.js').Kategorie[]} */
 	const kategorien = $derived(page.data.kategorien ?? []);
-	// Eine Kategorie, die es im Team nicht mehr gibt, bleibt für diesen Post wählbar
-	const liste = $derived(
-		gewaehlt && !kategorien.some((k) => k.name === gewaehlt)
-			? [...kategorien, { name: gewaehlt, farbe: '#9EA2A9' }]
-			: kategorien
-	);
+	// Kategorien, die es im Team nicht mehr gibt, bleiben für diesen Post wählbar
+	const liste = $derived([
+		...kategorien,
+		...gewaehlt.filter((name) => !kategorien.some((k) => k.name === name)).map((name) => ({ name, farbe: FARBE_UNBEKANNT }))
+	]);
 </script>
 
-<fieldset class:ungueltig={fehler} aria-describedby={fehler ? `${id}-fehler` : undefined}>
-	<legend>Kategorie</legend>
+<fieldset class:ungueltig={fehler} aria-describedby={fehler ? `${id}-fehler` : `${id}-hinweis`}>
+	<legend>Kategorien <span class="anzahl" id="{id}-hinweis">({angekreuzt.length} von höchstens {KATEGORIEN_PRO_POST})</span></legend>
 	<div class="chips">
 		{#each liste as kategorie (kategorie.name)}
-			<label class="chip">
-				<input type="radio" name="kategorie" value={kategorie.name} checked={gewaehlt === kategorie.name} />
+			<label class="chip" class:gesperrt={voll && !angekreuzt.includes(kategorie.name)}>
+				<input
+					type="checkbox"
+					name="kategorie"
+					value={kategorie.name}
+					bind:group={angekreuzt}
+					disabled={voll && !angekreuzt.includes(kategorie.name)}
+				/>
 				<span><i class="punkt" style:background={kategorie.farbe}></i>{kategorie.name}</span>
 			</label>
 		{/each}
@@ -64,6 +75,17 @@
 		font-size: 0.9rem;
 	}
 
+	.anzahl {
+		color: var(--c-text-grau);
+		font-size: 0.8rem;
+	}
+
+	/* Schon 3 gewählt: übrige Chips blass */
+	.gesperrt {
+		cursor: not-allowed;
+		opacity: 0.45;
+	}
+
 	.chips {
 		display: flex;
 		flex-wrap: wrap;
@@ -95,7 +117,7 @@
 		transition: border-color 0.15s, background 0.15s;
 	}
 
-	.chip:hover span {
+	.chip:not(.gesperrt):hover span {
 		border-color: var(--c-text);
 	}
 

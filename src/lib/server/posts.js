@@ -7,7 +7,7 @@ import { posts } from './db.js';
  * @typedef {object} Post
  * @property {string} id
  * @property {string} titel
- * @property {string} kategorie
+ * @property {string[]} kategorien  1 bis 3 Namen
  * @property {string} notiz
  * @property {string} status  idee | in_arbeit | geplant | veroeffentlicht
  * @property {string} datum  JJJJ-MM-TT oder leer
@@ -27,7 +27,8 @@ function zuPost(doc) {
 	return {
 		id: doc._id.toString(),
 		titel: doc.titel,
-		kategorie: doc.kategorie,
+		// Posts von vor AP13 haben nur eine Kategorie (Feld `kategorie`)
+		kategorien: doc.kategorien ?? (doc.kategorie ? [doc.kategorie] : []),
 		notiz: doc.notiz ?? '',
 		status: doc.status,
 		datum: doc.datum ?? '',
@@ -76,13 +77,13 @@ export async function postLaden(id, teamId) {
 
 /**
  * Speichert eine neue Idee (Status «idee», noch ohne Datum).
- * @param {{ titel: string, kategorie: string, notiz: string, erstelltVon: string, teamId: string }} idee
+ * @param {{ titel: string, kategorien: string[], notiz: string, erstelltVon: string, teamId: string }} idee
  * @returns {Promise<string>} die ID der neuen Idee
  */
 export async function ideeErstellen(idee) {
 	const ergebnis = await posts().insertOne({
 		titel: idee.titel,
-		kategorie: idee.kategorie,
+		kategorien: idee.kategorien,
 		notiz: idee.notiz,
 		status: 'idee',
 		erstelltVon: idee.erstelltVon,
@@ -107,14 +108,15 @@ export async function postSpeichern(id, teamId, werte) {
 		{
 			$set: {
 				titel: werte.titel,
-				kategorie: werte.kategorie,
+				kategorien: werte.kategorien,
 				notiz: werte.notiz,
 				status: werte.status,
 				datum: werte.datum,
 				uhrzeit: werte.uhrzeit,
 				zustaendig: werte.zustaendig,
 				plattform: werte.plattform
-			}
+			},
+			$unset: { kategorie: '' } // altes Feld (eine Kategorie) aufräumen
 		}
 	);
 	return ergebnis.matchedCount === 1;
