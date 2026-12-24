@@ -43,8 +43,10 @@ Die Anforderungen sind als **User Stories** nach dem Muster «Als … möchte ic
 | US-21 | Vergessene Posts hervorheben | Could | nicht umgesetzt |
 | US-22 | Eigene Kategorien fürs Team anlegen | Should | umgesetzt (AP16) |
 | US-23 | Als neues Team wissen, was zu tun ist | Should | umgesetzt (AP17) |
+| US-24 | Bis zu 3 Kategorien pro Post wählen | Should | umgesetzt (AP13, aus der Evaluation) |
+| US-25 | Eigenes Profil mit Rolle und Bild | Could | umgesetzt (AP13, aus der Evaluation) |
 
-**Stand:** 18 umgesetzt, 1 teilweise, 4 nicht umgesetzt. Alle *Must*-Stories sind umgesetzt.
+**Stand:** 20 umgesetzt, 1 teilweise, 4 nicht umgesetzt. Alle *Must*-Stories sind umgesetzt.
 
 ---
 
@@ -100,6 +102,17 @@ Die Anforderungen sind als **User Stories** nach dem Muster «Als … möchte ic
 
 Nicht umgesetzt, weil es E-Mail-Versand bräuchte; siehe README Kap. 2 «Abgrenzung».
 
+### US-25 Eigenes Profil mit Rolle und Bild · Could · umgesetzt
+**Als** Mitglied **möchte ich** meinen Namen, meine Farbe, meine Rolle im Team und ein Profilbild festlegen, **damit** alle auf einen Blick sehen, wer einen Post übernimmt und wofür ich zuständig bin. _(Wunsch beider Testpersonen, Evaluation I-6)_
+
+- Gegeben ich bin unter «Team & Einstellungen», wenn ich Name, Farbe und «Rolle im Team» ändere und «Profil speichern» klicke, dann erscheint «Profil gespeichert.», und die Mitgliederliste zeigt die Rolle unter meinem Namen.
+- Wenn der Name leer oder länger als 60 Zeichen ist, die Rolle länger als 40 Zeichen ist oder die Farbe nicht aus der Liste stammt, dann erscheint die Meldung beim Feld.
+- Gegeben ich wähle ein Foto, dann wird es im Browser quadratisch auf 256 × 256 Pixel verkleinert und als Vorschau gezeigt; nach «Bild hochladen» zeigen alle Avatare (Seitenleiste, Karten, Wochenplan) das Bild.
+- Der Server nimmt nur JPG, PNG und WebP bis 300 KB an und erkennt das Format am Inhalt der Datei, nicht am Namen.
+- Das Bild sehen nur Mitglieder des eigenen Teams; «Profilbild entfernen» zeigt wieder die Initialen.
+
+**Nachweis:** [team](../src/routes/team/+page.server.js) (Actions `profil`, `bild`, `bildEntfernen`), [profilbild/[id]](../src/routes/profilbild/[id]/+server.js), [konten.js](../src/lib/server/konten.js), [Avatar](../src/lib/components/Avatar.svelte) · Tests `pruefeProfil`, «bildTyp und pruefeBild» in [pruefung.test.js](../src/lib/server/pruefung.test.js) · Prüfungen AP13 · Issue #6
+
 ---
 
 ## Epic 2 – Ideen sammeln
@@ -149,6 +162,17 @@ Nicht umgesetzt, weil es E-Mail-Versand bräuchte; siehe README Kap. 2 «Abgrenz
 - Leere Bereiche (Ideen-Ablage, Board-Spalten) sagen, was hierher gehört, und bieten den passenden Knopf an; der Admin kann den Einladungscode mit einem Klick kopieren.
 
 **Nachweis:** [ErsteSchritte.svelte](../src/lib/components/ErsteSchritte.svelte), [+page.server.js](../src/routes/+page.server.js) · Prüfungen AP17 · Issue #17
+
+### US-24 Bis zu 3 Kategorien pro Post wählen · Should · umgesetzt
+**Als** Lea **möchte ich** einer Idee bis zu drei Kategorien geben (z. B. «Trend & Challenge» und «Behind the Scenes»), **damit** ein Post, der zu mehreren Themen passt, überall richtig einsortiert ist. _(Wunsch beider Testpersonen, Evaluation I-5)_
+
+- Gegeben ich notiere oder bearbeite einen Post, dann kann ich mehrere Kategorien ankreuzen; die Überschrift zeigt «Kategorien (n von höchstens 3)».
+- Wenn drei gewählt sind, dann sind die übrigen gesperrt; eine neu eingetippte Kategorie zählt mit.
+- Wenn keine oder mehr als drei Kategorien ankommen (z. B. ohne JavaScript), dann erscheint «Wähle mindestens eine Kategorie.» bzw. «Wähle höchstens 3 Kategorien.».
+- Die Karten im Board zeigen alle Etiketten, das Wochenraster das erste und «+N».
+- Posts von vorher (eine Kategorie) werden weiter angezeigt und von `npm run testdaten` auf die Liste umgestellt.
+
+**Nachweis:** [pruefung.js](../src/lib/server/pruefung.js) (`kategorienAusFeld`, `pruefeIdee`, `kategorieAusFormular`), [KategorieAuswahl](../src/lib/components/KategorieAuswahl.svelte), [KategorieEtiketten](../src/lib/components/KategorieEtiketten.svelte), [posts.js](../src/lib/server/posts.js) · Tests «mehrere Kategorien» in [pruefung.test.js](../src/lib/server/pruefung.test.js) · Prüfungen AP13 · Issue #6
 
 ---
 

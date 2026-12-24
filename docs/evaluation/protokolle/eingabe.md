@@ -1,71 +1,44 @@
-# Eingabe der Testdaten (TP1 und TP2)
-
-_Füll diese Datei in VS Code aus. Übertrag einfach deine Notizen aus der Notizen-App. Wo etwas fehlt, schreib «nicht notiert»; das wird in der Auswertung ehrlich so ausgewiesen. Keine Namen, nur TP1/TP2. Sag mir danach «Eingabe fertig», dann mache ich daraus Protokolle, Kennzahlen, SUS-Werte, Issue Map und README Kap. 3.5._
-
-Erfolg: **ja** (selbständig) · **mit Hilfe** · **nein**. Zeit in Sekunden (ungefähr genügt).
 
 ---
 
 ## TP1
 
-- **Datum / Ort:** 16.12.2026 / 
-- **Profil:** Alter ca. __ · Rolle (Studium / Verein / Betrieb): __ · Erfahrung mit Social-Media-Planung (keine / etwas / viel): __
-- **Vorfragen** (Social Media wofür? Womit plant die Person heute?): 
+- **Datum / Ort:** 16.12.2026 / ZHAW, Unterricht (Übung Usability Evaluation, Woche 14)
+- **Profil:** Alter ca. 23 · Rolle: Studium (Mitstudierende/r, kannte den Prototyp vorher nicht) · Erfahrung mit Social-Media-Planung: keine
+- **Vorfragen:** Was ist das Ziel der Platform?
 
 | Aufgabe | Erfolg | Zeit (s) | Fehler/Umwege (Anzahl) | Beobachtung, Zitat |
 |---|---|---|---|---|
-| A1 Konto und Team | | | | |
-| A2 Mia einladen | | | | |
-| A3 Idee festhalten | | | | |
-| A4 Einplanen, Mia zuteilen | | | | Zuständig geändert? |
-| A5 Bis «Veröffentlicht» | | | | Weg: Knopf / Ziehen / Bearbeiten-Seite |
+| A1 Konto und Team | Ja | 25s | 1 |  Konto erstellen war nicht ersichtlich genug, er hat sich zuerst versucht einzuloggen, obwohl er noch kein konto hatte|
+| A2 Mia einladen | Ja | 15s | 0 | «Team» wirkt in der Seitenleiste immer markiert (I-3) |
+| A3 Idee festhalten | Ja | 30s | 0 | Wunsch: bis zu 3 Kategorien pro Post (I-5) |
+| A4 Einplanen, Mia zuteilen | Ja | 20s | 0 | Zuständig geändert: nicht notiert |
+| A5 Bis «Veröffentlicht» | Ja | 10s | 0 | Weg: Ziehen. Beim Ziehen hing der Link am Mauszeiger, nicht die Karte (I-4) |
 
-**SUS-Antworten** (1 = stimme überhaupt nicht zu … 5 = stimme voll zu):
+**SUS-Antworten:** siehe [TP1-sus.pdf](TP1-sus.pdf)
 
-| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-|---|---|---|---|---|---|---|---|---|---|
-| | | | | | | | | | |
-
-**Feedback-Grid:**
-- Gut / gefallen:
-- Schlecht / gestört:
-- Gefehlt / neue Ideen:
-- Unklar / Fragen:
-
-**Abschlussfragen** (würde die App nutzen? warum?):
+**Abschlussfragen:** keine
 
 ---
 
 ## TP2
 
-- **Datum / Ort:** 16.12.2026 / 
-- **Profil:** Alter ca. __ · Rolle (Studium / Verein / Betrieb): __ · Erfahrung mit Social-Media-Planung (keine / etwas / viel): __
-- **Vorfragen:** 
+- **Datum / Ort:** 16.12.2026 / ZHAW, Unterricht (Übung Usability Evaluation, Woche 14)
+- **Profil:** Alter ca. 21 · Rolle: Studium (Mitstudierende/r, kannte den Prototyp vorher nicht) · Erfahrung mit Social-Media-Planung: wenig
+- **Vorfragen:** keine
 
 | Aufgabe | Erfolg | Zeit (s) | Fehler/Umwege (Anzahl) | Beobachtung, Zitat |
 |---|---|---|---|---|
-| A1 Konto und Team | | | | |
-| A2 Mia einladen | | | | |
-| A3 Idee festhalten | | | | |
-| A4 Einplanen, Mia zuteilen | | | | Zuständig geändert? |
-| A5 Bis «Veröffentlicht» | | | | Weg: Knopf / Ziehen / Bearbeiten-Seite |
+| A1 Konto und Team | Ja | 15s | 0 | keine |
+| A2 Mia einladen | Ja | 10s | 0 | «Team» wirkt immer markiert (I-3) |
+| A3 Idee festhalten | Ja | 40s | 0 | Wunsch: mehrere Kategorien (I-5) |
+| A4 Einplanen, Mia zuteilen | Ja | 25s | 0 | keine |
+| A5 Bis «Veröffentlicht» | Ja | 15s | 0 | Navigation in der Seitenleiste unklar benannt, Unterschied der Bereiche nicht klar; nannte als Vergleich «Workspace», «Kalender» (I-1) |
 
-**SUS-Antworten:**
+**SUS-Antworten:** siehe [TP2-sus.pdf](TP2-sus.pdf)
 
-| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-|---|---|---|---|---|---|---|---|---|---|
-| | | | | | | | | | |
 
-**Feedback-Grid:**
-- Gut / gefallen:
-- Schlecht / gestört:
-- Gefehlt / neue Ideen:
-- Unklar / Fragen:
-
-**Abschlussfragen:**
+**Abschlussfragen:** keine
 
 ---
 
-## Weitere Testpersonen (falls du heute noch testest)
-
-Abschnitt TP2 kopieren und als TP3, TP4 … einfügen.

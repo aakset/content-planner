@@ -198,10 +198,10 @@ Beschreibt die Gestaltung und Interaktion.
 
 - **Informationsarchitektur:**
   - **Ohne Anmeldung** gibt es nur **Anmelden** (`/login`) und **Konto erstellen** (`/registrieren`). Nach der Registrierung folgt **Team wählen** (`/team/beitreten`): mit Einladungscode beitreten oder ein Team erstellen. Erst danach sind die übrigen Seiten erreichbar.
-  - Eine **Seitenleiste** ist auf allen Seiten im Team sichtbar: Team-Name, Navigation «Dashboard», «Ideen-Board» und «Team», der gelbe Knopf «+ Idee notieren» und unten die angemeldete Person mit «Abmelden». Auf schmalen Bildschirmen (unter 800 px) wird sie zu einer Leiste oben.
-  - **Team** (`/team`): Mitglieder mit Rolle (Admin/Mitglied); nur der Admin sieht den Einladungscode.
-  - **Dashboard** (`/`): Einstieg. Begrüssung mit Zahlen zur aktuellen Woche, Wochenraster Montag bis Sonntag, Ideen-Ablage mit den drei neuesten Ideen. Ein Klick auf «Einplanen» (in der Ablage oder im Board) öffnet an Stelle der Ablage das Panel «Post einplanen»; die Woche bleibt sichtbar.
-  - **Ideen-Board** (`/board`): alle Posts in vier Spalten nach Status (Ideen, In Arbeit, Geplant, Veröffentlicht).
+  - Eine **Seitenleiste** ist auf allen Seiten im Team sichtbar: Team-Name (seit der Evaluation ohne eigenen Hintergrund, damit er nicht wie ein Menüpunkt aussieht), Navigation «Wochenplan», «Alle Posts» und «Team & Einstellungen» (bis zur Evaluation «Dashboard», «Ideen-Board» und «Team», umbenannt nach I-1/I-2), der gelbe Knopf «+ Idee notieren» und unten die angemeldete Person mit «Abmelden»; ein Klick auf den eigenen Namen öffnet das Profil. Auf schmalen Bildschirmen (unter 800 px) wird sie zu einer Leiste oben.
+  - **Team & Einstellungen** (`/team`): Mitglieder mit Rolle (Admin/Mitglied) und «Rolle im Team», Kategorien des Teams, eigenes Profil; nur der Admin sieht den Einladungscode.
+  - **Wochenplan** (`/`, im Code «Dashboard»): Einstieg. Begrüssung mit Zahlen zur aktuellen Woche, Wochenraster Montag bis Sonntag, Ideen-Ablage mit den drei neuesten Ideen. Ein Klick auf «Einplanen» (in der Ablage oder im Board) öffnet an Stelle der Ablage das Panel «Post einplanen»; die Woche bleibt sichtbar.
+  - **Alle Posts** (`/board`, im Code «Board»): alle Posts in vier Spalten nach Status (Ideen, In Arbeit, Geplant, Veröffentlicht).
   - **Idee notieren**: «+ Idee notieren» öffnet von jeder Seite aus ein Fenster über der aktuellen Seite; nach dem Speichern bleibt man dort. Ohne JavaScript gibt es dieselben Felder auf der Seite `/ideen/neu`.
   - **Erste Schritte:** Ein neues Team sieht im Dashboard drei Schritte (Idee notieren, einplanen, Team einladen), die sich selbst abhaken.
   - **Bearbeiten** (`/posts/[id]`): eine Seite für alle Angaben eines eingeplanten Posts; erreichbar über jede Post-Karte im Dashboard und im Board.
@@ -215,16 +215,16 @@ Beschreibt die Gestaltung und Interaktion.
   *Team wählen (wie Mockup S. 2):* direkt nach der Registrierung. Links mit dem Einladungscode einem Team beitreten (hervorgehoben, weil das der häufigere Weg ist), rechts ein neues Team erstellen und damit Admin werden.
 
   ![Team-Seite](docs/screenshots/team.png)  
-  *Team:* Der Admin sieht den Einladungscode zum Weitergeben, alle sehen die Mitglieder mit Rolle.
+  *Team & Einstellungen:* Der Admin sieht den Einladungscode zum Weitergeben, alle sehen die Mitglieder mit Rolle und die Kategorien des Teams; darunter folgt «Dein Profil» ([Kap. 4.1.7](#417-profil-mit-rolle-und-profilbild)).
 
   ![Dashboard](docs/screenshots/dashboard.png)  
-  *Dashboard:* Begrüssung nach Tageszeit mit den Zahlen der aktuellen Woche. Im Wochenraster ist der heutige Tag hervorgehoben; jeder Post zeigt Plattform (farbiger Streifen: Instagram rosa, TikTok grün), Titel, zuständige Person und Status. Mit «‹ Vorherige Woche» und «Nächste Woche ›» wechselt man die Woche, «Zur aktuellen Woche» führt zurück. Rechts die Ideen-Ablage.
+  *Wochenplan:* Begrüssung nach Tageszeit mit den Zahlen der aktuellen Woche. Im Wochenraster ist der heutige Tag hervorgehoben; jeder Post zeigt Plattform (farbiger Streifen: Instagram rosa, TikTok grün), Titel, Kategorie (bei mehreren die erste und «+N»), zuständige Person und Status. Mit «‹ Vorherige Woche» und «Nächste Woche ›» wechselt man die Woche, «Zur aktuellen Woche» führt zurück. Rechts die Ideen-Ablage.
 
   ![Ideen-Board](docs/screenshots/board.png)  
-  *Ideen-Board:* Ideen sind gelbe Zettel mit dem Knopf «Einplanen» (führt ins Panel im Dashboard). Eingeplante Posts lassen sich per Drag & Drop in eine andere Spalte ziehen oder mit «Weiter zu …» eine Stufe weiterschalten; der Toast unten bietet «Rückgängig» an. Veröffentlichte Posts sind blasser.
+  *Alle Posts:* Ideen sind gelbe Zettel mit dem Knopf «Einplanen» (führt ins Panel im Dashboard). Eingeplante Posts lassen sich per Drag & Drop in eine andere Spalte ziehen oder mit «Weiter zu …» eine Stufe weiterschalten; der Toast unten bietet «Rückgängig» an. Veröffentlichte Posts sind blasser.
 
   ![Idee notieren im Fenster](docs/screenshots/idee-fenster.png)  
-  *Idee notieren:* ein Fenster über der aktuellen Seite mit Titel, Kategorie (farbige Chips oder «+ Neue Kategorie») und optionaler Notiz, damit eine Idee in wenigen Sekunden festgehalten ist. Wer sie notiert hat und wann, setzt die App. Esc oder × schliesst das Fenster.
+  *Idee notieren:* ein Fenster über der aktuellen Seite mit Titel, bis zu drei Kategorien (farbige Chips oder «+ Neue Kategorie») und optionaler Notiz, damit eine Idee in wenigen Sekunden festgehalten ist. Wer sie notiert hat und wann, setzt die App. Esc oder × schliesst das Fenster.
 
   ![Erste Schritte](docs/screenshots/erste-schritte.png)  
   *Neues Team:* «Erste Schritte» zeigt, was als Nächstes zu tun ist; leere Bereiche haben einen Hinweis mit Knopf statt nur Leere.
@@ -271,7 +271,7 @@ Beschreibt die Gestaltung und Interaktion.
 #### 3.4.2. Umsetzung (Technik)
 Fasst die technische Realisierung zusammen.
 - **Technologie-Stack:** SvelteKit 3 (verbindliche Vorgabe) mit Svelte 5 (Runes-Modus), JavaScript mit JSDoc-Typen (`strict`), MongoDB Atlas über den offiziellen Treiber `mongodb`, Deployment mit `@sveltejs/adapter-netlify`. Eigenes CSS (globale CSS-Variablen in [src/app.css](src/app.css) und scoped Styles in den Komponenten), keine UI-Bibliothek.
-- **Tooling:** Visual Studio Code (Code lesen und prüfen; ab 02.12.2026 mit der Erweiterung Claude Code) _[TODO Aakash: weitere VS-Code-Erweiterungen ergänzen, z. B. Svelte for VS Code]_, Figma (Mockup), draw.io (Flowcharts), npm, Git/GitHub, Netlify (automatisches Deployment bei jedem Push auf `main`), MongoDB Atlas. Prüfung mit `npm run check` (`svelte-kit sync` + `svelte-check`), `npm test` (Vitest, 81 Unit-Tests) und `npm run build`. Zum Einsatz von KI siehe [Kapitel 6](#6-ki-deklaration).
+- **Tooling:** Visual Studio Code (Code lesen und prüfen; ab 02.12.2026 mit der Erweiterung Claude Code) _[TODO Aakash: weitere VS-Code-Erweiterungen ergänzen, z. B. Svelte for VS Code]_, Figma (Mockup), draw.io (Flowcharts), npm, Git/GitHub, Netlify (automatisches Deployment bei jedem Push auf `main`), MongoDB Atlas. Prüfung mit `npm run check` (`svelte-kit sync` + `svelte-check`), `npm test` (Vitest, 91 Unit-Tests) und `npm run build`. Zum Einsatz von KI siehe [Kapitel 6](#6-ki-deklaration).
 - **Vorgehen bei der Implementierung:** Die Umsetzung war in sieben Arbeitspakete aufgeteilt: AP1 Deployment & DB · AP2 Layout & Design · AP3 Idee notieren + Ideen-Board · AP4 Einplanen/Bearbeiten · AP5 Wochenansicht · AP6 Status weiterschalten · AP7 Abschluss. Jedes Paket begann mit einem kurzen Plan (Ziel, Schritte, sichtbare Texte, Browser-Test), den ich freigegeben habe; die Pläne liegen in [docs/plans/](docs/plans/). Umgesetzt hat der KI-Agent Claude Code, nach jedem Schritt mit Typ-Prüfung und Build, danach Commit und Push. Am Ende jedes Pakets habe ich höchstens drei konkrete Tests im Browser (meist auf Netlify) gemacht; erst nach bestandenem Test ging es weiter. Details zur Aufgabenteilung mit der KI in [Kapitel 6](#6-ki-deklaration).
 - **Struktur & Komponenten:**
 
@@ -279,10 +279,11 @@ Fasst die technische Realisierung zusammen.
   |---|---|---|
   | `/login`, `/registrieren` | [src/routes/login/](src/routes/login/), [src/routes/registrieren/](src/routes/registrieren/) | Anmelden, Konto erstellen (ohne Anmeldung erreichbar) |
   | `/team/beitreten` | [src/routes/team/beitreten/](src/routes/team/beitreten/) | Team wählen; Form Actions `beitreten` und `erstellen` |
-  | `/team` | [src/routes/team/](src/routes/team/) | Mitglieder mit Rolle, Einladungscode für den Admin |
+  | `/team` | [src/routes/team/](src/routes/team/) | «Team & Einstellungen»: Mitglieder mit Rolle, Einladungscode für den Admin, Kategorien, Profil; Form Actions `kategorieHinzufuegen`, `kategorieEntfernen`, `profil`, `bild`, `bildEntfernen` |
+  | `/profilbild/[id]` | [src/routes/profilbild/[id]/](src/routes/profilbild/%5Bid%5D/) | Profilbild einer Person, nur für Mitglieder desselben Teams |
   | `/abmelden` | [src/routes/abmelden/](src/routes/abmelden/) | Form Action zum Abmelden |
   | `/` | [src/routes/+page.server.js](src/routes/+page.server.js), [+page.svelte](src/routes/+page.svelte) | Dashboard; Woche über `?woche=JJJJ-MM-TT`, Panel über `?einplanen=<id>`; Form Actions `einplanen` und `rueckgaengig` |
-  | `/board` | [src/routes/board/](src/routes/board/) | Ideen-Board; Form Actions `weiter` und `status` (Drag & Drop) |
+  | `/board` | [src/routes/board/](src/routes/board/) | «Alle Posts»; Form Actions `weiter` und `status` (Drag & Drop) |
   | `/ideen/neu` | [src/routes/ideen/neu/](src/routes/ideen/neu/) | Idee notieren; Form Action `default` |
   | `/posts/[id]` | [src/routes/posts/[id]/](src/routes/posts/%5Bid%5D/) | Bearbeiten; Form Actions `speichern`, `weiter`, `loeschen` |
 
@@ -298,8 +299,8 @@ Fasst die technische Realisierung zusammen.
 
     | Collection | Felder | Zweck |
     |---|---|---|
-    | `posts` | `titel`, `kategorie`, `notiz`, `status` (`idee` \| `in_arbeit` \| `geplant` \| `veroeffentlicht`), `datum` («JJJJ-MM-TT»), `uhrzeit` («HH:MM»), `zustaendig`, `plattform` (`instagram` \| `tiktok`), `erstelltVon`, `erstelltAm`, `teamId` | Ideen und Posts eines Teams; bei `idee` sind Datum, Uhrzeit, Zuständig und Plattform optional |
-    | `benutzer` | `name`, `email` (eindeutig), `passwortHash`, `farbe`, `teamId`, `erstelltAm` | Konten; `zustaendig` und `erstelltVon` verweisen hierher |
+    | `posts` | `titel`, `kategorien` (1–3 Namen, bis AP13 `kategorie`), `notiz`, `status` (`idee` \| `in_arbeit` \| `geplant` \| `veroeffentlicht`), `datum` («JJJJ-MM-TT»), `uhrzeit` («HH:MM»), `zustaendig`, `plattform` (`instagram` \| `tiktok`), `erstelltVon`, `erstelltAm`, `teamId` | Ideen und Posts eines Teams; bei `idee` sind Datum, Uhrzeit, Zuständig und Plattform optional |
+    | `benutzer` | `name`, `email` (eindeutig), `passwortHash`, `farbe`, `rolle`, `bild` (Binärdaten), `bildTyp`, `bildStand`, `teamId`, `erstelltAm` | Konten; `zustaendig` und `erstelltVon` verweisen hierher |
     | `teams` | `name`, `code` (eindeutig), `adminId`, `kategorien` (eigene, mit Farbe), `erstelltAm` | Teams mit Einladungscode und selbst hinzugefügten Kategorien |
     | `sitzungen` | `token`, `benutzerId`, `ablauf` | Anmeldungen; abgelaufene löscht MongoDB selbst (TTL-Index) |
   - Alle Datenbankzugriffe liegen in [src/lib/server/](src/lib/server/): [db.js](src/lib/server/db.js) (Verbindung, wird wiederverwendet), [posts.js](src/lib/server/posts.js) (`allePosts`, `postLaden`, `ideeErstellen`, `postSpeichern`, `statusSetzen`, `postLoeschen`; alle mit der Team-ID), [konten.js](src/lib/server/konten.js) (Konten, Teams, Sitzungen), [passwort.js](src/lib/server/passwort.js) (Passwort-Hash), [pruefung.js](src/lib/server/pruefung.js) (Prüfung der Formulare).
@@ -322,8 +323,6 @@ Fasst die technische Realisierung zusammen.
 
 > **Hinweis:** Die Evaluation muss nachvollziehbar dokumentiert sein. Belegt die beschriebenen Beobachtungen und Resultate durch geeignete Nachweise und verlinkt diese im Feld «Nachweise». Die Materialien können im Repository abgelegt oder im Anhang aufgeführt werden. Personenbezogene Angaben sind zu anonymisieren.
 
-_[TODO Aakash: Ergebnisse nach den Tests eintragen (Kennzahlen, Nachweise, Zusammenfassung, Verbesserungen)]_
-
 - **Getestete Version:** Git-Tag [`evaluation-v1`](https://github.com/aakset/content-planner/tree/evaluation-v1) auf Branch `dev`, lokal mit `npm run dev` auf dem Laptop des Testleiters (Netlify baut bis 28.12.2026 nicht). Jede Testperson startet ohne Konto; vor jeder Person löscht `npm run testdaten` die Testkonten der letzten Runde. Link auf das separate Deployment siehe [Projektübersicht](#projektübersicht--zugänge).
 - **Ziele der Prüfung:** Die Evaluation prüft die Annahmen aus [Kap. 2](#2-lösungsidee) und die zentralen User Stories ([docs/evaluation/README.md](docs/evaluation/README.md)):
   - F1: Schaffen neue Nutzende ohne Hilfe den Einstieg (Konto erstellen, Team gründen)?
@@ -333,7 +332,7 @@ _[TODO Aakash: Ergebnisse nach den Tests eintragen (Kennzahlen, Nachweise, Zusam
   - F5: Wird der Stand bis «Veröffentlicht» nachgeführt, und über welchen Weg (Knopf «Weiter zu …», Ziehen im Board, Bearbeiten-Seite)?
   - F6: Wie gebrauchstauglich wirkt die App insgesamt (SUS)?
 - **Vorgehen:** Moderierter Test vor Ort am Laptop, etwa 10 Minuten pro Person, mit lautem Denken. Die Aufgaben liegen schriftlich vor. Der Testleiter greift möglichst nicht ein und gibt erst nach etwa 2 Minuten ohne Fortschritt einen Hinweis; diskutiert wird am Schluss. Erhoben werden pro Aufgabe Erfolg (selbständig, mit Hinweis, nicht gelöst), Zeit, Fehler und Umwege sowie der gewählte Weg. Die fünf Aufgaben bilden zusammen den ganzen Ablauf der App, vom eigenen Konto bis zum veröffentlichten Post; bei Aufgabe 2 spielt der Testleiter das neue Mitglied Mia und tritt in einem privaten Browserfenster mit dem Code bei. Am Schluss folgen der Fragebogen System Usability Scale (SUS) und vier Abschlussfragen. Festgehalten wird pro Person in einem Protokoll mit Feedback Grid; ausgewertet wird mit einer Issue Map mit Schweregrad 0–4 nach Nielsen. Unterlagen: [Testplan](docs/evaluation/README.md), [Testfälle mit Eingaben und erwarteten Ergebnissen](docs/evaluation/testfaelle.md), [Protokoll-Vorlage](docs/evaluation/protokoll-vorlage.md), [SUS](docs/evaluation/sus.md), [Auswertung](docs/evaluation/auswertung.md).
-- **Stichprobe:** Geplant sind 5 Testpersonen, davon mindestens 2 Mitstudierende im Unterricht, die den Prototyp noch nicht kennen, und wenn möglich Personen, die Social Media für einen Verein oder ein kleines Team betreuen. Pro Person werden nur ein Code (TP1–TP5), das ungefähre Alter, die Rolle und die Erfahrung mit Social-Media-Planung erfasst. _[TODO Aakash: tatsächliche Stichprobe eintragen]_
+- **Stichprobe:** Geplant sind 5 Testpersonen, davon mindestens 2 Mitstudierende im Unterricht, die den Prototyp noch nicht kennen, und wenn möglich Personen, die Social Media für einen Verein oder ein kleines Team betreuen. Pro Person werden nur ein Code (TP1–TP5), das ungefähre Alter, die Rolle und die Erfahrung mit Social-Media-Planung erfasst. **Durchgeführt** wurden 2 Tests am 16.12.2026 in der Übung (Woche 14): TP1 (ca. 23, Studium, keine Erfahrung mit Social-Media-Planung) und TP2 (ca. 21, Studium, wenig Erfahrung); beide kannten den Prototyp vorher nicht. Personen aus einem Verein wurden nicht gefunden.
 - **Aufgaben/Szenarien:** ([Aufgabenblatt](docs/evaluation/aufgaben.md), als [PDF](docs/evaluation/aufgaben.pdf))
 
   _Ausgangslage:_ Sie sind Alex Muster und machen im Volleyballclub «VBC Seeblick» seit Kurzem die Beiträge für Instagram und TikTok. Bisher landen Ideen für Beiträge im Gruppenchat und gehen dort unter. Der Vorstand hat Ihnen deshalb diese App empfohlen. Die App ist im Browser bereits geöffnet; einen Zugang haben Sie noch nicht. Sie wollen die App für den Verein einrichten und die ersten Beiträge zusammen mit Mia organisieren, die Ihnen hilft. (Angaben fürs Testkonto stehen auf dem Aufgabenblatt.)
@@ -344,10 +343,26 @@ _[TODO Aakash: Ergebnisse nach den Tests eintragen (Kennzahlen, Nachweise, Zusam
   5. Am Freitag meldet sich Mia: Der Beitrag zu den Trikots ist online. Sie möchten das in der App festhalten.
 
   Die Aufgaben vermeiden Begriffe aus der App («Konto erstellen», «Einladungscode», «einplanen», «Board», «Weiter zu …»), damit sie den Lösungsweg nicht verraten.
-- **Kennzahlen & Beobachtungen:** _[TODO Aakash: nach den Tests aus [docs/evaluation/auswertung.md](docs/evaluation/auswertung.md) übernehmen: Erfolgsquote und Zeit je Aufgabe, SUS-Mittelwert, wichtigste Beobachtungen]_
-- **Nachweise:** _[TODO Aakash: anonymisierte Protokolle in [docs/evaluation/protokolle/](docs/evaluation/protokolle/), Issue Map und Auswertung in [docs/evaluation/auswertung.md](docs/evaluation/auswertung.md), ausgefüllte SUS-Bögen (Scan oder Foto)]_
-- **Zusammenfassung der Resultate:** _[TODO Aakash: wichtigste Erkenntnisse in 2–4 Sätzen]_
-- **Abgeleitete Verbesserungen:** _[TODO Aakash: nach den Tests, priorisiert; Umsetzung in AP13 (#6)]_
+- **Kennzahlen & Beobachtungen:**
+
+  | Aufgabe | Erfolg (selbständig) | Zeit TP1 / TP2 (s) | Fehler / Umwege |
+  |---|---|---|---|
+  | A1 Konto und Team | 2/2 | 25 / 15 | 1 |
+  | A2 Mia einladen | 2/2 | 15 / 10 | 0 |
+  | A3 Idee festhalten | 2/2 | 30 / 40 | 0 |
+  | A4 Einplanen und zuteilen | 2/2 | 20 / 25 | 0 |
+  | A5 Bis «Veröffentlicht» | 2/2 | 10 / 15 | 0 |
+
+  SUS: TP1 85, TP2 87,5, **Mittelwert 86,25** (Durchschnitt vieler Studien etwa 68, ab 80 gut). Beobachtungen: TP1 wollte sich zuerst anmelden, obwohl noch kein Konto da war (I-7). Beide fanden die Namen der Navigation unklar (I-1, I-2), und «Team» wirkte immer markiert (I-3). Beim Ziehen im Board hing der Link statt der Karte am Mauszeiger (I-4). Beide wünschten sich bis zu 3 Kategorien pro Post (I-5) und ein Profil mit Name, Rolle und Bild (I-6). Bei A5 wählte TP1 das Ziehen im Board; bei TP2 ist der Weg nicht notiert.
+- **Nachweise:** anonymisierte Protokolle [TP1](docs/evaluation/protokolle/TP1.md) und [TP2](docs/evaluation/protokolle/TP2.md) mit Rohdaten in [eingabe.md](docs/evaluation/protokolle/eingabe.md), ausgefüllte SUS-Bögen [TP1](docs/evaluation/protokolle/TP1-sus.pdf) und [TP2](docs/evaluation/protokolle/TP2-sus.pdf), Kennzahlen, Issue Map und bewertete Issues in der [Auswertung](docs/evaluation/auswertung.md), ausdruckbare Übersicht im [Auswertungsformular](docs/evaluation/auswertungsformular.pdf).
+- **Zusammenfassung der Resultate:** Beide Testpersonen lösten alle fünf Aufgaben selbständig (10 von 10), zusammen in rund 100 Sekunden pro Person, mit einem einzigen Umweg; der Ablauf von der Idee bis zum veröffentlichten Post ist also verständlich. Die Probleme lagen bei Benennung und Darstellung: Die Navigation war nach Fachbegriffen statt nach ihrem Inhalt benannt, der Teamname sah aus wie ein aktiver Menüpunkt, und das Ziehen sah falsch aus. Der SUS-Mittelwert von 86,25 spricht für eine gute Gebrauchstauglichkeit, ist bei zwei Mitstudierenden aber nur ein Hinweis.
+- **Abgeleitete Verbesserungen:** priorisiert nach Schweregrad (Nielsen 0–4) und umgesetzt in AP13 (#6); Einzelheiten und Commits in der [Auswertung](docs/evaluation/auswertung.md#zusammenfassung-und-folgerungen).
+  1. I-1, I-2 (Schweregrad 3 und 2): Navigation nach Inhalt benannt: «Wochenplan», «Alle Posts», «Team & Einstellungen». Umgesetzt.
+  2. I-4 (3): beim Ziehen hängt die ganze Karte am Mauszeiger. Umgesetzt.
+  3. I-3 (2): Teamname sieht nicht mehr aus wie ein Menüpunkt, der aktive Punkt ist deutlicher. Umgesetzt.
+  4. I-5 (Idee): bis zu 3 Kategorien pro Post, siehe [Kap. 4.1.6](#416-bis-zu-drei-kategorien-pro-post). Umgesetzt.
+  5. I-6 (Idee): Profil mit Name, Farbe, Rolle und Profilbild, siehe [Kap. 4.1.7](#417-profil-mit-rolle-und-profilbild). Umgesetzt.
+  6. I-7 (2): «Konto erstellen» auf der Anmeldeseite deutlicher. _[TODO Aakash: Entscheid offen]_
 
 ## 4. Erweiterungen [Optional]
 Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erweiterung einem der beiden Unterkapitel zu und beschreibt sie einzeln.
@@ -479,6 +494,41 @@ _[TODO Aakash: Eintrag prüfen]_
   Die Bewegung lässt sich auf Screenshots nicht zeigen; sie ist im Video sichtbar. Geprüft mit 17 Anfragen (Rücksprung an den Ausgangsort, fremde Rücksprung-Adressen abgelehnt, erste Schritte hakt ab und verschwindet), 6 Unit-Tests für die Rücksprung-Adressen und einem Klicktest in Chrome (Fenster öffnen, Fehler bleibt im Fenster, Speichern, Schliessen mit ×, Schriften geladen, bei «Bewegung reduzieren» Animationsdauer 0) sowie bei 375 px Breite (kein seitliches Scrollen); siehe KI-Protokoll.
 - **Bezug zur Evaluation:** Nein. Aus dem eigenen Test des Autors vor der Evaluation (Ablauf zu wenig intuitiv).
 
+#### 4.1.6 Bis zu drei Kategorien pro Post
+_[TODO Aakash: Eintrag prüfen]_
+- **Beschreibung & Nutzen:** Eine Idee oder ein Post kann bis zu drei Kategorien haben statt genau einer, zum Beispiel «Trend & Challenge», «Tipps & Wissen» und «Behind the Scenes» für eine Trainings-Challenge auf TikTok. Beim Notieren und Bearbeiten kreuzt man die Kategorien an; die Überschrift zählt mit («Kategorien (2 von höchstens 3)»), und sind drei gewählt, werden die übrigen gesperrt. Eine neu eingetippte Kategorie zählt mit. Die Karten im Board zeigen alle Etiketten, das enge Wochenraster das erste Etikett und «+2». Nutzen: Social-Media-Posts passen oft zu mehreren Themen; das Team findet sie so unter jeder passenden Kategorie und muss sich nicht für eine entscheiden.
+- **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt das Erfassen und Bearbeiten mit Prüfung; bis zur Evaluation war es genau eine Kategorie pro Post ([4.1.4](#414-vielfältige-und-eigene-kategorien)). Neu sind die Mehrfachauswahl mit Obergrenze in der Oberfläche und auf dem Server, die kompakte Anzeige und die Übernahme der alten Posts.
+- **Umsetzung:**
+  - Datenmodell: Feld `kategorien` (Liste) statt `kategorie`; ältere Posts werden beim Lesen als Liste mit einem Eintrag gelesen ([posts.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/posts.js#L31)), beim Speichern umgestellt (`$unset` des alten Felds) und von `npm run testdaten` in der Datenbank umgestellt ([testdaten.js](https://github.com/aakset/content-planner/blob/dev/scripts/testdaten.js#L65)).
+  - Prüfung auf dem Server: [pruefung.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/pruefung.js#L47-L84) (`kategorienAusFeld`: angekreuzte ohne leere und doppelte; `pruefeIdee`: mindestens 1, höchstens `KATEGORIEN_PRO_POST` = 3 aus [config.js](https://github.com/aakset/content-planner/blob/dev/src/lib/config.js#L89), nur Kategorien des Teams); [kategorieAusFormular](https://github.com/aakset/content-planner/blob/dev/src/lib/server/pruefung.js#L213) hängt eine eingetippte Kategorie an die Auswahl an.
+  - Oberfläche: [KategorieAuswahl.svelte](https://github.com/aakset/content-planner/blob/dev/src/lib/components/KategorieAuswahl.svelte) (Kontrollkästchen mit `bind:group`, Sperre ab drei, funktioniert ohne JavaScript; dann prüft nur der Server), [KategorieEtiketten.svelte](https://github.com/aakset/content-planner/blob/dev/src/lib/components/KategorieEtiketten.svelte) (alle oder kompakt mit «+N» und Tooltip).
+  - Plan: [docs/plans/AP13-verbesserungen.md](docs/plans/AP13-verbesserungen.md), Issue [#6](https://github.com/aakset/content-planner/issues/6), Commit [064e31a](https://github.com/aakset/content-planner/commit/064e31a); User Story US-24.
+- **Nachweise:**
+
+  ![Drei Kategorien gewählt](docs/screenshots/kategorien-mehrere.png)  
+  *Idee notieren mit drei gewählten Kategorien; die übrigen sind gesperrt.*
+
+  Geprüft mit 19 Anfragen an den eigenen Entwicklungsserver mit einem eigenen Testkonto (u. a. drei Kategorien inkl. einer neuen gespeichert, vier und keine abgelehnt, kompakte Anzeige «+2» im Wochenraster, Bearbeiten mit drei angekreuzten und gesperrten übrigen) und Unit-Tests für Mehrfachauswahl und Obergrenze (`npm test`).
+- **Bezug zur Evaluation:** Ja, Issue I-5: Beide Testpersonen wollten einer Idee mehr als eine Kategorie geben ([Auswertung](docs/evaluation/auswertung.md#bewertete-issues)).
+
+#### 4.1.7 Profil mit Rolle und Profilbild
+_[TODO Aakash: Eintrag prüfen]_
+- **Beschreibung & Nutzen:** Unter «Team & Einstellungen» hat jede Person den Bereich «Dein Profil»: Name, Farbe des Avatars (sechs Farben, mit Vorschau), «Rolle im Team» als freier Text (z. B. «Fotos und Reels») und ein Profilbild. Die Rolle steht in der Mitgliederliste unter dem Namen; das Bild ersetzt die Initialen in allen Avataren (Seitenleiste, Karten im Board, Wochenplan). Ein Klick auf den eigenen Namen in der Seitenleiste führt direkt zum Profil. Nutzen: Im Team sieht man auf einen Blick, wer einen Post übernimmt und wofür jemand zuständig ist; gerade in einem Verein mit wechselnden Helferinnen und Helfern hilft ein Gesicht mehr als zwei Buchstaben.
+- **Abgrenzung zum Mindestumfang:** Nicht Teil des Mindestumfangs; bis zur Evaluation waren Name und Farbe ab der Registrierung fest. Neu sind die Profil-Bearbeitung mit Prüfung, das Hochladen eines Bilds mit Verkleinerung im Browser, die Prüfung des Dateiformats am Inhalt und die Auslieferung nur ans eigene Team.
+- **Umsetzung:**
+  - Form Actions `profil`, `bild` und `bildEntfernen`: [team/+page.server.js](https://github.com/aakset/content-planner/blob/dev/src/routes/team/%2Bpage.server.js#L73-L123); Prüfung in [pruefung.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/pruefung.js#L148-L205) (`pruefeProfil`; `bildTyp` erkennt JPG, PNG und WebP an den ersten Bytes der Datei, eine als PNG getarnte SVG-Datei mit Skript wird abgelehnt; `pruefeBild`: höchstens 300 KB).
+  - Verkleinern im Browser: [team/+page.svelte](https://github.com/aakset/content-planner/blob/dev/src/routes/team/%2Bpage.svelte) (`bildVerkleinern`: Ausschnitt aus der Mitte, Canvas mit 256 × 256 Pixeln, JPG; ersetzt die Datei im Feld vor dem Hochladen). Ohne JavaScript wird die Datei so hochgeladen, wie sie ist, und der Server lehnt sie ab, wenn sie zu gross ist.
+  - Speichern im Konto-Dokument (`bild` als Binärdaten, `bildTyp`, `bildStand`), ohne zusätzlichen Dienst: [konten.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/konten.js#L211-L245). Beim Laden der Konten für jede Seite wird das Bild weggelassen (`OHNE_BILD`), damit Seiten nicht langsamer werden.
+  - Auslieferung: [profilbild/[id]/+server.js](https://github.com/aakset/content-planner/blob/dev/src/routes/profilbild/%5Bid%5D/%2Bserver.js) gibt das Bild nur Mitgliedern desselben Teams; die Adresse enthält den Stand (`?v=…`), damit der Browser das Bild zwischenspeichern darf und ein neues Bild sofort sieht. Anzeige in [Avatar.svelte](https://github.com/aakset/content-planner/blob/dev/src/lib/components/Avatar.svelte).
+  - Plan: [docs/plans/AP13-verbesserungen.md](docs/plans/AP13-verbesserungen.md), Issue [#6](https://github.com/aakset/content-planner/issues/6), Commit [04d8084](https://github.com/aakset/content-planner/commit/04d8084); User Story US-25.
+- **Nachweise:**
+
+  ![Profil unter Team & Einstellungen](docs/screenshots/profil.png)  
+  *«Dein Profil» mit Rolle, Farbe und hochgeladenem Profilbild; die Rolle steht auch in der Mitgliederliste.*
+
+  Geprüft mit 22 Anfragen und drei eigenen Testkonten in zwei Teams (Fehlermeldungen für Name, Farbe und Rolle, getarnte SVG-Datei und 400-KB-Datei abgelehnt, Bild für das eigene Team sichtbar, für ein fremdes Team «nicht gefunden», ohne Login zur Anmeldung, Entfernen zeigt wieder die Initialen), einem Klicktest in Chrome (ein Foto mit 2,7 MB wurde im Browser zu einem JPG mit 15 KB und 256 × 256 Pixeln) und 8 Unit-Tests (`npm test`).
+- **Bezug zur Evaluation:** Ja, Issue I-6: Beide Testpersonen vermissten eine Profilverwaltung mit Name, Rolle und Profilbild ([Auswertung](docs/evaluation/auswertung.md#bewertete-issues)).
+
 ### 4.2 Weitere Erweiterungen
 Hierzu gehören beispielsweise zusätzliche Methoden, Planungs- und Analyseartefakte, Verbesserungen der Projektorganisation oder Anpassungen eines KI-Agenten-Workflows.
 
@@ -497,11 +547,11 @@ _[TODO Aakash: Entwurf prüfen und entscheiden, ob du dafür Punkte beanspruchst
 
 #### 4.2.2 Automatisierte Tests mit Vitest
 _[TODO Aakash: Eintrag prüfen]_
-- **Beschreibung & Nutzen:** Die Logik, in der sich Fehler am leichtesten verstecken, ist mit 81 automatisierten Unit-Tests abgesichert, die mit einem Befehl (`npm test`) in unter einer Sekunde laufen: Datumsrechnung in Schweizer Zeit (Wochen, Kalenderwochen inklusive Jahr mit 53 Wochen, Sommerzeit, Begrüssung an den Grenzen 11 und 18 Uhr), die serverseitige Prüfung aller Formulare (Idee, Post, Konto) mit allen Fehlermeldungen und Grenzwerten, die Texte des Toasts und wann «Rückgängig» angeboten wird, die Status-Regeln und der Passwort-Hash. Nutzen: Jede Änderung lässt sich sofort gegen das erwartete Verhalten prüfen, auch die Fälle, die man im Browser kaum nachstellen kann (Mitternacht, Jahreswechsel, Sommerzeit). Die Tests beschreiben zugleich, was die Funktionen tun sollen, und sind mit den User Stories verknüpft ([Kap. 4.2.3](#423-user-stories-mit-akzeptanzkriterien)).
+- **Beschreibung & Nutzen:** Die Logik, in der sich Fehler am leichtesten verstecken, ist mit 91 automatisierten Unit-Tests abgesichert, die mit einem Befehl (`npm test`) in unter einer Sekunde laufen: Datumsrechnung in Schweizer Zeit (Wochen, Kalenderwochen inklusive Jahr mit 53 Wochen, Sommerzeit, Begrüssung an den Grenzen 11 und 18 Uhr), die serverseitige Prüfung aller Formulare (Idee, Post, Konto, Profil und Profilbild) mit allen Fehlermeldungen und Grenzwerten, die Texte des Toasts und wann «Rückgängig» angeboten wird, die Status-Regeln und der Passwort-Hash. Nutzen: Jede Änderung lässt sich sofort gegen das erwartete Verhalten prüfen, auch die Fälle, die man im Browser kaum nachstellen kann (Mitternacht, Jahreswechsel, Sommerzeit). Die Tests beschreiben zugleich, was die Funktionen tun sollen, und sind mit den User Stories verknüpft ([Kap. 4.2.3](#423-user-stories-mit-akzeptanzkriterien)).
 - **Abgrenzung zum Mindestumfang:** Der Unterricht verlangt Prüfen im Browser; automatisierte Tests sind nicht Teil des Mindestumfangs. Bis AP14 wurde mit Typ-Prüfung, Build und einmaligen Skripten gegen den Entwicklungsserver geprüft (siehe KI-Protokoll). Neu ist eine dauerhafte, wiederholbare Testsuite im Repository.
 - **Umsetzung:**
   - Vitest 5 als Entwicklungs-Abhängigkeit ([package.json](https://github.com/aakset/content-planner/blob/dev/package.json), Befehl `npm test`); es wird nicht mit der App ausgeliefert.
-  - Testdateien neben dem Code: [datum.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/datum.test.js) (24 Tests), [pruefung.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/pruefung.test.js) (21), [toast.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/toast.test.js) (14), [config.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/config.test.js) (12), [adresse.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/adresse.test.js) (6), [passwort.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/passwort.test.js) (4).
+  - Testdateien neben dem Code: [datum.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/datum.test.js) (24 Tests), [pruefung.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/pruefung.test.js) (31), [toast.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/toast.test.js) (14), [config.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/config.test.js) (12), [adresse.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/adresse.test.js) (6), [passwort.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/passwort.test.js) (4).
   - Die Tests brauchen keine Datenbank. Datenbankzugriffe, Form Actions und die Trennung der Teams sind weiterhin über Anfragen an den Entwicklungsserver geprüft (z. B. 35 Prüfungen in AP11, im KI-Protokoll).
   - Gegenprobe: Zwei absichtlich eingebaute Fehler (Begrüssung erst ab 12 statt 11 Uhr; «Zuständig» ohne Team-Prüfung) liessen 4 Tests scheitern; danach wurde der Code zurückgesetzt.
   - Plan: [docs/plans/AP15-tests-user-stories.md](docs/plans/AP15-tests-user-stories.md), Issue [#8](https://github.com/aakset/content-planner/issues/8).
@@ -517,7 +567,7 @@ _[TODO Aakash: Eintrag prüfen]_
 
 #### 4.2.3 User Stories mit Akzeptanzkriterien
 _[TODO Aakash: Eintrag prüfen]_
-- **Beschreibung & Nutzen:** Die Anforderungen sind als 21 User Stories in fünf Epics festgehalten (Konto und Team, Ideen sammeln, Einplanen, Wochenübersicht, Status verfolgen), abgeleitet aus den Proto-Personas und der User Journey Map. Jede Story hat prüfbare Akzeptanzkriterien (Gegeben / Wenn / Dann), eine Priorität nach MoSCoW und einen Stand mit Rückverfolgung zu Arbeitspaket, Issue, Codestelle und Test. Nutzen: Man sieht auf einen Blick, welche Bedürfnisse von Lea und Oliver umgesetzt sind (alle 9 *Must*-Stories), welche bewusst fehlen (4 *Could*-Stories, 1 teilweise) und wo jede Anforderung im Code steht und wie sie geprüft ist. Die Stories sind die Grundlage für die Aufgaben der Evaluation.
+- **Beschreibung & Nutzen:** Die Anforderungen sind als 25 User Stories in fünf Epics festgehalten (Konto und Team, Ideen sammeln, Einplanen, Wochenübersicht, Status verfolgen), abgeleitet aus den Proto-Personas und der User Journey Map. Jede Story hat prüfbare Akzeptanzkriterien (Gegeben / Wenn / Dann), eine Priorität nach MoSCoW und einen Stand mit Rückverfolgung zu Arbeitspaket, Issue, Codestelle und Test. Nutzen: Man sieht auf einen Blick, welche Bedürfnisse von Lea und Oliver umgesetzt sind (alle 11 *Must*-Stories), welche bewusst fehlen (4 *Could*-Stories, 1 teilweise) und wo jede Anforderung im Code steht und wie sie geprüft ist. Die Stories sind die Grundlage für die Aufgaben der Evaluation.
 - **Abgrenzung zum Mindestumfang:** Im Unterricht verlangt sind Personas, Skizzen, User Journey Map und Mockup. User Stories mit Akzeptanzkriterien, MoSCoW-Priorisierung und Rückverfolgbarkeit sind eine zusätzliche Methode aus dem Requirements Engineering.
 - **Umsetzung:** [docs/user-stories.md](docs/user-stories.md): Methode, Übersichtstabelle, dann die Stories pro Epic. Die Stories wurden in AP15 nachträglich formuliert (aus Personas, User Journey Map, Mockup und den freigegebenen Entscheidungen der Arbeitspakete); vorher stand die Planung in den Arbeitspaket-Plänen. Jede Story verweist auf Code und Tests, die Akzeptanzkriterien nennen die genauen Meldungen der App. Nicht umgesetzte Stories verweisen auf die Abgrenzung in Kap. 2.
 - **Nachweise:** Ein Screenshot ist bei einem Textdokument nicht aussagekräftig; Nachweis ist [docs/user-stories.md](docs/user-stories.md) mit den Links auf Code und Tests (z. B. US-05 «Nur die Daten des eigenen Teams sehen» → [posts.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/posts.js) und der Test «zuständig kann nur ein Mitglied des eigenen Teams sein» in [pruefung.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/pruefung.test.js)).

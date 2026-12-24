@@ -21,8 +21,8 @@ Prototyp für das Modul **Prototyping (ZHAW)**, Autor: Aakash Sethi.
 - Deployment: `@sveltejs/adapter-netlify` (in SvelteKit 3 wird der Adapter in `vite.config.js` konfiguriert)
 - Datenbankverbindung über die Umgebungsvariable `DB_URI` (Vorlage: `.env.example`). **SvelteKit 3:** Umgebungsvariablen werden in `src/env.js` mit `defineEnvVars` deklariert und serverseitig aus `$app/env/private` importiert (`$env/dynamic/private` gibt es nicht mehr).
 - Datenbank `content_planner`, Collections `posts`, `benutzer`, `teams`, `sitzungen`; Zugriff nur über `src/lib/server/`
-- Dokument in `posts`: `titel`, `kategorie`, `notiz`, `status` (`idee` | `in_arbeit` | `geplant` | `veroeffentlicht`), `erstelltVon` (Konto-ID), `erstelltAm` (Date), `datum` ("JJJJ-MM-TT"), `uhrzeit` ("HH:MM"), `zustaendig` (Konto-ID), `plattform` (`instagram` | `tiktok`), `teamId`. Bei Status `idee` sind Datum, Uhrzeit, Zuständig und Plattform optional, sonst Pflicht.
-- `benutzer`: `name`, `email` (eindeutig, klein), `passwortHash` (scrypt «salt:hash»), `farbe`, `teamId`; `teams`: `name`, `code` (eindeutig, z. B. TV-22390), `adminId`, `kategorien` (eigene: Name, Farbe); `sitzungen`: `token`, `benutzerId`, `ablauf` (TTL-Index).
+- Dokument in `posts`: `titel`, `kategorien` (Liste, 1–3; früher `kategorie`), `notiz`, `status` (`idee` | `in_arbeit` | `geplant` | `veroeffentlicht`), `erstelltVon` (Konto-ID), `erstelltAm` (Date), `datum` ("JJJJ-MM-TT"), `uhrzeit` ("HH:MM"), `zustaendig` (Konto-ID), `plattform` (`instagram` | `tiktok`), `teamId`. Bei Status `idee` sind Datum, Uhrzeit, Zuständig und Plattform optional, sonst Pflicht.
+- `benutzer`: `name`, `email` (eindeutig, klein), `passwortHash` (scrypt «salt:hash»), `farbe`, `rolle`, `bild`/`bildTyp`/`bildStand` (Profilbild, nur über `/profilbild/[id]` geladen), `teamId`; `teams`: `name`, `code` (eindeutig, z. B. TV-22390), `adminId`, `kategorien` (eigene: Name, Farbe); `sitzungen`: `token`, `benutzerId`, `ablauf` (TTL-Index).
 - Jede Post-Abfrage enthält die `teamId` des angemeldeten Kontos (`imTeam(locals)` in `konten.js`).
 - Netlify: `netlify.toml` (Build-Befehl, Ausgabeordner `build`, Node 24)
 - Live-URL: https://contentplannnner.netlify.app (deployt automatisch bei jedem Push auf `main`). Öffentlich ohne Netlify-Login (Schutz am 01.12.2026 ausgeschaltet).
@@ -46,8 +46,8 @@ src/
       konten.js      Konten, Teams, Sitzungen, Einladungscode, `imTeam`, `mitgliederIds`, Cookie
       kategorien.js  eigene Kategorien eines Teams (`kategorieNamen`, `kategorieHinzufuegen`, `kategorieEntfernen`)
       passwort.js    Passwort-Hash mit scrypt (auch von scripts/testdaten.js genutzt)
-      pruefung.js    serverseitige Prüfung der Formulare (`leseFormular`, `pruefeIdee`, `pruefePost`, `pruefeKonto`, `kategorieAusFormular`, `pruefeKategorieName`)
-    components/      wiederverwendbare Svelte-Komponenten (Sidebar, Avatar, Meldung, BoardSpalte, IdeaCard, PostCard, ChipAuswahl, WochenTag, WochenPost, EinplanenPanel, Toast, AnmeldeRahmen, KategorieAuswahl, KategorieEtikett, IdeeFenster, IdeeFelder, ErsteSchritte); Personen über `findePerson(id, page.data.mitglieder)`
+      pruefung.js    serverseitige Prüfung der Formulare (`leseFormular`, `pruefeIdee`, `pruefePost`, `pruefeKonto`, `pruefeProfil`, `pruefeBild`, `kategorieAusFormular`, `pruefeKategorieName`)
+    components/      wiederverwendbare Svelte-Komponenten (Sidebar, Avatar, Meldung, BoardSpalte, IdeaCard, PostCard, ChipAuswahl, WochenTag, WochenPost, EinplanenPanel, Toast, AnmeldeRahmen, KategorieAuswahl, KategorieEtikett, KategorieEtiketten, IdeeFenster, IdeeFelder, ErsteSchritte); Personen über `findePerson(id, page.data.mitglieder)`
     datum.js         Datumsangaben («heute», «Fr, 27. Nov»), Wochen (Montag, KW, «KW 49 · 30. Nov – 6. Dez»), Gruss nach Tageszeit; Schweizer Zeit
     config.js        feste Werte: Avatar-Farben, `initialen`, Plattformen, 16 Standard-Kategorien mit Farben (`alleKategorien`, `findeKategorie`, `naechsteFarbe`), Status (`naechsterStatus` für «Weiter zu …», `STATUS_EINGEPLANT` für Drag & Drop und «Rückgängig», `STATUS_EINPLANEN` fürs Panel)
     adresse.js       Rücksprung-Adressen (`zurueckAdresse` nur innerhalb der App, `mitMeldung`, `ohneMeldung`)
@@ -58,19 +58,20 @@ src/
     +layout.server.js  Konto, Team (mit istAdmin) und Mitglieder für alle Seiten
     +layout.svelte   im Team: Seitenleiste + Inhalt; sonst nur Inhalt; Toast aus `data.toast` der Seite
     login/, registrieren/   Anmelden, Konto erstellen (ohne Login erreichbar)
-    team/            Team-Seite (Code nur für Admin); team/beitreten/: Actions `beitreten`, `erstellen`
+    team/            «Team & Einstellungen» (Code nur für Admin, Kategorien, Profil mit Bild); team/beitreten/: Actions `beitreten`, `erstellen`
     abmelden/        Action zum Abmelden
-    +page.*          Dashboard: Begrüssung, Wochenraster (?woche=JJJJ-MM-TT), Ideen-Ablage bzw. Panel «Post einplanen» (?einplanen=<id>); Actions `einplanen` und `rueckgaengig`
-    board/           Ideen-Board: 4 Spalten nach Status (load aus MongoDB), Actions `weiter` (Status eine Stufe weiter) und `status` (Drag & Drop)
+    +page.*          «Wochenplan» (Dashboard): Begrüssung, Wochenraster (?woche=JJJJ-MM-TT), Ideen-Ablage bzw. Panel «Post einplanen» (?einplanen=<id>); Actions `einplanen` und `rueckgaengig`
+    board/           «Alle Posts» (Ideen-Board): 4 Spalten nach Status (load aus MongoDB), Actions `weiter` (Status eine Stufe weiter) und `status` (Drag & Drop)
     ideen/neu/       Idee notieren: Form Action (auch vom Fenster aus), danach zurück zur Ausgangsseite (`zurueck`) mit ?meldung=neu; die Seite selbst ist der Weg ohne JavaScript
     posts/[id]/      Bearbeiten: Actions `speichern`, `weiter` (speichert mit) und `loeschen`, danach zurück zur Ausgangsseite (`?zurueck=`, sonst Board)
+    profilbild/[id]/ Profilbild ausliefern (nur fürs eigene Team, `?v=` = Stand)
 scripts/testdaten.js  `npm run testdaten`: Demo-Team + Beispielposts neu, Testkonten (@test.invalid) weg; braucht DB_URI und TESTDATEN_PASSWORT in .env (führt Aakash aus)
 static/              Dateien, die 1:1 ausgeliefert werden (fonts/: Days One, Basic, Lizenztexte)
 netlify.toml         Build-Einstellungen für Netlify
 docs/
   video-drehbuch.md  Ablauf und Sprechtext fürs Video (ca. 6 Min., max. 10), Aakash nimmt auf
   ki-einsatz.md      Protokoll des KI-Einsatzes (nach jedem Arbeitspaket)
-  user-stories.md    23 User Stories mit Akzeptanzkriterien, MoSCoW, Rückverfolgung zu Code und Tests
+  user-stories.md    25 User Stories mit Akzeptanzkriterien, MoSCoW, Rückverfolgung zu Code und Tests
   plans/             freigegebene Arbeitspaket-Pläne (APx-name.md)
   evaluation/        Usability-Evaluation (AP12): Testplan, Aufgaben, Testfälle mit erwarteten Ergebnissen, Protokoll-Vorlage, SUS, Auswertung, PDFs; protokolle/ für ausgefüllte Protokolle. Getesteter Stand: Tag evaluation-v1
   screenshots/       Bildschirmfotos für die README (Headless-Chrome, 1440 px breit)
@@ -105,6 +106,7 @@ Ordner, die es noch nicht gibt, entstehen mit dem ersten Arbeitspaket, das sie b
 - **AP15 (08.12.2026):** Zusätzliche Methoden: Unit-Tests mit Vitest (`npm test`) und User Stories mit Akzeptanzkriterien.
 - **AP16 (09.12.2026):** 16 Standard-Kategorien mit Farben; alle Mitglieder können beim Notieren eigene anlegen (gelten fürs Team); Admin entfernt eigene; farbige Etiketten auf allen Karten.
 - **AP17 (09.12.2026, freigegeben):** Optik nach Figma, Animationen, Notieren ohne Seitenwechsel, erste Schritte und leere Zustände.
+- **AP13 (24.12.2026, aus der Evaluation):** Navigation «Wochenplan», «Alle Posts», «Team & Einstellungen»; Teamname ohne Hintergrund; ganze Karte beim Ziehen; eigenes Favicon; bis zu 3 Kategorien pro Post; Profil (Name, Farbe, Rolle im Team, Profilbild 256 px aus dem Browser, max. 300 KB, in MongoDB).
 
 ### Nicht umgesetzt (README Kapitel 2, «Abgrenzung»)
 
