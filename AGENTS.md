@@ -26,7 +26,7 @@ Prototyp für das Modul **Prototyping (ZHAW)**, Autor: Aakash Sethi.
 - Jede Post-Abfrage enthält die `teamId` des angemeldeten Kontos (`imTeam(locals)` in `konten.js`).
 - Netlify: `netlify.toml` (Build-Befehl, Ausgabeordner `build`, Node 24)
 - Live-URL: https://contentplannnner.netlify.app (deployt automatisch bei jedem Push auf `main`). Öffentlich ohne Netlify-Login (Schutz am 01.12.2026 ausgeschaltet).
-- **Netlify-Credits aufgebraucht (Stand 08.12.2026, wieder ab 28.12.2026):** Live läuft noch die Version von AP9. Gearbeitet wird auf dem Branch `dev`; `main` wird erst nach Aakashs OK gemergt, wenn Netlify wieder baut (jeder Push auf `main` verbraucht Credits). Keine Pull Requests öffnen (Deploy Previews kosten ebenfalls). Getestet wird bis dahin lokal (`npm run dev`).
+- **Netlify-Credits aufgebraucht (Stand 08.12.2026, wieder ab 28.12.2026):** Live läuft noch die Version von AP9. Gearbeitet wird auf dem Branch `dev`; `main` wird erst nach Aakashs OK gemergt, wenn Netlify wieder baut (jeder Push auf `main` verbraucht Credits). Keine Pull Requests öffnen (Deploy Previews kosten ebenfalls). Getestet wird bis dahin lokal (`npm run dev`). **Deployment (Merge `dev` → `main`) macht Aakash am 29.01.2027.**
 - Paketmanager: npm
 - Import-Alias: `#lib` bzw. `#lib/*` (in `package.json` unter `imports` definiert)
 
@@ -68,6 +68,7 @@ scripts/testdaten.js  `npm run testdaten`: Demo-Team + Beispielposts neu, Testko
 static/              Dateien, die 1:1 ausgeliefert werden (fonts/: Days One, Basic, Lizenztexte)
 netlify.toml         Build-Einstellungen für Netlify
 docs/
+  video-drehbuch.md  Ablauf und Sprechtext fürs Video (ca. 6 Min., max. 10), Aakash nimmt auf
   ki-einsatz.md      Protokoll des KI-Einsatzes (nach jedem Arbeitspaket)
   user-stories.md    23 User Stories mit Akzeptanzkriterien, MoSCoW, Rückverfolgung zu Code und Tests
   plans/             freigegebene Arbeitspaket-Pläne (APx-name.md)
@@ -100,7 +101,7 @@ Ordner, die es noch nicht gibt, entstehen mit dem ersten Arbeitspaket, das sie b
 - **AP9 (02.12.2026):** Einplanen als Panel im Dashboard an Stelle der Ideen-Ablage (auch aus dem Board), Platzhalter «Post landet hier», im Panel nur In Arbeit/Geplant; alle Erfolgsmeldungen als Toast unten (bleibt bis Schliessen), «Rückgängig» nach Einplanen und «Weiter zu …».
 - **AP10 (02.12.2026, Wunsch von Aakash):** Post-Karten im Board per Drag & Drop zwischen In Arbeit, Geplant und Veröffentlicht, in alle Richtungen; «Rückgängig» auf den genauen Status vorher (`&vorher=` in der Adresse); «Weiter zu …» bleibt für Tastatur und Handy.
 - **AP11 (02.12.2026):** Login und Teams mit Einladungscode; Rollen Admin (sieht Code) und Mitglied; ein Team pro Person; Demo-Team mit vier Testkonten, Passwort nur in `.env` (`TESTDATEN_PASSWORT`), bei der Abgabe auf Moodle angeben. «Invite-Code» heisst in der App «Einladungscode».
-- **Netlify-Pause (08.12.2026):** Arbeit auf `dev` bis 28.12.; Evaluation lokal auf Aakashs Laptop, getesteter Stand mit Git-Tag, danach separat deployt.
+- **Netlify-Pause (08.12.2026):** Arbeit auf `dev` bis zum Deployment (laut Aakash am 24.12. festgelegt: 29.01.2027); Evaluation lokal auf Aakashs Laptop, getesteter Stand mit Git-Tag, danach separat deployt.
 - **AP15 (08.12.2026):** Zusätzliche Methoden: Unit-Tests mit Vitest (`npm test`) und User Stories mit Akzeptanzkriterien.
 - **AP16 (09.12.2026):** 16 Standard-Kategorien mit Farben; alle Mitglieder können beim Notieren eigene anlegen (gelten fürs Team); Admin entfernt eigene; farbige Etiketten auf allen Karten.
 - **AP17 (09.12.2026, freigegeben):** Optik nach Figma, Animationen, Notieren ohne Seitenwechsel, erste Schritte und leere Zustände.

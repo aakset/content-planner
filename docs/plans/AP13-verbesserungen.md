@@ -20,7 +20,7 @@ Freigegeben von Aakash am 24.12.2026 («Gameplan erstellen und beginnen, bis End
 | Produkt-Erweiterungen | 15 | 5 Erweiterungen | + Mehrere Kategorien, + Profil (beide mit Bezug zur Evaluation) |
 | Zusätzliche Methoden | 10 | Tests, User Stories, SUS, Testfälle | – |
 | Projektorganisation | 5 | Issues, Tags, Commits | Issues am Schluss schliessen (nach OK) |
-| **Voraussetzung** «online zugängliche App» | – | live nur AP9-Stand | ab 28.12. `dev` → `main` mergen (Aakash gibt OK) |
+| **Voraussetzung** «online zugängliche App» | – | live nur AP9-Stand | am 29.01.2027 `dev` → `main` mergen (Aakash) |
 | **Voraussetzung** Urheberrecht | – | Favicon offen | eigenes Favicon |
 
 ## Reihenfolge
@@ -46,7 +46,7 @@ Freigegeben von Aakash am 24.12.2026 («Gameplan erstellen und beginnen, bis End
    - Screenshots neu, README, User Stories, KI-Protokoll
    - Drehbuch fürs Video (`docs/video-drehbuch.md`)
    - Vorschläge für weitere Funktionen an Aakash
-7. **Ab 28.12. (Aakash):**
+7. **Am 29.01.2027 (Aakash):**
    - OK für den Merge `dev` → `main`
    - Netlify-Deploy prüfen
    - getestete Version (`evaluation-v1`) separat deployen
