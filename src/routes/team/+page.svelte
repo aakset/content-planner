@@ -23,6 +23,8 @@
 	let farbe = $derived(profil.farbe);
 	let name = $derived(profil.name);
 	let bildGewaehlt = $state(false);
+	/** Name der gewählten Datei (wie auf dem Gerät, vor dem Verkleinern) */
+	let dateiname = $state('');
 	/** Vorschau des gewählten Bilds (Adresse im Browser), bis es hochgeladen ist */
 	let vorschau = $state('');
 
@@ -45,6 +47,7 @@
 		const feld = event.currentTarget;
 		const datei = feld.files?.[0];
 		bildGewaehlt = Boolean(datei);
+		dateiname = datei?.name ?? '';
 		if (!datei) return;
 		try {
 			const bitmap = await createImageBitmap(datei);
@@ -226,6 +229,7 @@
 				await update();
 				if (result.type === 'redirect') {
 					bildGewaehlt = false;
+					dateiname = '';
 					vorschau = '';
 				}
 			}}
@@ -238,16 +242,21 @@
 				<Avatar person={ich} gross />
 			{/if}
 			<div>
-				<label class="unsichtbar" for="profil-bild">Bild auswählen</label>
-				<input
-					id="profil-bild"
-					name="bild"
-					type="file"
-					accept="image/jpeg,image/png,image/webp"
-					onchange={bildVerkleinern}
-					aria-invalid={form?.bildFehler ? 'true' : undefined}
-					aria-describedby="bild-hinweis{form?.bildFehler ? ' bild-fehler' : ''}"
-				/>
+				<!-- Eigener Knopf statt des Standard-Felds, dessen Text je nach Browser und Sprache anders ist -->
+				<div class="datei-zeile">
+					<input
+						id="profil-bild"
+						class="datei"
+						name="bild"
+						type="file"
+						accept="image/jpeg,image/png,image/webp"
+						onchange={bildVerkleinern}
+						aria-invalid={form?.bildFehler ? 'true' : undefined}
+						aria-describedby="bild-hinweis{form?.bildFehler ? ' bild-fehler' : ''}"
+					/>
+					<label class="knopf knopf-hell datei-knopf" for="profil-bild">Bild auswählen</label>
+					<span class="dateiname">{dateiname || 'Kein Bild ausgewählt'}</span>
+				</div>
 				<p class="hinweis" id="bild-hinweis">JPG, PNG oder WebP. Das Bild wird quadratisch zugeschnitten.</p>
 				{#if form?.bildFehler}<p class="feld-fehler" id="bild-fehler">{form.bildFehler}</p>{/if}
 				<button class="knopf knopf-hell" type="submit" disabled={!bildGewaehlt}>Bild hochladen</button>
@@ -521,10 +530,40 @@
 		gap: 1rem;
 	}
 
-	.bild input[type='file'] {
-		padding: 0.3rem 0;
-		border: none;
+	.datei-zeile {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.6rem;
+	}
+
+	/* Feld unsichtbar, aber mit Tastatur erreichbar; das Label öffnet die Dateiauswahl */
+	.datei {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		opacity: 0;
+	}
+
+	.datei-knopf {
+		padding: 0.35rem 0.9rem;
 		font-size: 0.9rem;
+		cursor: pointer;
+	}
+
+	.datei:focus-visible + .datei-knopf {
+		outline: 2px solid var(--c-fokus);
+		outline-offset: 2px;
+	}
+
+	.datei[aria-invalid='true'] + .datei-knopf {
+		border-color: var(--c-fehler);
+		border-width: 2px;
+	}
+
+	.dateiname {
+		font-size: 0.9rem;
+		color: var(--c-text-grau);
 	}
 
 	.neu-vorschau {

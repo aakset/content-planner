@@ -464,7 +464,7 @@ _[TODO Aakash: Eintrag prüfen]_
 - **Nachweise:**
 
   ![Kategorie wählen oder neu anlegen](docs/screenshots/kategorien.png)  
-  *Idee notieren: 16 Standard-Kategorien und zwei eigene als farbige Chips, darunter «+ Neue Kategorie» mit Eingabefeld.*
+  *Idee notieren: 16 Standard-Kategorien und die eigene Kategorie «Trainingslager» als farbige Chips, darunter «+ Neue Kategorie» mit Eingabefeld.*
 
   Geprüft mit 25 Anfragen und zwei Testkonten in einem Team (u. a. neue Kategorie für das ganze Team sichtbar, gleicher Name in anderer Schreibweise ergibt keine Doublette, Mitglied kann nicht entfernen, Standard-Kategorie nicht entfernbar, Post behält entfernte Kategorie) sowie 11 zusätzlichen Unit-Tests (`npm test`). Dabei fiel auf, dass nach dem Entfernen eine Farbe doppelt vergeben wurde; behoben und mit einem Test abgesichert (siehe KI-Protokoll).
 - **Bezug zur Evaluation:** Nein. Aus dem eigenen Test des Autors vor der Evaluation (Kategorien zu eng für Social Media).

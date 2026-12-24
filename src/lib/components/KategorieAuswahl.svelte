@@ -15,6 +15,9 @@
 	// Was gerade angekreuzt ist: startet mit den gespeicherten bzw. eingegebenen Kategorien
 	// und folgt ihnen, wenn das Formular neu kommt (z. B. nach einem Fehler)
 	let angekreuzt = $derived([...gewaehlt]);
+	// Offen, wenn schon ein Name eingetippt ist (z. B. nach einem Fehler). Mit bind:open bleibt es offen,
+	// wenn man danach eine Kategorie ankreuzt (ein festes open={…} klappte es dabei wieder zu).
+	let neuOffen = $derived(neu !== '');
 	const voll = $derived(angekreuzt.length >= KATEGORIEN_PRO_POST);
 
 	/** @type {import('#lib/config.js').Kategorie[]} */
@@ -43,7 +46,7 @@
 		{/each}
 	</div>
 
-	<details class="neu" open={neu !== ''}>
+	<details class="neu" bind:open={neuOffen}>
 		<summary>+ Neue Kategorie</summary>
 		<label class="unsichtbar" for="{id}-neu">Name der neuen Kategorie</label>
 		<input
