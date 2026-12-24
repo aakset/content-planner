@@ -37,6 +37,12 @@
 		`Diese Woche ${z.geplant === 1 ? 'ist 1 Post' : `sind ${z.geplant} Posts`} geplant, ` +
 			`${z.inArbeit} in Arbeit und ${z.ideen} ${z.ideen === 1 ? 'Idee' : 'Ideen'} in der Ablage.`
 	);
+	// Vergessene Posts (Tag vorbei, nicht veröffentlicht): eigener Satz, nur wenn es welche gibt
+	const vergessenSatz = $derived(
+		z.vergessen === 0
+			? ''
+			: `${z.vergessen === 1 ? '1 Post ist' : `${z.vergessen} Posts sind`} schon vorbei, aber noch nicht als veröffentlicht markiert.`
+	);
 </script>
 
 <svelte:head>
@@ -46,6 +52,9 @@
 <header class="begruessung">
 	<h1>{data.gruss}</h1>
 	<p>{satz}</p>
+	{#if vergessenSatz}
+		<p class="vergessen">⚠ {vergessenSatz} <a href="/board">In «Alle Posts» nachführen</a></p>
+	{/if}
 </header>
 
 {#if ersteSchritteZeigen}
@@ -115,6 +124,16 @@
 </div>
 
 <style>
+	.vergessen {
+		margin-top: 0.3rem;
+		color: var(--c-fehler);
+		font-weight: 600;
+	}
+
+	.vergessen a {
+		color: inherit;
+	}
+
 	.begruessung {
 		margin-bottom: 2rem;
 	}

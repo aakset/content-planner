@@ -142,5 +142,15 @@ export function naechsterStatus(status) {
 /** Status eingeplanter Posts: zwischen diesen Spalten lassen sich Karten im Board ziehen. */
 export const STATUS_EINGEPLANT = STATUS.filter((s) => s.id !== 'idee');
 
+/**
+ * Vergessener Post (seit AP13, User Journey Schritt 4): Der Tag ist vorbei, aber der Post
+ * steht noch auf «In Arbeit» oder «Geplant». Heute zählt noch nicht als vorbei.
+ * @param {{ status: string, datum: string }} post
+ * @param {string} heute  «JJJJ-MM-TT» in Schweizer Zeit
+ */
+export function istVergessen(post, heute) {
+	return (post.status === 'in_arbeit' || post.status === 'geplant') && post.datum !== '' && post.datum < heute;
+}
+
 /** Status, die beim Einplanen im Dashboard wählbar sind (wie im Mockup). */
 export const STATUS_EINPLANEN = STATUS.filter((s) => s.id === 'in_arbeit' || s.id === 'geplant');

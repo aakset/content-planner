@@ -19,7 +19,8 @@
 	<p class="unter">Schön, dass du wieder da bist!</p>
 
 	{#if fehler.allgemein}
-		<Meldung art="fehler">{fehler.allgemein}</Meldung>
+		<!-- Wer noch kein Konto hat, landet oft hier (Evaluation I-7): gleich den Weg anbieten -->
+		<Meldung art="fehler">{fehler.allgemein} Noch kein Konto? <a href="/registrieren">Konto erstellen</a></Meldung>
 	{/if}
 
 	<form method="POST" use:enhance novalidate>
@@ -53,7 +54,9 @@
 		<button class="knopf breit" type="submit">Anmelden</button>
 	</form>
 
-	<p class="wechsel">Noch kein Konto? <a href="/registrieren">Konto erstellen</a></p>
+	<!-- Als Knopf statt als kleiner Link, damit neue Personen ihn finden (Evaluation I-7) -->
+	<p class="oder"><span>Noch kein Konto?</span></p>
+	<a class="knopf knopf-hell neu" href="/registrieren">Konto erstellen</a>
 </AnmeldeRahmen>
 
 <style>
@@ -88,17 +91,26 @@
 		border-color: var(--c-dunkel);
 	}
 
-	.wechsel {
-		margin-top: 1.5rem;
+	.oder {
+		display: flex;
+		align-items: center;
+		gap: 0.8rem;
+		margin: 1.6rem 0 0.8rem;
+		font-size: 0.9rem;
+		color: var(--c-text-grau);
+	}
+
+	.oder::before,
+	.oder::after {
+		content: '';
+		flex: 1;
+		border-top: 1px solid var(--c-rand);
+	}
+
+	.neu {
+		display: block;
+		width: 100%;
 		text-align: center;
-	}
-
-	.wechsel a {
-		font-family: var(--font-heading);
 		text-decoration: none;
-	}
-
-	.wechsel a:hover {
-		text-decoration: underline;
 	}
 </style>

@@ -3,7 +3,7 @@ import { allePosts, postLaden, postSpeichern, statusSetzen } from '#lib/server/p
 import { leseFormular, pruefePost } from '#lib/server/pruefung.js';
 import { imTeam, mitgliederIds } from '#lib/server/konten.js';
 import { kategorieNamen } from '#lib/server/kategorien.js';
-import { STATUS_EINGEPLANT, STATUS_EINPLANEN } from '#lib/config.js';
+import { STATUS_EINGEPLANT, STATUS_EINPLANEN, istVergessen } from '#lib/config.js';
 import { toastAusAdresse } from '#lib/toast.js';
 import { mitMeldung, zurueckAdresse } from '#lib/adresse.js';
 import {
@@ -61,8 +61,11 @@ export async function load({ url, locals }) {
 		zahlen: {
 			geplant: anzahlDieseWoche('geplant'),
 			inArbeit: anzahlDieseWoche('in_arbeit'),
-			ideen: ideen.length
+			ideen: ideen.length,
+			// auch aus früheren Wochen, damit nichts unbemerkt liegen bleibt
+			vergessen: eingeplant.filter((post) => istVergessen(post, heute)).length
 		},
+		heute, // für die Markierung vergessener Posts auf den Karten
 		woche: {
 			montag,
 			titel: wochenTitel(montag),

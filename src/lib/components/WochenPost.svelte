@@ -3,7 +3,7 @@
 	import { ohneMeldung } from '#lib/adresse.js';
 	import Avatar from '#lib/components/Avatar.svelte';
 	import KategorieEtiketten from '#lib/components/KategorieEtiketten.svelte';
-	import { findePerson, PLATTFORMEN, STATUS } from '#lib/config.js';
+	import { findePerson, istVergessen, PLATTFORMEN, STATUS } from '#lib/config.js';
 
 	/**
 	 * Kleine Karte für einen Post im Wochenraster: Plattform-Streifen, Plattform, Titel,
@@ -15,6 +15,8 @@
 	const plattform = $derived(PLATTFORMEN.find((p) => p.id === post.plattform));
 	const status = $derived(STATUS.find((s) => s.id === post.status));
 	const person = $derived(findePerson(post.zustaendig, page.data.mitglieder));
+	// Tag vorbei, aber nicht veröffentlicht (heute kommt vom Server, Schweizer Zeit)
+	const vergessen = $derived(istVergessen(post, page.data.heute ?? ''));
 </script>
 
 <a
@@ -33,9 +35,17 @@
 	<span class="titel">{post.titel}</span>
 	<KategorieEtiketten namen={post.kategorien} kompakt />
 	<span class="status status-{post.status}">{status?.name ?? ''}</span>
+	{#if vergessen}<span class="vergessen">⚠ Noch nicht veröffentlicht?</span>{/if}
 </a>
 
 <style>
+	.vergessen {
+		font-size: 0.75rem;
+		font-weight: 600;
+		line-height: 1.25;
+		color: var(--c-fehler);
+	}
+
 	.karte {
 		display: flex;
 		flex-direction: column;

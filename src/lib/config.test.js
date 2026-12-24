@@ -7,6 +7,7 @@ import {
 	findeKategorie,
 	findePerson,
 	initialen,
+	istVergessen,
 	naechsteFarbe,
 	naechsterStatus,
 	STANDARD_KATEGORIEN,
@@ -84,5 +85,28 @@ describe('Kategorien', () => {
 		// Kategorie mit Farbe 1 entfernt, Kategorie mit Farbe 2 bleibt: die neue bekommt Farbe 1, nicht nochmals Farbe 2
 		expect(naechsteFarbe([{ name: 'Trainingslager', farbe: EIGENE_FARBEN[1] }])).toBe(EIGENE_FARBEN[0]);
 		expect(naechsteFarbe([{ name: 'A', farbe: EIGENE_FARBEN[0] }, { name: 'B', farbe: EIGENE_FARBEN[2] }])).toBe(EIGENE_FARBEN[1]);
+	});
+});
+
+describe('istVergessen (Tag vorbei, nicht veröffentlicht)', () => {
+	const heute = '2026-12-24';
+
+	test('geplant oder in Arbeit und Tag vorbei: vergessen', () => {
+		expect(istVergessen({ status: 'geplant', datum: '2026-12-23' }, heute)).toBe(true);
+		expect(istVergessen({ status: 'in_arbeit', datum: '2026-11-30' }, heute)).toBe(true);
+	});
+
+	test('heute und später: noch nicht vergessen', () => {
+		expect(istVergessen({ status: 'geplant', datum: '2026-12-24' }, heute)).toBe(false);
+		expect(istVergessen({ status: 'geplant', datum: '2027-01-02' }, heute)).toBe(false);
+	});
+
+	test('veröffentlichte Posts und Ideen nie', () => {
+		expect(istVergessen({ status: 'veroeffentlicht', datum: '2026-12-01' }, heute)).toBe(false);
+		expect(istVergessen({ status: 'idee', datum: '' }, heute)).toBe(false);
+	});
+
+	test('ohne Datum von heute (leer) nichts markieren', () => {
+		expect(istVergessen({ status: 'geplant', datum: '2026-12-01' }, '')).toBe(false);
 	});
 });

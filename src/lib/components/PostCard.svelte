@@ -3,7 +3,7 @@
 	import { page } from '$app/state';
 	import Avatar from '#lib/components/Avatar.svelte';
 	import KategorieEtiketten from '#lib/components/KategorieEtiketten.svelte';
-	import { findePerson, naechsterStatus, PLATTFORMEN } from '#lib/config.js';
+	import { findePerson, istVergessen, naechsterStatus, PLATTFORMEN } from '#lib/config.js';
 	import { kurzDatum } from '#lib/datum.js';
 
 	/**
@@ -37,6 +37,8 @@
 	// Mitglieder des Teams kommen aus +layout.server.js
 	const person = $derived(findePerson(post.zustaendig, page.data.mitglieder));
 	const naechster = $derived(naechsterStatus(post.status));
+	// Tag vorbei, aber nicht veröffentlicht (heute kommt vom Server, Schweizer Zeit)
+	const vergessen = $derived(istVergessen(post, page.data.heute ?? ''));
 </script>
 
 <article
@@ -56,6 +58,7 @@
 			<span class="plattform">{plattform?.name ?? ''}</span>
 			<span class="titel">{post.titel}</span>
 			<span class="datum">{kurzDatum(post.datum)}</span>
+			{#if vergessen}<span class="vergessen">⚠ Noch nicht veröffentlicht?</span>{/if}
 			<span class="etikett"><KategorieEtiketten namen={post.kategorien} /></span>
 		</div>
 		{#if person}
@@ -72,6 +75,13 @@
 </article>
 
 <style>
+	.vergessen {
+		font-size: 0.75rem;
+		font-weight: 600;
+		line-height: 1.25;
+		color: var(--c-fehler);
+	}
+
 	.karte {
 		padding: 0.7rem 0.8rem 0.7rem 1rem;
 		border-left: 6px solid var(--c-rand);
