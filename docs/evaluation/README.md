@@ -37,7 +37,7 @@ Abgeleitet aus den Annahmen (README Kap. 2) und den User Stories ([docs/user-sto
 ## Stichprobe
 
 - Im Unterricht mindestens **2 Mitstudierende**, die den Prototyp noch nicht kennen (Vorgabe Aufgabenblatt).
-- Ziel **5 Testpersonen** insgesamt; wenn möglich zusätzlich Personen aus der Zielgruppe (betreuen Social Media für einen Verein, eine Studierendengruppe oder einen kleinen Betrieb).
+- Ziel **4 Testpersonen** insgesamt; wenn möglich zusätzlich Personen aus der Zielgruppe (betreuen Social Media für einen Verein, eine Studierendengruppe oder einen kleinen Betrieb).
 - Pro Person festhalten (anonym, Code TP1–TP5): Alter in Jahren (ungefähr), Rolle (Studium, Verein, Betrieb), Erfahrung mit Social-Media-Planung (keine / etwas / viel).
 
 ## Vorbereitung vor jeder Testperson (ca. 1 Minute)

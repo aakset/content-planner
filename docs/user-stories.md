@@ -212,6 +212,7 @@ Nicht umgesetzt, weil es E-Mail-Versand bräuchte; siehe README Kap. 2 «Abgrenz
 **Als** Mitglied **möchte ich** einen eingeplanten Post ändern oder löschen, **damit** der Plan aktuell bleibt.
 
 - Gegeben ich öffne einen Post, dann kann ich alle Angaben inklusive Kategorie und Notiz ändern und speichern («Post gespeichert.»).
+- Auch eine Idee lässt sich über ihren Titel öffnen, ändern oder löschen (seit 25.12.2026; vorher hatte die Ideen-Karte nur «Einplanen»).
 - Wenn ich «Löschen» klicke, dann fragt die App nach, und erst danach ist der Post weg («Post gelöscht.»).
 - Wenn ich etwas geändert, aber nicht gespeichert habe und die Seite verlasse, dann fragt die App «Deine Änderungen sind noch nicht gespeichert. Seite trotzdem verlassen?» (beim Schliessen oder Neuladen fragt der Browser); «Abbrechen» verwirft ohne Rückfrage (seit S-2).
 
