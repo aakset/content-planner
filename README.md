@@ -9,7 +9,7 @@
 | GitHub-Repository | https://github.com/aakset/content-planner |
 | Aktuelle App | https://contentplannnner.netlify.app _[TODO Aakash: Bis zum Deployment am 29.01.2027 läuft dort noch der Stand von AP9; danach diesen Hinweis löschen]_ |
 | Video | _[TODO Aakash: Dateiname des Videos (Abgabe als Datei auf Moodle), aufgenommen nach dem [Drehbuch](docs/video-drehbuch.md)]_ |
-| Getestete Version | Git-Tag [`evaluation-v1`](https://github.com/aakset/content-planner/tree/evaluation-v1) (Branch `dev`). Getestet lokal, weil Netlify ab dem 08.12.2026 nicht mehr baute (Credits aufgebraucht). _[TODO Aakash: Link auf das separate Deployment dieses Stands nach dem Deployment am 29.01.2027 ergänzen]_ |
+| Getestete Version | Git-Tags [`evaluation-v1`](https://github.com/aakset/content-planner/tree/evaluation-v1) (Runde 1) und [`evaluation-v2`](https://github.com/aakset/content-planner/tree/evaluation-v2) (Runde 2), Branch `dev`. Getestet lokal, weil Netlify ab dem 08.12.2026 nicht mehr baute (Credits aufgebraucht). _[TODO Aakash: Link auf das separate Deployment dieses Stands nach dem Deployment am 29.01.2027 ergänzen]_ |
 | Testzugänge | Demo-Team «TV Musterhausen» mit vier Testkonten (Lea Mustermann als Admin, Tim, Sara, Oli), z. B. `lea@musterhausen.test`. Das Passwort steht bewusst nicht im öffentlichen Repository; es wird bei der Abgabe auf Moodle mitgeliefert. Alternativ ein eigenes Konto registrieren und ein Team erstellen. |
 | Figma / Referenz-Mockup | [Figma-Prototyp (klickbar)](https://www.figma.com/proto/tQ42FcbI6El99cKelcj09L/Content-Planer-Mockup?node-id=1-7&p=f&viewport=-211%2C239%2C0.1&t=KktlcfWTkZNC5a1k-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A3&page-id=0%3A1) · PDF-Export: [Content-Planer Mockup.pdf](Content-Planer%20Mockup.pdf) |
 | Weitere Artefakte [Optional] | Ideenfindung (Problemräume, Problemraum-Analyse, HMW, Recherche): [docs/artefakte/ideenfindung.pdf](docs/artefakte/ideenfindung.pdf) · Skizzieren (Proto-Personas, Crazy 8s, Skizzen, User Journey Map): [docs/artefakte/skizzieren.pdf](docs/artefakte/skizzieren.pdf) · UI-Prototyp Woche 10 (Workflows, Designentscheide): [docs/artefakte/ui-prototyp-woche10.pdf](docs/artefakte/ui-prototyp-woche10.pdf), Flowcharts als draw.io-Datei: [docs/artefakte/workflows.drawio](docs/artefakte/workflows.drawio) · Projektboard: [Issues](https://github.com/aakset/content-planner/issues) und [Meilensteine](https://github.com/aakset/content-planner/milestones) · User Stories: [docs/user-stories.md](docs/user-stories.md) · Arbeitspaket-Pläne: [docs/plans/](docs/plans/) · KI-Protokoll: [docs/ki-einsatz.md](docs/ki-einsatz.md) |
@@ -69,10 +69,11 @@ Beschreibt die Lösungsidee.
 - **Abgrenzung [Optional]:** Der Prototyp deckt den Hauptworkflow ab: Idee notieren → einplanen (Datum, Uhrzeit, zuständige Person, Plattform) → in der Wochenansicht sehen → Status bis «Veröffentlicht» weiterschalten. Nicht umgesetzt sind (Stand 24.12.2026; die nicht umgesetzten User Stories stehen in [docs/user-stories.md](docs/user-stories.md)):
   - **Rund ums Konto:** Passwort vergessen, E-Mail-Adresse bestätigen, Team wechseln oder verlassen, Mitglieder entfernen, mehrere Teams pro Person.
   - **Handy-Version nur zum Notieren** (Quick-Note aus den Skizzen). Der Prototyp passt sich schmalen Bildschirmen an, eine eigene Handy-Ansicht gibt es nicht.
-  - **Kalender mit Drag & Drop** (Crazy 8s): Ideen per Ziehen auf einen Tag einplanen. Umgesetzt ist Drag & Drop nur für den Status im Board ([Kap. 4.1.2](#412-karten-im-board-per-drag--drop-verschieben)).
+  - **Kalender mit Drag & Drop** (Crazy 8s, in der Evaluation auch von TP3 gewünscht, S-1): Ideen per Ziehen auf einen Tag einplanen. Umgesetzt ist Drag & Drop nur für den Status im Board ([Kap. 4.1.2](#412-karten-im-board-per-drag--drop-verschieben)).
   - **«Für dich diese/nächste Woche»** (Mockup S. 3–5): eine persönliche Übersicht der eigenen Aufgaben.
   - **Hinweis aus der User Journey Map:** Warnung, wenn ein Tag schon belegt ist (US-14). Vergessene Posts hervorheben (US-21) ist seit AP13 umgesetzt ([Kap. 4.1.8](#418-vergessene-posts-hervorheben)).
   - Suche und Filter.
+  - **Ein Beitrag für mehrere Plattformen** (Wunsch von TP3, S-10): Heute hat jeder Post genau eine Plattform; für Instagram und TikTok braucht es zwei Posts.
   - **«Weiter zu …» direkt auf den Karten im Dashboard** (heute im Board und auf der Bearbeiten-Seite).
   - Tatsächliches Veröffentlichen auf Instagram oder TikTok: Der Planer verfolgt nur den Status.
 
@@ -324,7 +325,7 @@ Fasst die technische Realisierung zusammen.
 
 > **Hinweis:** Die Evaluation muss nachvollziehbar dokumentiert sein. Belegt die beschriebenen Beobachtungen und Resultate durch geeignete Nachweise und verlinkt diese im Feld «Nachweise». Die Materialien können im Repository abgelegt oder im Anhang aufgeführt werden. Personenbezogene Angaben sind zu anonymisieren.
 
-- **Getestete Version:** Git-Tag [`evaluation-v1`](https://github.com/aakset/content-planner/tree/evaluation-v1) auf Branch `dev`, lokal mit `npm run dev` auf dem Laptop des Testleiters (Netlify baute ab dem 08.12.2026 nicht mehr). Jede Testperson startet ohne Konto; vor jeder Person löscht `npm run testdaten` die Testkonten der letzten Runde. Link auf das separate Deployment siehe [Projektübersicht](#projektübersicht--zugänge).
+- **Getestete Version:** Runde 1: Git-Tag [`evaluation-v1`](https://github.com/aakset/content-planner/tree/evaluation-v1); Runde 2 (nach den Verbesserungen): [`evaluation-v2`](https://github.com/aakset/content-planner/tree/evaluation-v2). Beide auf Branch `dev`, lokal mit `npm run dev` auf dem Laptop des Testleiters (Netlify baute ab dem 08.12.2026 nicht mehr). Jede Testperson startet ohne Konto; vor jeder Person löscht `npm run testdaten` die Testkonten der letzten Runde. Link auf das separate Deployment siehe [Projektübersicht](#projektübersicht--zugänge).
 - **Ziele der Prüfung:** Die Evaluation prüft die Annahmen aus [Kap. 2](#2-lösungsidee) und die zentralen User Stories ([docs/evaluation/README.md](docs/evaluation/README.md)):
   - F1: Schaffen neue Nutzende ohne Hilfe den Einstieg (Konto erstellen, Team gründen)?
   - F2: Ist verständlich, wie neue Leute über den Einladungscode ins Team kommen?
@@ -333,7 +334,7 @@ Fasst die technische Realisierung zusammen.
   - F5: Wird der Stand bis «Veröffentlicht» nachgeführt, und über welchen Weg (Knopf «Weiter zu …», Ziehen im Board, Bearbeiten-Seite)?
   - F6: Wie gebrauchstauglich wirkt die App insgesamt (SUS)?
 - **Vorgehen:** Moderierter Test vor Ort am Laptop, etwa 10 Minuten pro Person, mit lautem Denken. Die Aufgaben liegen schriftlich vor. Der Testleiter greift möglichst nicht ein und gibt erst nach etwa 2 Minuten ohne Fortschritt einen Hinweis; diskutiert wird am Schluss. Erhoben werden pro Aufgabe Erfolg (selbständig, mit Hinweis, nicht gelöst), Zeit, Fehler und Umwege sowie der gewählte Weg. Die fünf Aufgaben bilden zusammen den ganzen Ablauf der App, vom eigenen Konto bis zum veröffentlichten Post; bei Aufgabe 2 spielt der Testleiter das neue Mitglied Mia und tritt in einem privaten Browserfenster mit dem Code bei. Am Schluss folgen der Fragebogen System Usability Scale (SUS) und vier Abschlussfragen. Festgehalten wird pro Person in einem Protokoll mit Feedback Grid; ausgewertet wird mit einer Issue Map mit Schweregrad 0–4 nach Nielsen. Unterlagen: [Testplan](docs/evaluation/README.md), [Testfälle mit Eingaben und erwarteten Ergebnissen](docs/evaluation/testfaelle.md), [Protokoll-Vorlage](docs/evaluation/protokoll-vorlage.md), [SUS](docs/evaluation/sus.md), [Auswertung](docs/evaluation/auswertung.md).
-- **Stichprobe:** Geplant sind 5 Testpersonen, davon mindestens 2 Mitstudierende im Unterricht, die den Prototyp noch nicht kennen, und wenn möglich Personen, die Social Media für einen Verein oder ein kleines Team betreuen. Pro Person werden nur ein Code (TP1–TP5), das ungefähre Alter, die Rolle und die Erfahrung mit Social-Media-Planung erfasst. **Durchgeführt** wurden 2 Tests am 16.12.2026 in der Übung (Woche 14): TP1 (ca. 23, Studium, keine Erfahrung mit Social-Media-Planung) und TP2 (ca. 21, Studium, wenig Erfahrung); beide kannten den Prototyp vorher nicht. Personen aus einem Verein wurden nicht gefunden.
+- **Stichprobe:** Geplant sind 5 Testpersonen, davon mindestens 2 Mitstudierende im Unterricht, die den Prototyp noch nicht kennen, und wenn möglich Personen, die Social Media für einen Verein oder ein kleines Team betreuen. Pro Person werden nur ein Code (TP1–TP5), das ungefähre Alter, die Rolle und die Erfahrung mit Social-Media-Planung erfasst. **Durchgeführt** wurden 2 Tests am 16.12.2026 in der Übung (Woche 14): TP1 (ca. 23, Studium, keine Erfahrung mit Social-Media-Planung) und TP2 (ca. 21, Studium, wenig Erfahrung); beide kannten den Prototyp vorher nicht. In einer **zweiten Runde** am 24.12.2026 testete TP3 (29, freischaffende Social-Media-Managerin, viel Erfahrung) den verbesserten Stand, ohne Zeitmessung und ohne SUS (Bogen vergessen). Personen aus einem Verein wurden nicht gefunden. Zusätzlich hat die KI die Aufgaben am 25.12.2026 in einer Rolle durchgeklickt (TP4, **simuliert, keine Testperson**); dieser Durchgang liefert nur Befunde, die im Code nachgeprüft wurden, und zählt in keiner Kennzahl.
 - **Aufgaben/Szenarien:** ([Aufgabenblatt](docs/evaluation/aufgaben.md), als [PDF](docs/evaluation/aufgaben.pdf))
 
   _Ausgangslage:_ Sie sind Alex Muster und machen im Volleyballclub «VBC Seeblick» seit Kurzem die Beiträge für Instagram und TikTok. Bisher landen Ideen für Beiträge im Gruppenchat und gehen dort unter. Der Vorstand hat Ihnen deshalb diese App empfohlen. Die App ist im Browser bereits geöffnet; einen Zugang haben Sie noch nicht. Sie wollen die App für den Verein einrichten und die ersten Beiträge zusammen mit Mia organisieren, die Ihnen hilft. (Angaben fürs Testkonto stehen auf dem Aufgabenblatt.)
@@ -346,17 +347,17 @@ Fasst die technische Realisierung zusammen.
   Die Aufgaben vermeiden Begriffe aus der App («Konto erstellen», «Einladungscode», «einplanen», «Board», «Weiter zu …»), damit sie den Lösungsweg nicht verraten.
 - **Kennzahlen & Beobachtungen:**
 
-  | Aufgabe | Erfolg (selbständig) | Zeit TP1 / TP2 (s) | Fehler / Umwege |
+  | Aufgabe | Erfolg (selbständig) TP1–TP3 | Zeit TP1 / TP2 (s) | Fehler / Umwege |
   |---|---|---|---|
-  | A1 Konto und Team | 2/2 | 25 / 15 | 1 |
-  | A2 Mia einladen | 2/2 | 15 / 10 | 0 |
-  | A3 Idee festhalten | 2/2 | 30 / 40 | 0 |
-  | A4 Einplanen und zuteilen | 2/2 | 20 / 25 | 0 |
-  | A5 Bis «Veröffentlicht» | 2/2 | 10 / 15 | 0 |
+  | A1 Konto und Team | 3/3 | 25 / 15 | 1 (TP1) |
+  | A2 Mia einladen | 3/3 | 15 / 10 | 0 |
+  | A3 Idee festhalten | 3/3 | 30 / 40 | 0 |
+  | A4 Einplanen und zuteilen | 3/3 | 20 / 25 | 1 (TP3) |
+  | A5 Bis «Veröffentlicht» | 3/3 | 10 / 15 | 0 |
 
-  SUS: TP1 85, TP2 87,5, **Mittelwert 86,25** (Durchschnitt vieler Studien etwa 68, ab 80 gut). Beobachtungen: TP1 wollte sich zuerst anmelden, obwohl noch kein Konto da war (I-7). Beide fanden die Namen der Navigation unklar (I-1, I-2), und «Team» wirkte immer markiert (I-3). Beim Ziehen im Board hing der Link statt der Karte am Mauszeiger (I-4). Beide wünschten sich bis zu 3 Kategorien pro Post (I-5) und ein Profil mit Name, Rolle und Bild (I-6). Bei A5 wählte TP1 das Ziehen im Board; bei TP2 ist der Weg nicht notiert.
-- **Nachweise:** anonymisierte Protokolle [TP1](docs/evaluation/protokolle/TP1.md) und [TP2](docs/evaluation/protokolle/TP2.md) mit Rohdaten in [eingabe.md](docs/evaluation/protokolle/eingabe.md), ausgefüllte SUS-Bögen [TP1](docs/evaluation/protokolle/TP1-sus.pdf) und [TP2](docs/evaluation/protokolle/TP2-sus.pdf), Kennzahlen, Issue Map und bewertete Issues in der [Auswertung](docs/evaluation/auswertung.md), ausdruckbare Übersicht im [Auswertungsformular](docs/evaluation/auswertungsformular.pdf).
-- **Zusammenfassung der Resultate:** Beide Testpersonen lösten alle fünf Aufgaben selbständig (10 von 10), zusammen in rund 100 Sekunden pro Person, mit einem einzigen Umweg; der Ablauf von der Idee bis zum veröffentlichten Post ist also verständlich. Die Probleme lagen bei Benennung und Darstellung: Die Navigation war nach Fachbegriffen statt nach ihrem Inhalt benannt, der Teamname sah aus wie ein aktiver Menüpunkt, und das Ziehen sah falsch aus. Der SUS-Mittelwert von 86,25 spricht für eine gute Gebrauchstauglichkeit, ist bei zwei Mitstudierenden aber nur ein Hinweis.
+  SUS: TP1 85, TP2 87,5, **Mittelwert 86,25** (Durchschnitt vieler Studien etwa 68, ab 80 gut). Beobachtungen: TP1 wollte sich zuerst anmelden, obwohl noch kein Konto da war (I-7). Beide fanden die Namen der Navigation unklar (I-1, I-2), und «Team» wirkte immer markiert (I-3). Beim Ziehen im Board hing der Link statt der Karte am Mauszeiger (I-4). Beide wünschten sich bis zu 3 Kategorien pro Post (I-5) und ein Profil mit Name, Rolle und Bild (I-6). Bei A5 wählte TP1 das Ziehen im Board; bei TP2 ist der Weg nicht notiert. **Runde 2:** TP3 fand «Konto erstellen» direkt, wählte 3 Kategorien und zog die Karte in «Alle Posts» auf Anhieb; die Probleme aus Runde 1 traten nicht mehr auf. TP3 wollte die Idee aus der Ablage direkt auf den Freitag ziehen (S-1), vermisste die Uhrzeit auf den Karten (S-4) und eine Rückmeldung bei «Code kopieren» (S-5) und wünschte sich einen Beitrag für Instagram und TikTok zugleich (S-10).
+- **Nachweise:** anonymisierte Protokolle [TP1](docs/evaluation/protokolle/TP1.md), [TP2](docs/evaluation/protokolle/TP2.md) und [TP3](docs/evaluation/protokolle/TP3.md), der getrennt gekennzeichnete [KI-Durchgang TP4](docs/evaluation/protokolle/TP4-ki.md), Rohdaten in [eingabe.md](docs/evaluation/protokolle/eingabe.md), ausgefüllte SUS-Bögen [TP1](docs/evaluation/protokolle/TP1-sus.pdf) und [TP2](docs/evaluation/protokolle/TP2-sus.pdf), Kennzahlen, Issue Map und bewertete Issues in der [Auswertung](docs/evaluation/auswertung.md), ausdruckbare Übersicht im [Auswertungsformular](docs/evaluation/auswertungsformular.pdf).
+- **Zusammenfassung der Resultate:** Beide Testpersonen lösten alle fünf Aufgaben selbständig (10 von 10), zusammen in rund 100 Sekunden pro Person, mit einem einzigen Umweg; der Ablauf von der Idee bis zum veröffentlichten Post ist also verständlich. Die Probleme lagen bei Benennung und Darstellung: Die Navigation war nach Fachbegriffen statt nach ihrem Inhalt benannt, der Teamname sah aus wie ein aktiver Menüpunkt, und das Ziehen sah falsch aus. Der SUS-Mittelwert von 86,25 spricht für eine gute Gebrauchstauglichkeit, ist bei zwei Mitstudierenden aber nur ein Hinweis. In Runde 2 löste auch die Fachperson TP3 alle Aufgaben selbständig; die Verbesserungen aus Runde 1 wirken. Ihre Wünsche zeigen die Grenze des Prototyps für Profis: direktes Einplanen per Ziehen, Uhrzeiten auf den Karten, mehrere Plattformen pro Beitrag. «Für einen Verein ja», lautete ihr Fazit.
 - **Abgeleitete Verbesserungen:** priorisiert nach Schweregrad (Nielsen 0–4) und umgesetzt in AP13 (#6); Einzelheiten und Commits in der [Auswertung](docs/evaluation/auswertung.md#zusammenfassung-und-folgerungen).
   1. I-1, I-2 (Schweregrad 3 und 2): Navigation nach Inhalt benannt: «Wochenplan», «Alle Posts», «Team & Einstellungen». Umgesetzt.
   2. I-4 (3): beim Ziehen hängt die ganze Karte am Mauszeiger. Umgesetzt.
@@ -364,6 +365,13 @@ Fasst die technische Realisierung zusammen.
   4. I-5 (Idee): bis zu 3 Kategorien pro Post, siehe [Kap. 4.1.6](#416-bis-zu-drei-kategorien-pro-post). Umgesetzt.
   5. I-6 (Idee): Profil mit Name, Farbe, Rolle und Profilbild, siehe [Kap. 4.1.7](#417-profil-mit-rolle-und-profilbild). Umgesetzt.
   6. I-7 (2): «Konto erstellen» ist auf der Anmeldeseite ein eigener Knopf, und die Fehlermeldung bei falschen Angaben nennt den Weg dorthin. Umgesetzt.
+
+  Aus Runde 2 ([Auswertung, Runde 2](docs/evaluation/auswertung.md#runde-2-tp3-und-ki-durchgang)), ausgewählt von Aakash:
+
+  7. S-5 (2, TP3): «Code kopieren» meldet «Kopieren ging nicht, schreib den Code ab.», wenn der Browser die Zwischenablage sperrt. Umgesetzt.
+  8. S-3 (2, KI-Durchgang): Ein Klick auf «Titel» im Fenster «Idee notieren» aktiviert das Feld (doppelte ID behoben, auch für Screenreader). Umgesetzt.
+  9. S-7 (2, KI-Durchgang): Bei falschem Einladungscode verweist die Meldung auf «Neues Team erstellen». Umgesetzt.
+  10. Nicht umgesetzt: S-1 und S-10 (in der Abgrenzung), S-2, S-4, S-6, S-8, S-9 (offen, siehe Auswertung).
 
 ## 4. Erweiterungen [Optional]
 Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erweiterung einem der beiden Unterkapitel zu und beschreibt sie einzeln.
@@ -510,7 +518,7 @@ _[TODO Aakash: Eintrag prüfen]_
   *Idee notieren mit drei gewählten Kategorien; die übrigen sind gesperrt.*
 
   Geprüft mit 19 Anfragen an den eigenen Entwicklungsserver mit einem eigenen Testkonto (u. a. drei Kategorien inkl. einer neuen gespeichert, vier und keine abgelehnt, kompakte Anzeige «+2» im Wochenraster, Bearbeiten mit drei angekreuzten und gesperrten übrigen) und Unit-Tests für Mehrfachauswahl und Obergrenze (`npm test`).
-- **Bezug zur Evaluation:** Ja, Issue I-5: Beide Testpersonen wollten einer Idee mehr als eine Kategorie geben ([Auswertung](docs/evaluation/auswertung.md#bewertete-issues)).
+- **Bezug zur Evaluation:** Ja, Issue I-5: Beide Testpersonen wollten einer Idee mehr als eine Kategorie geben ([Auswertung](docs/evaluation/auswertung.md#bewertete-issues)). In Runde 2 wählte TP3 drei Kategorien und verstand die Grenze ohne Hilfe ([Runde 2](docs/evaluation/auswertung.md#runde-2-tp3-und-ki-durchgang)).
 
 #### 4.1.7 Profil mit Rolle und Profilbild
 _[TODO Aakash: Eintrag prüfen]_
@@ -621,11 +629,12 @@ _[TODO Aakash: Entwurf der KI prüfen und in deinen eigenen Worten bestätigen o
   - Werkzeuge des Agenten: Terminal (npm, git, curl, GitHub CLI `gh` für Issues und Meilensteine), Browser-Fenster der Desktop-App für Klicktests und Bildschirmfotos, Chrome im Headless-Modus für die Screenshots.
 - **Prüfung & Überarbeitung:**
   - Automatisch nach jedem Schritt: `svelte-check` (Typen) und Produktions-Build.
-  - Automatisierte Unit-Tests (seit AP15): `npm test` führt 81 Tests für Datumsrechnung, Prüfregeln, Toast, Status, Kategorien, Rücksprung-Adressen und Passwort-Hash aus ([Kap. 4.2.2](#422-automatisierte-tests-mit-vitest)).
+  - Automatisierte Unit-Tests (seit AP15): `npm test` führt 95 Tests für Datumsrechnung, Prüfregeln, Toast, Status, Kategorien, vergessene Posts, Profilbild-Prüfung, Rücksprung-Adressen und Passwort-Hash aus ([Kap. 4.2.2](#422-automatisierte-tests-mit-vitest)).
   - Tests durch den Agenten: alle Fehlerfälle der Formulare, Speichern, Löschen, ungültige IDs, Handybreite; für die Datums- und Wochenfunktionen 20 Einzeltests mit Grenzfällen (Jahreswechsel, Woche 53, Sommerzeit). Diese Tests fanden einen Fehler in der Begrüssung, bevor er sichtbar wurde.
   - Meine Abnahme: konkrete Browser-Tests pro Paket, meist auf Netlify. Der Agent hat danach in der Datenbank nachgesehen, ob die Tests Spuren hinterlassen haben, und zweimal nachgefragt, als das nicht der Fall war.
   - Fehler, die passiert sind, stehen offen im [Protokoll](docs/ki-einsatz.md#nicht-gut-gelaufen--korrigiert), z. B.: AP1 wurde zu früh als bestanden eingetragen; ein Testskript hat eine Test-Idee von mir überschrieben; ein Plan nahm eine veraltete SvelteKit-Schnittstelle an (vom Agenten beim Umsetzen im installierten Paket nachgeprüft und korrigiert).
-  - Urheberrecht/Quellen: Es wurden keine fremden Inhalte übernommen ausser den Open-Source-Bibliotheken (siehe [Kapitel 7](#7-anhang-optional)) und dem Svelte-Logo als Favicon aus der SvelteKit-Vorlage.
+  - Evaluation: Der Agent hat die Testunterlagen entworfen (Texte im Code nachgeprüft), meine Notizen in Protokolle übertragen, den SUS gerechnet und Schweregrade nur vorgeschlagen; die Tests mit echten Personen habe ich selbst geleitet. Zusätzlich hat die KI die Aufgaben einmal in einer vorgegebenen Rolle durchgeklickt ([KI-Durchgang TP4](docs/evaluation/protokolle/TP4-ki.md)). Dieser Durchgang ist als Simulation gekennzeichnet, zählt in keiner Kennzahl und liefert nur Befunde, die im Code nachgeprüft wurden.
+  - Urheberrecht/Quellen: Es wurden keine fremden Inhalte übernommen ausser den Open-Source-Bibliotheken und Schriften (siehe [Kapitel 7](#7-anhang-optional)); das Favicon ist eine eigene Gestaltung.
 
 ### 6.3 Reflexion
 _[TODO Aakash: Reflexion in eigenen Worten schreiben. Stichpunkte aus dem Protokoll als Grundlage:]_

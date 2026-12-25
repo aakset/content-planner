@@ -73,7 +73,7 @@ docs/
   ki-einsatz.md      Protokoll des KI-Einsatzes (nach jedem Arbeitspaket)
   user-stories.md    25 User Stories mit Akzeptanzkriterien, MoSCoW, Rückverfolgung zu Code und Tests
   plans/             freigegebene Arbeitspaket-Pläne (APx-name.md)
-  evaluation/        Usability-Evaluation (AP12): Testplan, Aufgaben, Testfälle mit erwarteten Ergebnissen, Protokoll-Vorlage, SUS, Auswertung, PDFs; protokolle/ für ausgefüllte Protokolle. Getesteter Stand: Tag evaluation-v1
+  evaluation/        Usability-Evaluation (AP12): Testplan, Aufgaben, Testfälle mit erwarteten Ergebnissen, Protokoll-Vorlage, SUS, Auswertung, PDFs; protokolle/ für ausgefüllte Protokolle. Getestete Stände: Tag evaluation-v1 (Runde 1, TP1/TP2) und evaluation-v2 (Runde 2, TP3 echt, TP4 KI-simuliert und nicht als Testperson gezählt)
   screenshots/       Bildschirmfotos für die README (Headless-Chrome, 1440 px breit)
   artefakte/         Abgaben von Aakash (ideenfindung.pdf, skizzieren.pdf, ui-prototyp-woche10.pdf), workflows.drawio, Bilder daraus, Mockup-Seiten als PNG
 Content-Planer Mockup.pdf   Figma-Mockup (Design-Vorlage)
