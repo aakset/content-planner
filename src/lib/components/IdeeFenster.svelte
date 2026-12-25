@@ -50,7 +50,7 @@
 
 <dialog
 	bind:this={dialog}
-	aria-labelledby="fenster-titel"
+	aria-labelledby="fenster-ueberschrift"
 	onclose={() => (ideeFenster.offen = false)}
 	onclick={(e) => {
 		// Klick auf den abgedunkelten Hintergrund schliesst das Fenster
@@ -59,7 +59,7 @@
 >
 	<div class="inhalt">
 		<div class="kopf">
-			<h2 id="fenster-titel">Idee notieren</h2>
+			<h2 id="fenster-ueberschrift">Idee notieren</h2>
 			<button class="schliessen" type="button" aria-label="Fenster schliessen" onclick={() => (ideeFenster.offen = false)}>×</button>
 		</div>
 

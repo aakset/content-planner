@@ -85,7 +85,7 @@ Die Anforderungen sind als **User Stories** nach dem Muster «Als … möchte ic
 **Als** Lea **möchte ich** mit dem Code von meinem Team-Admin beitreten, **damit** ich schnell im Team des Vereins bin und alles sehe (User Journey, Schritt 1).
 
 - Gegeben ich habe einen gültigen Code, wenn ich ihn eingebe (gross oder klein geschrieben), dann bin ich Mitglied und sehe das Dashboard des Teams mit «Willkommen im Team …».
-- Wenn der Code nicht existiert, dann erscheint «Diesen Einladungscode gibt es nicht.» (Risiko aus der User Journey: Code falsch eingegeben).
+- Wenn der Code nicht existiert, dann erscheint «Diesen Einladungscode gibt es nicht. Noch kein Team? Erstelle rechts ein neues.» (Risiko aus der User Journey: Code falsch eingegeben; Hinweis auf «Neues Team erstellen» seit S-7).
 
 **Nachweis:** [team/beitreten](../src/routes/team/beitreten/+page.server.js) (Action `beitreten`) · Test «Willkommen» in [toast.test.js](../src/lib/toast.test.js) · Prüfungen AP11 · Issue #7
 

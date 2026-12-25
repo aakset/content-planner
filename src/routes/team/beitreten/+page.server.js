@@ -26,7 +26,7 @@ export const actions = {
 			return fail(500, { art: 'beitreten', wert: code, fehler: 'Das hat nicht geklappt. Versuch es nochmals.' });
 		}
 		if (!team) {
-			return fail(400, { art: 'beitreten', wert: code, fehler: 'Diesen Einladungscode gibt es nicht.' });
+			return fail(400, { art: 'beitreten', wert: code, fehler: 'Diesen Einladungscode gibt es nicht. Noch kein Team? Erstelle rechts ein neues.' });
 		}
 
 		redirect(303, '/?meldung=willkommen');

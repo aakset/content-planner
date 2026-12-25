@@ -11,7 +11,8 @@
 
 	// «Code kopieren» nur, wenn der Browser die Zwischenablage anbietet (ohne JavaScript: Code abschreiben)
 	let kopierbar = $state(false);
-	let kopiert = $state(false);
+	/** @type {'' | 'ok' | 'fehler'} */
+	let kopiert = $state('');
 	$effect(() => {
 		kopierbar = Boolean(navigator.clipboard);
 	});
@@ -82,9 +83,14 @@
 
 	async function codeKopieren() {
 		if (!data.code) return;
-		await navigator.clipboard.writeText(data.code);
-		kopiert = true;
-		setTimeout(() => (kopiert = false), 2500);
+		try {
+			await navigator.clipboard.writeText(data.code);
+			kopiert = 'ok';
+		} catch {
+			// z. B. wenn der Browser den Zugriff auf die Zwischenablage verweigert
+			kopiert = 'fehler';
+		}
+		setTimeout(() => (kopiert = ''), 4000);
 	}
 </script>
 
@@ -102,7 +108,9 @@
 			{#if kopierbar}
 				<button class="knopf knopf-hell kopieren" type="button" onclick={codeKopieren}>Code kopieren</button>
 			{/if}
-			<span class="bestaetigung" role="status">{kopiert ? 'Code kopiert.' : ''}</span>
+			<span class="bestaetigung" class:fehler={kopiert === 'fehler'} role="status">
+				{kopiert === 'ok' ? 'Code kopiert.' : kopiert === 'fehler' ? 'Kopieren ging nicht, schreib den Code ab.' : ''}
+			</span>
 		</div>
 		<p>Gib diesen Code neuen Mitgliedern. Sie geben ihn nach der Registrierung unter «Einem Team beitreten» ein.</p>
 	{:else}
@@ -323,6 +331,10 @@
 	.bestaetigung {
 		font-size: 0.9rem;
 		color: var(--c-geplant);
+	}
+
+	.bestaetigung.fehler {
+		color: var(--c-fehler);
 	}
 
 	.liste {
