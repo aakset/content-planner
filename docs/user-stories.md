@@ -184,6 +184,8 @@ Nicht umgesetzt, weil es E-Mail-Versand bräuchte; siehe README Kap. 2 «Abgrenz
 
 - Gegeben ich klicke bei einer Idee auf «Einplanen», dann öffnet sich das Panel an Stelle der Ideen-Ablage, und die Woche bleibt sichtbar.
 - Wenn ich ein Datum der angezeigten Woche wähle, dann zeigt «Post landet hier» den Tag.
+- Wenn ich im Raster bei einem Tag auf «Hier einplanen» klicke, dann steht dieses Datum im Panel, und der Cursor springt zur Uhrzeit (seit S-1/S-6, nur mit JavaScript).
+- Das Panel zeigt die Notiz der Idee (seit S-6).
 - Wenn ich «Post einplanen» klicke, dann springt das Dashboard in die Woche des Posts, und der Toast meldet z. B. «Post eingeplant für Fr, 4. Dez, 17:00».
 - Wenn Datum, Uhrzeit, Person oder Plattform fehlen, dann bleibt das Panel offen, mit der Meldung beim Feld.
 
@@ -228,7 +230,7 @@ Teilweise abgedeckt: Das Wochenraster neben dem Panel zeigt belegte Tage. Ein au
 **Als** Lea **möchte ich** beim Öffnen sehen, was diese Woche geplant ist, **damit** ich nicht erst kurz vor einem Event merke, dass nichts vorbereitet ist (Frustpunkt von Lea).
 
 - Gegeben ich öffne das Dashboard, dann sehe ich Montag bis Sonntag der aktuellen Woche (in Schweizer Zeit) mit allen eingeplanten Posts, heute hervorgehoben.
-- Jeder Post zeigt Plattform, Titel, zuständige Person und Status.
+- Jeder Post zeigt Uhrzeit (seit S-4), Plattform, Titel, zuständige Person und Status.
 - Die Begrüssung nennt, wie viele Posts diese Woche geplant und in Arbeit sind und wie viele Ideen in der Ablage liegen.
 
 **Nachweis:** [+page.server.js](../src/routes/+page.server.js), [WochenTag](../src/lib/components/WochenTag.svelte), [WochenPost](../src/lib/components/WochenPost.svelte) · Tests `heuteText`, `montagDerWoche`, `tageDerWoche`, `gruss` in [datum.test.js](../src/lib/datum.test.js) · Prüfungen AP5

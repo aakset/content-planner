@@ -69,7 +69,7 @@ Beschreibt die Lösungsidee.
 - **Abgrenzung [Optional]:** Der Prototyp deckt den Hauptworkflow ab: Idee notieren → einplanen (Datum, Uhrzeit, zuständige Person, Plattform) → in der Wochenansicht sehen → Status bis «Veröffentlicht» weiterschalten. Nicht umgesetzt sind (Stand 24.12.2026; die nicht umgesetzten User Stories stehen in [docs/user-stories.md](docs/user-stories.md)):
   - **Rund ums Konto:** Passwort vergessen, E-Mail-Adresse bestätigen, Team wechseln oder verlassen, Mitglieder entfernen, mehrere Teams pro Person.
   - **Handy-Version nur zum Notieren** (Quick-Note aus den Skizzen). Der Prototyp passt sich schmalen Bildschirmen an, eine eigene Handy-Ansicht gibt es nicht.
-  - **Kalender mit Drag & Drop** (Crazy 8s, in der Evaluation auch von TP3 gewünscht, S-1): Ideen per Ziehen auf einen Tag einplanen. Umgesetzt ist Drag & Drop nur für den Status im Board ([Kap. 4.1.2](#412-karten-im-board-per-drag--drop-verschieben)).
+  - **Kalender mit Drag & Drop** (Crazy 8s, in der Evaluation auch von TP3 gewünscht, S-1): Ideen per Ziehen auf einen Tag einplanen. Seit Runde 2 lässt sich der Tag beim Einplanen mit einem Klick wählen («Hier einplanen», [Kap. 4.1.1](#411-einplanen-im-dashboard-und-toast-mit-rückgängig)); Ziehen gibt es weiterhin nur im Board. Umgesetzt ist Drag & Drop nur für den Status im Board ([Kap. 4.1.2](#412-karten-im-board-per-drag--drop-verschieben)).
   - **«Für dich diese/nächste Woche»** (Mockup S. 3–5): eine persönliche Übersicht der eigenen Aufgaben.
   - **Hinweis aus der User Journey Map:** Warnung, wenn ein Tag schon belegt ist (US-14). Vergessene Posts hervorheben (US-21) ist seit AP13 umgesetzt ([Kap. 4.1.8](#418-vergessene-posts-hervorheben)).
   - Suche und Filter.
@@ -372,7 +372,10 @@ Fasst die technische Realisierung zusammen.
   8. S-3 (2, KI-Durchgang): Ein Klick auf «Titel» im Fenster «Idee notieren» aktiviert das Feld (doppelte ID behoben, auch für Screenreader). Umgesetzt.
   9. S-7 (2, KI-Durchgang): Bei falschem Einladungscode verweist die Meldung auf «Neues Team erstellen». Umgesetzt.
   10. S-2 (3, KI-Durchgang): Wer auf «Post bearbeiten» etwas ändert und die Seite ohne Speichern verlässt, wird gefragt, ob die Änderungen verloren gehen sollen. Umgesetzt.
-  11. Nicht umgesetzt: S-1 und S-10 (in der Abgrenzung), S-4, S-6, S-8, S-9 (offen, siehe Auswertung).
+  11. S-4 (2, TP3): Uhrzeit auf den Karten im Wochenplan und in «Alle Posts». Umgesetzt.
+  12. S-6 und teilweise S-1 (TP3): Beim Einplanen zeigt das Panel die Notiz der Idee, und jeder Tag im Wochenplan trägt «Hier einplanen» (Datum per Klick statt per Ziehen). Umgesetzt.
+  13. S-8 (2, KI-Durchgang): Bei 1024–1152 px Breite beginnt die Ideen-Ablage im Bild, und «Alle Posts» zeigt alle vier Spalten ohne seitliches Scrollen. Umgesetzt.
+  14. Nicht umgesetzt: S-10 (in der Abgrenzung) und S-9 (Vorbelegung wie im Mockup, siehe Auswertung).
 
 ## 4. Erweiterungen [Optional]
 Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erweiterung einem der beiden Unterkapitel zu und beschreibt sie einzeln.
@@ -392,6 +395,7 @@ Hierzu gehören zusätzliche Funktionen und technische Verbesserungen am Prototy
 - **Umsetzung:**
   - Panel: Komponente [EinplanenPanel.svelte](https://github.com/aakset/content-planner/blob/main/src/lib/components/EinplanenPanel.svelte); im Dashboard über `/?einplanen=<id>` geöffnet ([+page.server.js, Z. 72](https://github.com/aakset/content-planner/blob/main/src/routes/%2Bpage.server.js#L72)), alle «Einplanen»-Knöpfe führen dorthin ([IdeaCard.svelte, Z. 12](https://github.com/aakset/content-planner/blob/main/src/lib/components/IdeaCard.svelte#L12)).
   - Form Action `einplanen` mit Prüfung (nur «In Arbeit»/«Geplant», Kategorie und Notiz bleiben): [+page.server.js, Z. 81–117](https://github.com/aakset/content-planner/blob/main/src/routes/%2Bpage.server.js#L81-L117).
+  - Seit der Evaluation (Runde 2, S-1 und S-6): Solange das Panel offen ist, trägt jeder Tag im Raster einen Knopf «Hier einplanen», der das Datum setzt und zur Uhrzeit springt ([WochenTag.svelte](https://github.com/aakset/content-planner/blob/main/src/lib/components/WochenTag.svelte), `tagWaehlen` in [+page.svelte](https://github.com/aakset/content-planner/blob/main/src/routes/%2Bpage.svelte)); ohne JavaScript wird das Datum wie bisher eingetippt. Das Panel zeigt zudem die Notiz der Idee.
   - Platzhalter: Das Panel meldet das gewählte Datum an das Dashboard ([+page.svelte, Z. 25](https://github.com/aakset/content-planner/blob/main/src/routes/%2Bpage.svelte#L25)), `WochenTag` zeigt den Kasten ([WochenTag.svelte](https://github.com/aakset/content-planner/blob/main/src/lib/components/WochenTag.svelte)).
   - Toast: Text aus der Adresse in [toast.js](https://github.com/aakset/content-planner/blob/main/src/lib/toast.js#L31-L69), Anzeige in [Toast.svelte](https://github.com/aakset/content-planner/blob/main/src/lib/components/Toast.svelte) über das Layout ([+layout.svelte](https://github.com/aakset/content-planner/blob/main/src/routes/%2Blayout.svelte)).
   - Form Action `rueckgaengig`: setzt nur zurück, wenn der Post noch im erwarteten Zustand ist, und leitet nur auf Adressen innerhalb der App weiter ([+page.server.js, Z. 120–159](https://github.com/aakset/content-planner/blob/main/src/routes/%2Bpage.server.js#L120-L159)); der Status vorher kommt als `&vorher=…` aus der Adresse.
@@ -399,7 +403,7 @@ Hierzu gehören zusätzliche Funktionen und technische Verbesserungen am Prototy
 - **Nachweise:**
 
   ![Panel mit Platzhalter](docs/screenshots/einplanen.png)  
-  *Panel an Stelle der Ideen-Ablage; Datum Sa, 5. Dez gewählt, der Platzhalter «Post landet hier» steht im Samstag.*
+  *Panel an Stelle der Ideen-Ablage mit der Notiz der Idee; Datum Sa, 26. Dez gewählt, der Platzhalter «Post landet hier» steht im Samstag, die übrigen Tage tragen «Hier einplanen».*
 
   ![Toast nach dem Einplanen](docs/screenshots/toast.png)  
   *Nach «Post einplanen»: Woche des Posts, Toast mit Tag und Uhrzeit, «Rückgängig» und ×.*
@@ -408,7 +412,7 @@ Hierzu gehören zusätzliche Funktionen und technische Verbesserungen am Prototy
   *Nach «Weiter zu Geplant» im Board: Toast «Status geändert: Geplant.» mit «Rückgängig».*
 
   Geprüft mit 25 automatisierten Anfragen an die Form Actions (u. a. Fehler ohne Datum, Status «Veröffentlicht» im Panel abgelehnt, zweites «Rückgängig» abgelehnt, fremde Zieladresse abgelehnt) und einem Klicktest im Browser mit eigener Testidee; siehe [KI-Protokoll](docs/ki-einsatz.md).
-- **Bezug zur Evaluation:** Nein. Die Erweiterung setzt das Mockup um (S. 4–5, Workflow 2) und wurde vor der Evaluation fertiggestellt, damit die getestete Version dem Mockup entspricht.
+- **Bezug zur Evaluation:** Das Panel selbst nicht: Es setzt das Mockup um (S. 4–5, Workflow 2) und wurde vor der Evaluation fertiggestellt, damit die getestete Version dem Mockup entspricht. Ja für «Hier einplanen» und die Notiz: Die Fachperson TP3 wollte die Idee direkt auf den Tag ziehen und vermisste die Notiz im Formular (S-1, S-6, [Auswertung, Runde 2](docs/evaluation/auswertung.md#runde-2-tp3-und-ki-durchgang)).
 
 _[TODO Aakash: Eintrag prüfen]_
 
@@ -587,7 +591,7 @@ _[TODO Aakash: Eintrag prüfen]_
   ```
   RUN  v5.1.2
   Test Files  6 passed (6)
-       Tests  81 passed (81)
+       Tests  95 passed (95)
   ```
   _[TODO Aakash: optional Screenshot der Testausgabe im Terminal von VS Code einfügen]_
 - **Bezug zur Evaluation:** Nein.
@@ -599,6 +603,27 @@ _[TODO Aakash: Eintrag prüfen]_
 - **Umsetzung:** [docs/user-stories.md](docs/user-stories.md): Methode, Übersichtstabelle, dann die Stories pro Epic. Die Stories wurden in AP15 nachträglich formuliert (aus Personas, User Journey Map, Mockup und den freigegebenen Entscheidungen der Arbeitspakete); vorher stand die Planung in den Arbeitspaket-Plänen. Jede Story verweist auf Code und Tests, die Akzeptanzkriterien nennen die genauen Meldungen der App. Nicht umgesetzte Stories verweisen auf die Abgrenzung in Kap. 2.
 - **Nachweise:** Ein Screenshot ist bei einem Textdokument nicht aussagekräftig; Nachweis ist [docs/user-stories.md](docs/user-stories.md) mit den Links auf Code und Tests (z. B. US-05 «Nur die Daten des eigenen Teams sehen» → [posts.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/posts.js) und der Test «zuständig kann nur ein Mitglied des eigenen Teams sein» in [pruefung.test.js](https://github.com/aakset/content-planner/blob/dev/src/lib/server/pruefung.test.js)).
 - **Bezug zur Evaluation:** Nein (die Stories liefern umgekehrt die Aufgaben für die Evaluation).
+
+#### 4.2.4 Prüfung der Barrierefreiheit mit Lighthouse
+_[TODO Aakash: Eintrag prüfen und entscheiden, ob du dafür Punkte beanspruchst]_
+- **Beschreibung & Nutzen:** Alle wichtigen Seiten wurden mit Lighthouse (in Chrome eingebaute Prüfung von Google) auf Barrierefreiheit und Best Practices geprüft, mit eigenen Testkonten: Anmelden, Registrieren, Wochenplan, Panel «Post einplanen», «Alle Posts», «Team & Einstellungen», «Post bearbeiten», «Idee notieren», dazu Wochenplan und Board eines Demo-Teams mit veröffentlichten Posts. Die Prüfung fand Kontrastprobleme, die beim Anschauen nicht auffallen, aber Menschen mit schwächerem Sehvermögen oder bei Sonnenlicht auf dem Laptop treffen. Nach den Korrekturen erreichen alle 10 geprüften Seiten 100 von 100 Punkten in beiden Kategorien.
+- **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt eine bedienbare Oberfläche, aber keine systematische Prüfung der Barrierefreiheit. Neu ist eine wiederholbare, toolgestützte Prüfung mit dokumentierten Berichten und behobenen Befunden.
+- **Umsetzung:**
+  - Lighthouse 12 einmalig über `npx` gestartet (nicht Teil des Projekts), gegen den lokalen Entwicklungsserver, Kategorien «Accessibility» und «Best Practices». Performance wurde bewusst nicht gemessen, weil der Entwicklungsserver dafür nicht aussagekräftig ist.
+  - Gefundene Befunde und Korrekturen (Kontrast nach WCAG, mindestens 4,5 : 1 für normalen Text):
+    - Graue Schrift `#6b7280` auf den hellen Spalten nur 4,47 : 1 → `#5f6673` (mindestens 4,99 : 1 auf allen hellen Hintergründen), [app.css](https://github.com/aakset/content-planner/blob/main/src/app.css) `--c-text-grau`.
+    - Aktiver Menüpunkt: weisse Schrift auf `#7f8592` nur 3,7 : 1 → `#6b7280` (4,8 : 1), `--c-dunkel-aktiv`.
+    - Avatar-Initialen: Weiss erreicht auf keiner der 6 Avatar-Farben 4,5 : 1, Schwarz auf allen → schwarze Initialen ([Avatar.svelte](https://github.com/aakset/content-planner/blob/main/src/lib/components/Avatar.svelte)). Die Farben selbst bleiben, weil sie in den Konten gespeichert sind.
+    - Veröffentlichte Karten waren zu 60 % durchsichtig, dadurch fiel die Schrift auf 2,5 : 1 → ohne weissen Hintergrund und Schatten, aber ohne Transparenz ([PostCard.svelte](https://github.com/aakset/content-planner/blob/main/src/lib/components/PostCard.svelte), [WochenPost.svelte](https://github.com/aakset/content-planner/blob/main/src/lib/components/WochenPost.svelte)).
+    - Knopf «Hier einplanen»: Der Name für Screenreader enthielt den sichtbaren Text nicht (WCAG 2.5.3) → «Hier einplanen: Mo 28.».
+  - Die Berichte enthielten den Sitzungs-Cookie des Testkontos (Lighthouse speichert die mitgeschickten Kopfzeilen); vor dem Ablegen im Repository wurde er durch `[entfernt]` ersetzt.
+- **Nachweise:**
+
+  ![Lighthouse-Bericht](docs/screenshots/lighthouse.png)  
+  *Lighthouse-Bericht für das Panel «Post einplanen»: Accessibility 100, Best Practices 100.*
+
+  Alle 10 Berichte als HTML in [docs/lighthouse/](docs/lighthouse/) (im Browser öffnen). Lighthouse prüft nur einen Teil der Barrierefreiheit automatisch; Tastaturbedienung und Screenreader wurden nicht systematisch geprüft.
+- **Bezug zur Evaluation:** Indirekt. Der KI-Durchgang (TP4) fand mit S-3 einen Fehler bei der Verknüpfung von Beschriftung und Feld; das war der Anlass, die Barrierefreiheit aller Seiten mit einem Werkzeug zu prüfen.
 
 ## 5. Projektorganisation [Optional]
 

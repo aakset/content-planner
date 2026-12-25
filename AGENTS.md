@@ -75,6 +75,8 @@ docs/
   plans/             freigegebene Arbeitspaket-Pläne (APx-name.md)
   evaluation/        Usability-Evaluation (AP12): Testplan, Aufgaben, Testfälle mit erwarteten Ergebnissen, Protokoll-Vorlage, SUS, Auswertung, PDFs; protokolle/ für ausgefüllte Protokolle. Getestete Stände: Tag evaluation-v1 (Runde 1, TP1/TP2) und evaluation-v2 (Runde 2, TP3 echt, TP4 KI-simuliert und nicht als Testperson gezählt)
   screenshots/       Bildschirmfotos für die README (Headless-Chrome, 1440 px breit)
+  lighthouse/        Lighthouse-Berichte (Barrierefreiheit, Best Practices) als HTML, Sitzungs-Cookie geschwärzt
+  plans/abgabe-checkliste.md  offene [TODO Aakash] bis zur Abgabe
   artefakte/         Abgaben von Aakash (ideenfindung.pdf, skizzieren.pdf, ui-prototyp-woche10.pdf), workflows.drawio, Bilder daraus, Mockup-Seiten als PNG
 Content-Planer Mockup.pdf   Figma-Mockup (Design-Vorlage)
 ```
@@ -108,9 +110,11 @@ Ordner, die es noch nicht gibt, entstehen mit dem ersten Arbeitspaket, das sie b
 - **AP17 (09.12.2026, freigegeben):** Optik nach Figma, Animationen, Notieren ohne Seitenwechsel, erste Schritte und leere Zustände.
 - **AP13 (24.12.2026, aus der Evaluation):** Navigation «Wochenplan», «Alle Posts», «Team & Einstellungen»; Teamname ohne Hintergrund; ganze Karte beim Ziehen; eigenes Favicon; bis zu 3 Kategorien pro Post; Profil (Name, Farbe, Rolle im Team, Profilbild 256 px aus dem Browser, max. 300 KB, in MongoDB); «Konto erstellen» als Knopf (I-7); vergessene Posts markiert (US-21, Vorschlag der KI, von Aakash gewählt).
 
+- **Evaluation Runde 2 (25.12.2026):** TP3 echte Fachperson (24.12.), TP4 KI-simuliert und nur getrennt geführt. Umgesetzt: S-2 Warnung beim Verlassen von «Post bearbeiten», S-3, S-4 Uhrzeit auf den Karten, S-5, S-6/S-1 «Hier einplanen» und Notiz im Panel, S-7, S-8 schmale Laptop-Fenster; Kontraste nach Lighthouse (graue Schrift `#5f6673`, Avatar-Initialen schwarz, veröffentlichte Karten ohne Transparenz). Offen: S-9 (wie Mockup), S-10 (Abgrenzung).
+
 ### Nicht umgesetzt (README Kapitel 2, «Abgrenzung»)
 
-Passwort vergessen, E-Mail bestätigen, Team wechseln/verlassen, mehrere Teams pro Person, «Für dich diese/nächste Woche», Handy-Version nur zum Notieren, Drag & Drop zum Einplanen auf einen Tag, Hinweis bei belegtem Tag, Suche/Filter, «Weiter zu …» direkt auf den Karten im Dashboard.
+Passwort vergessen, E-Mail bestätigen, Team wechseln/verlassen, mehrere Teams pro Person, «Für dich diese/nächste Woche», Handy-Version nur zum Notieren, Drag & Drop zum Einplanen auf einen Tag (per Klick «Hier einplanen» seit 25.12.), Hinweis bei belegtem Tag, Suche/Filter, «Weiter zu …» direkt auf den Karten im Dashboard.
 
 ## Befehle
 

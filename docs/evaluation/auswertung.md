@@ -123,18 +123,18 @@ TP3 ist die erste Person mit Fachwissen aus der Zielgruppe (plant täglich Beitr
 
 ### Bewertete Befunde
 
-Schweregrad nach Nielsen (0–4) und Priorität sind Vorschläge der KI; umgesetzt wurde, was Aakash am 25.12.2026 gewählt hat. Jeder Befund wurde im Code nachgeprüft (Spalte «Ursache»).
+Schweregrad nach Nielsen (0–4) und Priorität sind Vorschläge der KI; umgesetzt wurde, was Aakash am 25.12.2026 gewählt bzw. freigegeben hat («Mach alles, was du machen kannst»). Jeder Befund wurde im Code nachgeprüft (Spalte «Ursache»).
 
 | ID | Befund | Quelle | Ursache im Code | Schweregrad | Stand |
 |---|---|---|---|---|---|
-| S-1 | Ideen lassen sich nicht aus der Ablage auf einen Tag im Wochenplan ziehen | TP3 | Ziehen gibt es nur im Board | 2 | nicht umgesetzt, steht in der Abgrenzung (README Kap. 2) |
+| S-1 | Ideen lassen sich nicht aus der Ablage auf einen Tag im Wochenplan ziehen | TP3 | Ziehen gibt es nur im Board | 2 | **teilweise umgesetzt**: Tag per Klick statt per Ziehen («Hier einplanen» an jedem Tag, solange das Panel offen ist); Ziehen auf einen Tag bleibt in der Abgrenzung |
 | S-2 | «Post bearbeiten»: Verlassen ohne Speichern verwirft Änderungen ohne Warnung; bei 640 px Höhe liegt «Änderungen speichern» unter dem Bildrand | TP4 (KI) | keine Warnung beim Verlassen | 3 | **umgesetzt**: Rückfrage «Deine Änderungen sind noch nicht gespeichert. Seite trotzdem verlassen?», beim Schliessen oder Neuladen die Rückfrage des Browsers; «Abbrechen» verwirft ohne Rückfrage. Der Speichern-Knopf bleibt, wo er ist |
 | S-3 | Klick auf «Titel» im Fenster «Idee notieren» aktiviert das Feld nicht | TP4 (KI) | Überschrift und Feld hatten dieselbe ID `fenster-titel`, die Beschriftung zeigte auf die Überschrift | 2 | **umgesetzt** ([c9d2d40](https://github.com/aakset/content-planner/commit/c9d2d40)) |
-| S-4 | Uhrzeit fehlt auf den Karten im Wochenplan und in «Alle Posts» | TP3 | Karten zeigen nur Titel, Kategorien, Person, Plattform | 2 | offen |
+| S-4 | Uhrzeit fehlt auf den Karten im Wochenplan und in «Alle Posts» | TP3 | Karten zeigen nur Titel, Kategorien, Person, Plattform | 2 | **umgesetzt**: Uhrzeit fett über der Plattform im Wochenplan, «Fr, 1. Jan, 19:00» in «Alle Posts» |
 | S-5 | «Code kopieren» ohne sichtbare Rückmeldung | TP3 | Verweigert der Browser die Zwischenablage, wurde der Fehler nicht abgefangen; im Normalfall erscheint «Code kopiert.» klein daneben | 2 | **umgesetzt**: bei Fehler «Kopieren ging nicht, schreib den Code ab.» ([c9d2d40](https://github.com/aakset/content-planner/commit/c9d2d40)) |
-| S-6 | «Einplanen» schlägt kein Datum aus der gewählten Woche vor und zeigt die Notiz der Idee nicht | TP3 | Datum startet leer, Notiz nicht im Panel | 1 | offen |
+| S-6 | «Einplanen» schlägt kein Datum aus der gewählten Woche vor und zeigt die Notiz der Idee nicht | TP3 | Datum startet leer, Notiz nicht im Panel | 1 | **umgesetzt**: Notiz im Panel; Datum per «Hier einplanen» im Raster. Ein vorausgefülltes Datum wurde bewusst nicht gewählt, weil vorbelegte Felder übersehen werden (siehe S-9) |
 | S-7 | Falscher Einladungscode: Meldung verweist nicht auf «Neues Team erstellen» | TP4 (KI) | Text der Meldung | 2 | **umgesetzt**: «Diesen Einladungscode gibt es nicht. Noch kein Team? Erstelle rechts ein neues.» ([c9d2d40](https://github.com/aakset/content-planner/commit/c9d2d40)) |
-| S-8 | Bei 1024–1152 px Breite liegt die Ideen-Ablage unter dem Bildrand, in «Alle Posts» ist «Veröffentlicht» abgeschnitten | TP4 (KI) | feste Höhe der Tagesspalten, Breite der Board-Spalten | 2 | offen |
+| S-8 | Bei 1024–1152 px Breite liegt die Ideen-Ablage unter dem Bildrand, in «Alle Posts» ist «Veröffentlicht» abgeschnitten | TP4 (KI) | feste Höhe der Tagesspalten, Breite der Board-Spalten | 2 | **umgesetzt**: Tagesspalten unter 1200 px weniger hoch, Board-Spalten ab 10,5 rem; bei 1024 × 640 und 1152 × 640 geprüft |
 | S-9 | Panel «Post einplanen»: Status «In Arbeit» und Zuständig (eigene Person) sind vorgewählt; die Meldung sagt trotzdem «Post eingeplant» | TP4 (KI) | Vorbelegung nach Mockup | 2 | offen, bewusst so gelassen (Mockup) |
 | S-10 | Ein Beitrag für Instagram und TikTok zugleich | TP3 | eine Plattform pro Post | Idee | nicht umgesetzt (neue Anforderung) |
 
