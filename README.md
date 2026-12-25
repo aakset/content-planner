@@ -8,7 +8,7 @@
 | Verfasser/in | Aakash Sethi, WIN.25HS.VZBISa |
 | GitHub-Repository | https://github.com/aakset/content-planner |
 | Aktuelle App | https://contentplannnner.netlify.app _[TODO Aakash: Bis zum Deployment am 29.01.2027 läuft dort noch der Stand von AP9; danach diesen Hinweis löschen]_ |
-| Video | _[TODO Aakash: Link oder Dateiname des Videos, nach [Drehbuch](docs/video-drehbuch.md)]_ |
+| Video | _[TODO Aakash: Dateiname des Videos (Abgabe als Datei auf Moodle), aufgenommen nach dem [Drehbuch](docs/video-drehbuch.md)]_ |
 | Getestete Version | Git-Tag [`evaluation-v1`](https://github.com/aakset/content-planner/tree/evaluation-v1) (Branch `dev`). Getestet lokal, weil Netlify ab dem 08.12.2026 nicht mehr baute (Credits aufgebraucht). _[TODO Aakash: Link auf das separate Deployment dieses Stands nach dem Deployment am 29.01.2027 ergänzen]_ |
 | Testzugänge | Demo-Team «TV Musterhausen» mit vier Testkonten (Lea Mustermann als Admin, Tim, Sara, Oli), z. B. `lea@musterhausen.test`. Das Passwort steht bewusst nicht im öffentlichen Repository; es wird bei der Abgabe auf Moodle mitgeliefert. Alternativ ein eigenes Konto registrieren und ein Team erstellen. |
 | Figma / Referenz-Mockup | [Figma-Prototyp (klickbar)](https://www.figma.com/proto/tQ42FcbI6El99cKelcj09L/Content-Planer-Mockup?node-id=1-7&p=f&viewport=-211%2C239%2C0.1&t=KktlcfWTkZNC5a1k-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A3&page-id=0%3A1) · PDF-Export: [Content-Planer Mockup.pdf](Content-Planer%20Mockup.pdf) |

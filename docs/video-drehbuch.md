@@ -14,7 +14,9 @@ Für das kommentierte Video der Finalabgabe. Aakash nimmt Bild und Stimme selbst
 | **Erweiterungen sichtbar** | Folgende Erweiterungen sind im Bild:<br>• Einplanen im Wochenplan mit Toast und «Rückgängig» (4.1.1)<br>• Drag & Drop (4.1.2)<br>• Login, Teams und Einladungscode (4.1.3)<br>• eigene Kategorien (4.1.4) und bis 3 pro Post (4.1.6)<br>• Fenster «Idee notieren» und Animationen (4.1.5)<br>• Profil und Profilbild (4.1.7)<br>• vergessene Posts (4.1.8)<br>• Verbesserungen aus der Evaluation: Menünamen, Ziehen der ganzen Karte, Knopf «Konto erstellen» |
 | **Urheberrecht** | Als Profilbild nimmst du ein eigenes Foto oder ein selbst gemachtes Bild. Keine Musik, ausser sie ist lizenzfrei und die Quelle steht in der README (Kap. 7). Im Bild sind keine fremden Logos und keine echten Personendaten. |
 | **Datenschutz** | Das Passwort der Demo-Konten ist nie lesbar im Bild; das Feld zeigt nur Punkte. Kein Passwort-Manager-Fenster und keine Benachrichtigungen sind im Bild. |
-| **Abgabe** | `[TODO Aakash: Abgabeform laut Moodle prüfen, z. B. Datei-Upload oder Link (YouTube «nicht gelistet», SWITCHtube)]`. Den Link trägst du in der README unter «Projektübersicht & Zugänge» ein. |
+| **Abgabe** | Als **Datei** auf Moodle (laut «Anforderungen und Bewertung», Abschnitt «Abgabe & Termine»), zusammen mit Repo-URL und ZIP. Den Dateinamen trägst du in der README unter «Projektübersicht & Zugänge» ein. |
+| **Sprache** | Hochdeutsch, Schweizerdeutsch oder Englisch. Der Sprechtext ist Hochdeutsch; du darfst ihn auch auf Schweizerdeutsch sprechen. Du musst im Video nicht zu sehen sein. |
+| **Kein Vorgehen, kein Code** | Laut Aufgabenstellung geht das Video nicht auf die Entstehung des Prototyps und nicht auf den Code ein. Das Drehbuch zeigt nur die App. |
 
 **Sprechtempo:** etwa 130 Wörter pro Minute, ruhig und deutlich. Die Zeiten in der Tabelle unten sind so berechnet.
 

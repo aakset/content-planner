@@ -12,6 +12,8 @@ Stand 02.12.2026. Entscheidungen von Aakash sind freigegeben; der Plan für AP8 
 
 ## Bewertung (100 Punkte = Note 6)
 
+Notenskala laut «Anforderungen und Bewertung»: Note = 1 + 5 × Punkte/100, auf 0.01 gerundet (z. B. 86 Punkte = 5.30, 95 Punkte = 5.75). Auf 0.5 gerundet wird erst die Modulnote (0.5 × Prüfung + 0.5 × Projekt). Das Video wird als Datei abgegeben.
+
 | Kriterium | Punkte | Stand 02.12. |
 |---|---|---|
 | Kernfunktionalität & Technik | 15 | erfüllt |
