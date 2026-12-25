@@ -35,7 +35,7 @@ Jeweils kurz prüfen, ob es stimmt und du es so erklären kannst. Falls nicht: S
 | README Kap. 1 bis 3.3 (Marker Zeile 44) | Hat die KI aus deinen Abgaben zusammengestellt. Einmal lesen und Sätze anpassen, die nicht nach dir klingen |
 | README Kap. 3.4.1 (Zeile 255) | Begründungen der Design-Entscheidungen prüfen und ergänzen |
 | README Kap. 6 (Zeile 641) | Den Entwurf der KI-Deklaration bestätigen oder korrigieren |
-| **README Kap. 6.3 Reflexion** | Selbst schreiben, direkt in die README (Marker und die kursiven Stichpunkte ersetzen). Etwa eine halbe Seite. Mögliche Fragen: Wofür hat die KI geholfen, wo nicht? Was hast du geprüft und wie? Welche Fehler sind passiert (siehe Protokoll, «Nicht gut gelaufen»)? Kannst du den Code erklären? Was würdest du beim nächsten Projekt anders machen? |
+| ~~README Kap. 6.3 Reflexion~~ | **Erledigt am 25.12.2026** (von Aakash geschrieben). Ursprünglich: Selbst schreiben, direkt in die README (Marker und die kursiven Stichpunkte ersetzen). Etwa eine halbe Seite. Mögliche Fragen: Wofür hat die KI geholfen, wo nicht? Was hast du geprüft und wie? Welche Fehler sind passiert (siehe Protokoll, «Nicht gut gelaufen»)? Kannst du den Code erklären? Was würdest du beim nächsten Projekt anders machen? |
 
 ## D. Heute oder am 29.01.2027
 
