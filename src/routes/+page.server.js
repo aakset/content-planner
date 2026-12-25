@@ -2,8 +2,10 @@ import { error, fail, redirect } from '@sveltejs/kit';
 import { allePosts, postLaden, postSpeichern, statusSetzen } from '#lib/server/posts.js';
 import { leseFormular, pruefePost } from '#lib/server/pruefung.js';
 import { imTeam, mitgliederIds } from '#lib/server/konten.js';
-import { STATUS_EINGEPLANT, STATUS_EINPLANEN } from '#lib/config.js';
+import { kategorieNamen } from '#lib/server/kategorien.js';
+import { STATUS_EINGEPLANT, STATUS_EINPLANEN, istVergessen } from '#lib/config.js';
 import { toastAusAdresse } from '#lib/toast.js';
+import { mitMeldung, zurueckAdresse } from '#lib/adresse.js';
 import {
 	gruss,
 	heuteText,
@@ -26,7 +28,7 @@ export async function load({ url, locals }) {
 		posts = await allePosts(team.id);
 	} catch (err) {
 		console.error('Dashboard laden fehlgeschlagen:', err);
-		error(503, 'Das Dashboard konnte nicht geladen werden. Versuch es später nochmals.');
+		error(503, 'Der Wochenplan konnte nicht geladen werden. Versuch es später nochmals.');
 	}
 
 	const heute = heuteText();
@@ -59,8 +61,11 @@ export async function load({ url, locals }) {
 		zahlen: {
 			geplant: anzahlDieseWoche('geplant'),
 			inArbeit: anzahlDieseWoche('in_arbeit'),
-			ideen: ideen.length
+			ideen: ideen.length,
+			// auch aus früheren Wochen, damit nichts unbemerkt liegen bleibt
+			vergessen: eingeplant.filter((post) => istVergessen(post, heute)).length
 		},
+		heute, // für die Markierung vergessener Posts auf den Karten
 		woche: {
 			montag,
 			titel: wochenTitel(montag),
@@ -72,6 +77,12 @@ export async function load({ url, locals }) {
 		neuesteIdeen: ideen.slice(0, 3), // kommen schon neueste zuerst aus der DB
 		// Nur Ideen lassen sich einplanen; eine unbekannte ID schliesst das Panel einfach
 		einplanen: ideen.find((idee) => idee.id === url.searchParams.get('einplanen')) ?? null,
+		// Für «Erste Schritte»: Gibt es schon eine Idee bzw. einen eingeplanten Post?
+		ersteSchritte: {
+			idee: posts.length > 0,
+			eingeplant: eingeplant.length > 0,
+			ersteIdee: ideen[0]?.id ?? null
+		},
 		toast: toastAusAdresse(url, posts, team.name)
 	};
 }
@@ -100,8 +111,8 @@ export const actions = {
 		}
 
 		// Kategorie und Notiz stehen nicht im Panel: die gespeicherten Werte der Idee behalten
-		const werte = { ...eingabe, kategorie: idee.kategorie, notiz: idee.notiz };
-		const fehler = pruefePost(werte, personen);
+		const werte = { ...eingabe, kategorien: idee.kategorien, notiz: idee.notiz };
+		const fehler = pruefePost(werte, personen, [...kategorieNamen(team), ...idee.kategorien]);
 		// Im Panel sind nur «In Arbeit» und «Geplant» wählbar
 		if (!STATUS_EINPLANEN.some((s) => s.id === werte.status)) {
 			fehler.status = 'Wähle einen Status.';
@@ -132,9 +143,7 @@ export const actions = {
 		const zurueck = String(formData.get('zurueck') ?? '/');
 
 		// Nur Adressen innerhalb der App (verhindert Weiterleitungen auf fremde Seiten)
-		const ziel = zurueck.startsWith('/') && !zurueck.startsWith('//') ? zurueck : '/';
-		/** @param {string} meldung */
-		const mitMeldung = (meldung) => `${ziel}${ziel.includes('?') ? '&' : '?'}meldung=${meldung}&id=${id}`;
+		const ziel = zurueckAdresse(zurueck, '/');
 
 		let meldung = 'rueckgaengig-fehler';
 		try {
@@ -161,6 +170,6 @@ export const actions = {
 			console.error('Rückgängig fehlgeschlagen:', err);
 		}
 
-		redirect(303, mitMeldung(meldung));
+		redirect(303, mitMeldung(ziel, { meldung, id }));
 	}
 };

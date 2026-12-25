@@ -4,6 +4,7 @@ import { pruefePost } from '#lib/server/pruefung.js';
 import { imTeam, mitgliederIds } from '#lib/server/konten.js';
 import { naechsterStatus, STATUS, STATUS_EINGEPLANT } from '#lib/config.js';
 import { toastAusAdresse } from '#lib/toast.js';
+import { heuteText } from '#lib/datum.js';
 
 const STATUS_FEHLER = 'Der Status konnte nicht geändert werden. Versuch es nochmals.';
 
@@ -28,7 +29,8 @@ export async function load({ url, locals }) {
 	});
 
 	// Toast nach dem Speichern, Löschen oder Weiterschalten (?meldung=… in der Adresse)
-	return { spalten, toast: toastAusAdresse(url, posts, team.name) };
+	// heute: für die Markierung vergessener Posts auf den Karten
+	return { spalten, heute: heuteText(), toast: toastAusAdresse(url, posts, team.name) };
 }
 
 export const actions = {
@@ -53,7 +55,7 @@ export const actions = {
 		}
 
 		// Sicherheitshalber: ab «In Arbeit» müssen Datum, Uhrzeit, Person und Plattform stimmen
-		const fehler = pruefePost({ ...post, status: naechster.id }, personen);
+		const fehler = pruefePost({ ...post, status: naechster.id }, personen, post.kategorien);
 		if (Object.keys(fehler).length > 0) {
 			return fail(400, { fehler: STATUS_FEHLER });
 		}
@@ -94,7 +96,7 @@ export const actions = {
 			redirect(303, '/board'); // in dieselbe Spalte gezogen: nichts zu tun
 		}
 
-		const fehler = pruefePost({ ...post, status: ziel }, personen);
+		const fehler = pruefePost({ ...post, status: ziel }, personen, post.kategorien);
 		if (Object.keys(fehler).length > 0) {
 			return fail(400, { fehler: STATUS_FEHLER });
 		}

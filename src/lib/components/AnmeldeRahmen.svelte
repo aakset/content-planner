@@ -45,7 +45,7 @@
 
 	.logo {
 		font-family: var(--font-heading);
-		font-weight: 800;
+		font-weight: 400;
 		font-size: 1.3rem;
 	}
 
@@ -58,7 +58,7 @@
 		margin: 0 0 1.2rem;
 		font-family: var(--font-heading);
 		font-size: 2.2rem;
-		font-weight: 800;
+		font-weight: 400;
 		line-height: 1.2;
 	}
 

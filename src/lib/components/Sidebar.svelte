@@ -1,15 +1,17 @@
 <script>
 	import { page } from '$app/state';
 	import Avatar from '#lib/components/Avatar.svelte';
+	import { ideeFensterOeffnen } from '#lib/ideeFenster.svelte.js';
 
 	// Angemeldete Person und Team kommen aus +layout.server.js
 	const konto = $derived(page.data.konto);
 	const team = $derived(page.data.team);
 
 	const links = [
-		{ href: '/', text: 'Dashboard' },
-		{ href: '/board', text: 'Ideen-Board' },
-		{ href: '/team', text: 'Team' }
+		// Namen nach dem Inhalt (Evaluation I-1, I-2)
+		{ href: '/', text: 'Wochenplan' },
+		{ href: '/board', text: 'Alle Posts' },
+		{ href: '/team', text: 'Team & Einstellungen' }
 	];
 
 	/**
@@ -38,14 +40,16 @@
 		{/each}
 	</nav>
 
-	<a class="knopf knopf-gelb neu" href="/ideen/neu">+ Idee notieren</a>
+	<!-- Öffnet mit JavaScript ein Fenster; ohne JavaScript die Seite /ideen/neu -->
+	<a class="knopf knopf-gelb neu" href="/ideen/neu" onclick={ideeFensterOeffnen}>+ Idee notieren</a>
 
 	<div class="person">
 		{#if konto?.initialen}
 			<Avatar person={konto} gross />
 		{/if}
 		<div class="wer">
-			<span>{konto?.name}</span>
+			<!-- Eigener Name führt zum Profil (Evaluation I-6) -->
+			<a class="profil" href="/team#profil" title="Profil bearbeiten">{konto?.name}</a>
 			<!-- Abmelden ist ein Formular (POST), damit kein Link aus Versehen abmeldet -->
 			<form method="POST" action="/abmelden">
 				<button class="abmelden" type="submit">Abmelden</button>
@@ -66,7 +70,7 @@
 
 	.logo {
 		font-family: var(--font-heading);
-		font-weight: 800;
+		font-weight: 400;
 		font-size: 1.4rem;
 		text-decoration: none;
 	}
@@ -75,8 +79,9 @@
 		display: flex;
 		flex-direction: column;
 		padding: 0.6rem 0.8rem;
-		border-radius: var(--radius);
-		background: var(--c-dunkel-aktiv);
+		/* Nur Text, kein Kasten: sah sonst aus wie ein aktiver Menüpunkt (Evaluation I-3) */
+		padding: 0 0 0.8rem;
+		border-bottom: 1px solid var(--c-rand);
 	}
 
 	nav {
@@ -98,6 +103,7 @@
 
 	nav a.aktiv {
 		background: var(--c-dunkel-aktiv);
+		box-shadow: inset 4px 0 0 var(--c-gelb);
 		color: var(--c-weiss);
 	}
 
@@ -119,6 +125,15 @@
 		flex-direction: column;
 		align-items: flex-start;
 		gap: 0.2rem;
+	}
+
+	.profil {
+		color: var(--c-weiss);
+		text-decoration: none;
+	}
+
+	.profil:hover {
+		text-decoration: underline;
 	}
 
 	.wer form {

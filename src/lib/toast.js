@@ -20,8 +20,13 @@ const EINFACH = {
 	gespeichert: 'Post gespeichert.',
 	geloescht: 'Post gelöscht.',
 	'zurueck-idee': 'Rückgängig gemacht: Die Idee ist wieder in der Ablage.',
-	'team-erstellt': 'Team erstellt. Den Einladungscode findest du unter «Team».',
-	abgemeldet: 'Du bist abgemeldet.'
+	'team-erstellt': 'Team erstellt. Den Einladungscode findest du unter «Team & Einstellungen».',
+	abgemeldet: 'Du bist abgemeldet.',
+	'kategorie-hinzugefuegt': 'Kategorie hinzugefügt.',
+	'kategorie-entfernt': 'Kategorie entfernt.',
+	'profil-gespeichert': 'Profil gespeichert.',
+	'bild-gespeichert': 'Profilbild gespeichert.',
+	'bild-entfernt': 'Profilbild entfernt.'
 };
 
 /**

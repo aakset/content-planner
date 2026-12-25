@@ -2,7 +2,8 @@
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
 	import Avatar from '#lib/components/Avatar.svelte';
-	import { findePerson, naechsterStatus, PLATTFORMEN } from '#lib/config.js';
+	import KategorieEtiketten from '#lib/components/KategorieEtiketten.svelte';
+	import { findePerson, istVergessen, naechsterStatus, PLATTFORMEN } from '#lib/config.js';
 	import { kurzDatum } from '#lib/datum.js';
 
 	/**
@@ -17,6 +18,11 @@
 
 	/** @param {DragEvent} event */
 	function start(event) {
+		// Die ganze Karte als Vorschau am Mauszeiger, nicht der Link darin (Evaluation I-4)
+		const karte = /** @type {HTMLElement} */ (event.currentTarget);
+		const rahmen = karte.getBoundingClientRect();
+		event.dataTransfer?.setDragImage(karte, event.clientX - rahmen.left, event.clientY - rahmen.top);
+		if (event.dataTransfer) event.dataTransfer.effectAllowed = 'move';
 		event.dataTransfer?.setData('text/plain', post.id);
 		gezogen = true;
 		ziehen?.(post);
@@ -31,6 +37,8 @@
 	// Mitglieder des Teams kommen aus +layout.server.js
 	const person = $derived(findePerson(post.zustaendig, page.data.mitglieder));
 	const naechster = $derived(naechsterStatus(post.status));
+	// Tag vorbei, aber nicht veröffentlicht (heute kommt vom Server, Schweizer Zeit)
+	const vergessen = $derived(istVergessen(post, page.data.heute ?? ''));
 </script>
 
 <article
@@ -44,11 +52,14 @@
 	ondragend={ende}
 >
 	<!-- Link und Knopf getrennt: ein Knopf darf nicht in einem Link stehen -->
-	<a class="link" href="/posts/{post.id}">
+	<!-- draggable="false": sonst zieht der Browser den Link statt der Karte -->
+	<a class="link" href="/posts/{post.id}" draggable="false">
 		<div class="inhalt">
 			<span class="plattform">{plattform?.name ?? ''}</span>
 			<span class="titel">{post.titel}</span>
-			<span class="datum">{kurzDatum(post.datum)}</span>
+			<span class="datum">{kurzDatum(post.datum)}{post.uhrzeit ? `, ${post.uhrzeit}` : ''}</span>
+			{#if vergessen}<span class="vergessen">⚠ Noch nicht veröffentlicht?</span>{/if}
+			<span class="etikett"><KategorieEtiketten namen={post.kategorien} /></span>
 		</div>
 		{#if person}
 			<Avatar {person} />
@@ -64,6 +75,13 @@
 </article>
 
 <style>
+	.vergessen {
+		font-size: 0.75rem;
+		font-weight: 600;
+		line-height: 1.25;
+		color: var(--c-fehler);
+	}
+
 	.karte {
 		padding: 0.7rem 0.8rem 0.7rem 1rem;
 		border-left: 6px solid var(--c-rand);
@@ -72,8 +90,16 @@
 		box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
 	}
 
+	.karte {
+		transition:
+			transform var(--dauer) var(--kurve),
+			box-shadow var(--dauer) var(--kurve);
+	}
+
+	/* Leicht anheben beim Darüberfahren */
 	.karte:hover {
-		box-shadow: 0 2px 6px rgb(0 0 0 / 0.12);
+		box-shadow: var(--schatten-hoch);
+		transform: translateY(-2px);
 	}
 
 	.instagram {
@@ -94,8 +120,11 @@
 	}
 
 	/* Veröffentlichte Posts blasser, wie im Mockup */
+	/* Veröffentlicht: zurückgenommen ohne weissen Hintergrund und Schatten.
+	   Keine Transparenz, damit die Schrift lesbar bleibt (Kontrast, Lighthouse) */
 	.veroeffentlicht {
-		opacity: 0.6;
+		background: transparent;
+		box-shadow: inset 0 0 0 1px var(--c-rand);
 	}
 
 	.link {
@@ -125,6 +154,10 @@
 
 	.titel {
 		font-weight: 500;
+	}
+
+	.etikett {
+		margin-top: 0.2rem;
 	}
 
 	.weiter {

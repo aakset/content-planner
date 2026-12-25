@@ -3,6 +3,9 @@
 	import WochenPost from '#lib/components/WochenPost.svelte';
 	import IdeaCard from '#lib/components/IdeaCard.svelte';
 	import EinplanenPanel from '#lib/components/EinplanenPanel.svelte';
+	import ErsteSchritte from '#lib/components/ErsteSchritte.svelte';
+	import { onMount } from 'svelte';
+	import { ideeFensterOeffnen } from '#lib/ideeFenster.svelte.js';
 
 	/** @type {import('./$types').PageProps} */
 	let { data, form } = $props();
@@ -19,8 +22,24 @@
 			})
 	);
 
+	// «Erste Schritte» bis Idee, eingeplanter Post und ein zweites Mitglied da sind
+	const schritte = $derived({ ...data.ersteSchritte, team: data.mitglieder.length > 1 });
+	const ersteSchritteZeigen = $derived(!(schritte.idee && schritte.eingeplant && schritte.team));
+
 	// Platzhalter «Post landet hier»: das Datum, das gerade im Panel steht
 	let eingabe = $state({ id: '', datum: '' });
+
+	// «Hier einplanen» im Raster: setzt das Datum im Panel und springt zur Uhrzeit.
+	// Nur mit JavaScript; ohne JavaScript wird das Datum im Panel eingetippt.
+	let bereit = $state(false);
+	onMount(() => (bereit = true));
+
+	/** @param {string} datum */
+	function tagWaehlen(datum) {
+		if (!data.einplanen) return;
+		eingabe = { id: data.einplanen.id, datum };
+		document.getElementById('uhrzeit')?.focus();
+	}
 	const platzhalterDatum = $derived(
 		!data.einplanen ? '' : eingabe.id === data.einplanen.id ? eingabe.datum : (panelWerte?.datum ?? '')
 	);
@@ -31,16 +50,35 @@
 		`Diese Woche ${z.geplant === 1 ? 'ist 1 Post' : `sind ${z.geplant} Posts`} geplant, ` +
 			`${z.inArbeit} in Arbeit und ${z.ideen} ${z.ideen === 1 ? 'Idee' : 'Ideen'} in der Ablage.`
 	);
+	// Vergessene Posts (Tag vorbei, nicht veröffentlicht): eigener Satz, nur wenn es welche gibt
+	const vergessenSatz = $derived(
+		z.vergessen === 0
+			? ''
+			: `${z.vergessen === 1 ? '1 Post ist' : `${z.vergessen} Posts sind`} schon vorbei, aber noch nicht als veröffentlicht markiert.`
+	);
 </script>
 
 <svelte:head>
-	<title>Dashboard · Planer</title>
+	<title>Wochenplan · Planer</title>
 </svelte:head>
 
 <header class="begruessung">
 	<h1>{data.gruss}</h1>
 	<p>{satz}</p>
+	{#if vergessenSatz}
+		<p class="vergessen">⚠ {vergessenSatz} <a href="/board">In «Alle Posts» nachführen</a></p>
+	{/if}
 </header>
+
+{#if ersteSchritteZeigen}
+	<ErsteSchritte
+		idee={schritte.idee}
+		eingeplant={schritte.eingeplant}
+		team={schritte.team}
+		einplanenLink={schritte.ersteIdee ? `/?einplanen=${schritte.ersteIdee}&woche=${data.woche.montag}#einplanen` : null}
+		istAdmin={data.team?.istAdmin ?? false}
+	/>
+{/if}
 
 <div class="dashboard">
 	<div class="woche">
@@ -60,6 +98,7 @@
 					tag={tag.tag}
 					heute={tag.heute}
 					platzhalter={tag.datum === platzhalterDatum}
+					waehlen={data.einplanen && bereit ? () => tagWaehlen(tag.datum) : undefined}
 				>
 					{#each tag.posts as post (post.id)}
 						<WochenPost {post} />
@@ -77,6 +116,7 @@
 			fehler={panelForm?.fehler ?? {}}
 			woche={data.woche.montag}
 			ondatum={(datum) => (eingabe = { id: data.einplanen?.id ?? '', datum })}
+			datum={eingabe.id === data.einplanen.id ? eingabe.datum : undefined}
 		/>
 	{:else}
 		<aside class="ablage">
@@ -84,18 +124,31 @@
 			{#each data.neuesteIdeen as idee (idee.id)}
 				<IdeaCard post={idee} woche={data.woche.montag} />
 			{:else}
-				<p class="leer">Noch keine Ideen in der Ablage.</p>
+				<div class="leer">
+					<p>Noch keine Ideen in der Ablage.</p>
+					<a class="knopf knopf-gelb" href="/ideen/neu" onclick={ideeFensterOeffnen}>+ Idee notieren</a>
+				</div>
 			{/each}
 			{#if z.ideen > 1}
 				<a class="knopf knopf-hell alle" href="/board">Alle {z.ideen} Ideen ansehen</a>
 			{:else if z.ideen === 1}
-				<a class="knopf knopf-hell alle" href="/board">Zum Ideen-Board</a>
+				<a class="knopf knopf-hell alle" href="/board">Alle Posts ansehen</a>
 			{/if}
 		</aside>
 	{/if}
 </div>
 
 <style>
+	.vergessen {
+		margin-top: 0.3rem;
+		color: var(--c-fehler);
+		font-weight: 600;
+	}
+
+	.vergessen a {
+		color: inherit;
+	}
+
 	.begruessung {
 		margin-bottom: 2rem;
 	}
@@ -106,7 +159,7 @@
 
 	.dashboard {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) 17rem;
+		grid-template-columns: minmax(0, 1fr) 16rem;
 		gap: 1.5rem;
 		align-items: start;
 	}
@@ -152,8 +205,18 @@
 	}
 
 	.leer {
-		margin: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.6rem;
+		padding: 1rem;
+		border: 1.5px dashed var(--c-rand);
+		border-radius: var(--radius-gross);
 		color: var(--c-text-grau);
+	}
+
+	.leer p {
+		margin: 0;
 	}
 
 	.alle {
@@ -163,10 +226,15 @@
 		font-weight: 500;
 	}
 
-	/* Mittlere Breite: Ideen-Ablage unter das Raster */
+	/* Mittlere Breite: Ideen-Ablage unter das Raster; die Tage sind dafür weniger hoch,
+	   damit die Ablage auf einem Laptop ohne Scrollen sichtbar beginnt (Evaluation S-8) */
 	@media (max-width: 1200px) {
 		.dashboard {
 			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.raster :global(.tag) {
+			min-height: 12rem;
 		}
 	}
 

@@ -1,7 +1,7 @@
 // Konten, Teams und Sitzungen (Login).
 import { randomBytes, randomInt } from 'node:crypto';
 import { error } from '@sveltejs/kit';
-import { ObjectId } from 'mongodb';
+import { Binary, ObjectId } from 'mongodb';
 import { benutzer, sitzungen, teams } from './db.js';
 import { passwortHash, passwortPruefen } from './passwort.js';
 import { AVATAR_FARBEN, initialen } from '#lib/config.js';
@@ -17,6 +17,8 @@ export const SITZUNG_TAGE = 30;
  * @property {string} email
  * @property {string} initialen
  * @property {string} farbe
+ * @property {string} rolle  «Rolle im Team», frei gewählt, z. B. «Fotos» (seit AP13, kann leer sein)
+ * @property {string} bild  Stand des Profilbilds (Zeitpunkt des Hochladens), leer ohne Bild
  * @property {string} teamId  leer, solange die Person keinem Team angehört
  */
 
@@ -27,6 +29,7 @@ export const SITZUNG_TAGE = 30;
  * @property {string} name
  * @property {string} code  Einladungscode, z. B. «TV-22390»
  * @property {string} adminId
+ * @property {{ name: string, farbe: string }[]} kategorien  vom Team selbst hinzugefügte Kategorien
  */
 
 /**
@@ -40,16 +43,21 @@ function zuKonto(doc) {
 		email: doc.email,
 		initialen: initialen(doc.name),
 		farbe: doc.farbe,
+		rolle: doc.rolle ?? '',
+		bild: doc.bildStand ? String(doc.bildStand) : '',
 		teamId: doc.teamId ?? ''
 	};
 }
+
+/** Beim Laden von Konten das Bild weglassen (es wird nur über /profilbild/[id] geladen). */
+const OHNE_BILD = { projection: { bild: 0 } };
 
 /**
  * @param {import('mongodb').WithId<import('mongodb').Document>} doc
  * @returns {Team}
  */
 function zuTeam(doc) {
-	return { id: doc._id.toString(), name: doc.name, code: doc.code, adminId: doc.adminId };
+	return { id: doc._id.toString(), name: doc.name, code: doc.code, adminId: doc.adminId, kategorien: doc.kategorien ?? [] };
 }
 
 /** @param {string} id */
@@ -83,7 +91,7 @@ export async function kontoErstellen({ name, email, passwort }) {
  * @returns {Promise<Konto | null>}
  */
 export async function kontoPruefen(email, passwort) {
-	const doc = await benutzer().findOne({ email });
+	const doc = await benutzer().findOne({ email }, OHNE_BILD);
 	if (!doc || !(await passwortPruefen(passwort, doc.passwortHash))) return null;
 	return zuKonto(doc);
 }
@@ -107,7 +115,7 @@ export async function sitzungErstellen(kontoId) {
 export async function sitzungLaden(token) {
 	const sitzung = await sitzungen().findOne({ token, ablauf: { $gt: new Date() } });
 	const _id = sitzung ? zuObjectId(sitzung.benutzerId) : null;
-	const doc = _id ? await benutzer().findOne({ _id }) : null;
+	const doc = _id ? await benutzer().findOne({ _id }, OHNE_BILD) : null;
 	if (!doc) return null;
 	const konto = zuKonto(doc);
 	return { konto, team: konto.teamId ? await teamLaden(konto.teamId) : null };
@@ -173,7 +181,7 @@ export async function teamBeitreten(code, kontoId) {
  * @returns {Promise<Konto[]>}
  */
 export async function teamMitglieder(teamId) {
-	const docs = await benutzer().find({ teamId }).sort({ name: 1 }).toArray();
+	const docs = await benutzer().find({ teamId }, OHNE_BILD).sort({ name: 1 }).toArray();
 	return docs.map(zuKonto);
 }
 
@@ -193,6 +201,47 @@ export function imTeam(locals) {
  */
 export async function mitgliederIds(teamId) {
 	return (await teamMitglieder(teamId)).map((m) => m.id);
+}
+
+/**
+ * Profil speichern: Name, Avatar-Farbe und Rolle im Team (seit AP13).
+ * @param {string} kontoId
+ * @param {{ name: string, farbe: string, rolle: string }} profil  bereits geprüft
+ */
+export async function profilSpeichern(kontoId, { name, farbe, rolle }) {
+	await benutzer().updateOne({ _id: new ObjectId(kontoId) }, { $set: { name, farbe, rolle } });
+}
+
+/**
+ * Profilbild speichern (im Browser schon verkleinert, auf dem Server geprüft).
+ * `bildStand` ändert sich bei jedem Hochladen, damit der Browser das neue Bild lädt.
+ * @param {string} kontoId
+ * @param {Uint8Array} bytes
+ * @param {string} typ  z. B. «image/jpeg»
+ */
+export async function bildSpeichern(kontoId, bytes, typ) {
+	await benutzer().updateOne(
+		{ _id: new ObjectId(kontoId) },
+		{ $set: { bild: new Binary(bytes), bildTyp: typ, bildStand: Date.now() } }
+	);
+}
+
+/** @param {string} kontoId */
+export async function bildEntfernen(kontoId) {
+	await benutzer().updateOne({ _id: new ObjectId(kontoId) }, { $unset: { bild: '', bildTyp: '', bildStand: '' } });
+}
+
+/**
+ * Profilbild einer Person, aber nur, wenn sie im angegebenen Team ist (sonst `null`).
+ * @param {string} kontoId
+ * @param {string} teamId  Team der Person, die das Bild ansehen will
+ * @returns {Promise<{ bytes: Uint8Array, typ: string } | null>}
+ */
+export async function bildLaden(kontoId, teamId) {
+	const _id = zuObjectId(kontoId);
+	const doc = _id ? await benutzer().findOne({ _id, teamId }, { projection: { bild: 1, bildTyp: 1 } }) : null;
+	if (!doc?.bild) return null;
+	return { bytes: doc.bild.read(0, doc.bild.length()), typ: doc.bildTyp };
 }
 
 /**

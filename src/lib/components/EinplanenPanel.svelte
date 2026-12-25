@@ -2,6 +2,7 @@
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
 	import ChipAuswahl from '#lib/components/ChipAuswahl.svelte';
+	import KategorieEtiketten from '#lib/components/KategorieEtiketten.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
 	import { findePerson, PLATTFORMEN, STATUS_EINPLANEN } from '#lib/config.js';
 	import { erstelltText } from '#lib/datum.js';
@@ -13,12 +14,14 @@
 	 *   werte: import('#lib/server/pruefung.js').PostWerte,
 	 *   fehler: import('#lib/server/pruefung.js').Fehler,
 	 *   woche: string,
-	 *   ondatum: (datum: string) => void
+	 *   ondatum: (datum: string) => void,
+	 *   datum?: string
 	 * }}
 	 * `woche`: Montag der angezeigten Woche (für «Abbrechen» und die Adresse des Formulars).
 	 * `ondatum`: meldet das gewählte Datum, damit das Raster den Platzhalter zeigen kann.
+	 * `datum`: Datum, das im Raster per «Hier einplanen» gewählt wurde (sonst `werte.datum`).
 	 */
-	let { idee, werte, fehler, woche, ondatum } = $props();
+	let { idee, werte, fehler, woche, ondatum, datum } = $props();
 
 	const von = $derived(findePerson(idee.erstelltVon, page.data.mitglieder)?.name.split(' ')[0] ?? 'unbekannt');
 </script>
@@ -26,7 +29,9 @@
 <section class="panel" id="einplanen" aria-labelledby="einplanen-titel">
 	<div class="idee">
 		<h2 id="einplanen-titel">{idee.titel}</h2>
-		<p class="meta">{idee.kategorie}, von {von}, {erstelltText(idee.erstelltAm)}</p>
+		<div class="meta"><KategorieEtiketten namen={idee.kategorien} /> <span>von {von}, {erstelltText(idee.erstelltAm)}</span></div>
+		<!-- Notiz der Idee beim Einplanen sichtbar (Evaluation S-6) -->
+		{#if idee.notiz}<p class="notiz">{idee.notiz}</p>{/if}
 	</div>
 
 	<!-- Die Adresse behält Idee und Woche, damit das Panel bei Fehlern offen bleibt -->
@@ -62,7 +67,7 @@
 					id="datum"
 					name="datum"
 					type="date"
-					value={werte.datum}
+					value={datum ?? werte.datum}
 					oninput={(e) => ondatum(e.currentTarget.value)}
 					aria-invalid={fehler.datum ? 'true' : undefined}
 					aria-describedby={fehler.datum ? 'datum-fehler' : undefined}
@@ -115,10 +120,18 @@
 
 <style>
 	.panel {
+		animation: aufklappen var(--dauer-lang) var(--kurve);
 		border: 1px solid var(--c-text);
 		border-radius: var(--radius-gross);
 		background: var(--c-weiss);
 		overflow: hidden;
+	}
+
+	@keyframes aufklappen {
+		from {
+			opacity: 0;
+			transform: translateX(12px);
+		}
 	}
 
 	.idee {
@@ -131,7 +144,17 @@
 		font-size: 1.15rem;
 	}
 
+	.notiz {
+		margin: 0.5rem 0 0;
+		font-size: 0.9rem;
+		white-space: pre-line;
+	}
+
 	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.4rem;
 		margin: 0;
 		font-size: 0.85rem;
 		color: var(--c-text-grau);
