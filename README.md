@@ -371,7 +371,8 @@ Fasst die technische Realisierung zusammen.
   7. S-5 (2, TP3): «Code kopieren» meldet «Kopieren ging nicht, schreib den Code ab.», wenn der Browser die Zwischenablage sperrt. Umgesetzt.
   8. S-3 (2, KI-Durchgang): Ein Klick auf «Titel» im Fenster «Idee notieren» aktiviert das Feld (doppelte ID behoben, auch für Screenreader). Umgesetzt.
   9. S-7 (2, KI-Durchgang): Bei falschem Einladungscode verweist die Meldung auf «Neues Team erstellen». Umgesetzt.
-  10. Nicht umgesetzt: S-1 und S-10 (in der Abgrenzung), S-2, S-4, S-6, S-8, S-9 (offen, siehe Auswertung).
+  10. S-2 (3, KI-Durchgang): Wer auf «Post bearbeiten» etwas ändert und die Seite ohne Speichern verlässt, wird gefragt, ob die Änderungen verloren gehen sollen. Umgesetzt.
+  11. Nicht umgesetzt: S-1 und S-10 (in der Abgrenzung), S-4, S-6, S-8, S-9 (offen, siehe Auswertung).
 
 ## 4. Erweiterungen [Optional]
 Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erweiterung einem der beiden Unterkapitel zu und beschreibt sie einzeln.

@@ -211,8 +211,9 @@ Nicht umgesetzt, weil es E-Mail-Versand bräuchte; siehe README Kap. 2 «Abgrenz
 
 - Gegeben ich öffne einen Post, dann kann ich alle Angaben inklusive Kategorie und Notiz ändern und speichern («Post gespeichert.»).
 - Wenn ich «Löschen» klicke, dann fragt die App nach, und erst danach ist der Post weg («Post gelöscht.»).
+- Wenn ich etwas geändert, aber nicht gespeichert habe und die Seite verlasse, dann fragt die App «Deine Änderungen sind noch nicht gespeichert. Seite trotzdem verlassen?» (beim Schliessen oder Neuladen fragt der Browser); «Abbrechen» verwirft ohne Rückfrage (seit S-2).
 
-**Nachweis:** [posts/[id]](../src/routes/posts/%5Bid%5D/+page.server.js) · Tests `pruefePost` in [pruefung.test.js](../src/lib/server/pruefung.test.js) · Prüfungen AP4
+**Nachweis:** [posts/[id]](../src/routes/posts/%5Bid%5D/+page.server.js), Warnung in [+page.svelte](../src/routes/posts/%5Bid%5D/+page.svelte) (`beforeNavigate`) · Tests `pruefePost` in [pruefung.test.js](../src/lib/server/pruefung.test.js) · Prüfungen AP4, Klicktest S-2 (19 Prüfpunkte)
 
 ### US-14 Hinweis, wenn ein Tag schon belegt ist · Could · nicht umgesetzt
 **Als** Lea **möchte ich** beim Einplanen sehen, dass am gewählten Tag schon ein Post geplant ist, **damit** nicht zwei Posts am selben Tag erscheinen (Risiko und Mitigation aus der User Journey, Schritt 3).

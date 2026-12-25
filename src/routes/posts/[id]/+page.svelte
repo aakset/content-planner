@@ -1,5 +1,6 @@
 <script>
 	import { enhance } from '$app/forms';
+	import { beforeNavigate } from '$app/navigation';
 	import ChipAuswahl from '#lib/components/ChipAuswahl.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
 	import KategorieAuswahl from '#lib/components/KategorieAuswahl.svelte';
@@ -23,11 +24,38 @@
 	);
 	const fehler = $derived(form?.fehler ?? {});
 
+	// Warnung beim Verlassen (S-2): sobald ein Feld geändert wurde und noch nicht gespeichert ist.
+	// «Abbrechen» verwirft bewusst und fragt nicht nach.
+	let geaendert = $state(false);
+	let sendet = false;
+	let verwerfen = false;
+
+	beforeNavigate(({ type, cancel }) => {
+		if (!geaendert || sendet || verwerfen) return;
+		if (type === 'leave') {
+			cancel(); // Tab schliessen oder neu laden: Der Browser zeigt seine eigene Rückfrage
+		} else if (!confirm('Deine Änderungen sind noch nicht gespeichert. Seite trotzdem verlassen?')) {
+			cancel();
+		}
+	});
+
+	/** @type {import('$app/forms').SubmitFunction} */
+	function speichern() {
+		sendet = true;
+		return async ({ result, update }) => {
+			await update(); // kann auch bei einem Fehler die Adresse wechseln, darum zuerst
+			// Bei einem Fehler bleibt das Formular mit den Eingaben stehen, die Warnung gilt weiter
+			if (result.type === 'failure' || result.type === 'error') sendet = false;
+		};
+	}
+
 	/** @type {import('$app/forms').SubmitFunction} */
 	function fragenVorLoeschen({ cancel }) {
 		if (!confirm('Willst du diesen Post wirklich löschen?')) {
 			cancel();
+			return;
 		}
+		sendet = true;
 	}
 </script>
 
@@ -43,7 +71,7 @@
 
 <div class="rahmen">
 	<!-- novalidate: die Prüfung macht der Server, damit überall dieselben Meldungen erscheinen -->
-	<form method="POST" action="?/speichern" use:enhance novalidate>
+	<form method="POST" action="?/speichern" use:enhance={speichern} novalidate oninput={() => (geaendert = true)} onchange={() => (geaendert = true)}>
 		<input type="hidden" name="zurueck" value={data.zurueck} />
 		<div class="feld">
 			<label for="titel">Titel des Posts</label>
@@ -134,7 +162,7 @@
 				<!-- formaction: schickt dasselbe Formular an die Action «weiter» statt «speichern» -->
 				<button class="knopf knopf-hell" type="submit" formaction="?/weiter">Weiter zu {naechster.name}</button>
 			{/if}
-			<a href={data.zurueck}>Abbrechen</a>
+			<a href={data.zurueck} onclick={() => (verwerfen = true)}>Abbrechen</a>
 		</div>
 	</form>
 
