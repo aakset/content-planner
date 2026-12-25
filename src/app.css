@@ -33,7 +33,7 @@
 :root {
 	/* Farben (aus dem Mockup bzw. der Figma-Datei) */
 	--c-dunkel: #1b2332; /* Seitenleiste, Toast, aktiver Status */
-	--c-dunkel-aktiv: #7f8592; /* aktiver Menüpunkt */
+	--c-dunkel-aktiv: #6b7280; /* aktiver Menüpunkt (weisse Schrift: Kontrast 4.8 : 1) */
 	--c-gelb: #fff0b1; /* Ideen, «+ Idee notieren» */
 	--c-instagram: #e26f8f;
 	--c-tiktok: #54ab8f;
@@ -42,7 +42,7 @@
 	--c-spalte: #f5f6f8; /* Tag-Spalte, Board-Spalte */
 	--c-heute: #e8eff7; /* heutiger Tag */
 	--c-text: #000000;
-	--c-text-grau: #6b7280;
+	--c-text-grau: #5f6673; /* Kontrast mind. 4.99 : 1 auf allen hellen Hintergründen */
 	--c-rand: #9ea2a9;
 	--c-weiss: #ffffff;
 	--c-fehler: #b42318;

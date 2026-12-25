@@ -3,9 +3,10 @@
 	 * Eine Tag-Spalte im Wochenraster: Wochentag, Tag im Monat und darunter die Posts.
 	 * Der heutige Tag ist hellblau hinterlegt.
 	 * `platzhalter`: gestrichelter Kasten «Post landet hier» beim Einplanen (Mockup S. 4).
-	 * @type {{ wochentag: string, tag: number, heute: boolean, platzhalter?: boolean, children?: import('svelte').Snippet }}
+	 * `waehlen`: nur beim Einplanen mit JavaScript; Knopf «Hier einplanen» setzt das Datum im Panel (Evaluation S-1, S-6).
+	 * @type {{ wochentag: string, tag: number, heute: boolean, platzhalter?: boolean, waehlen?: () => void, children?: import('svelte').Snippet }}
 	 */
-	let { wochentag, tag, heute, platzhalter = false, children } = $props();
+	let { wochentag, tag, heute, platzhalter = false, waehlen, children } = $props();
 </script>
 
 <section class="tag" class:heute aria-current={heute ? 'date' : undefined}>
@@ -17,6 +18,8 @@
 		{@render children?.()}
 		{#if platzhalter}
 			<div class="platzhalter">Post landet hier</div>
+		{:else if waehlen}
+			<button class="waehlen" type="button" onclick={waehlen} aria-label="Hier einplanen: {wochentag} {tag}.">Hier einplanen</button>
 		{/if}
 	</div>
 </section>
@@ -61,13 +64,31 @@
 		gap: 0.5rem;
 	}
 
-	.platzhalter {
+	.platzhalter,
+	.waehlen {
 		padding: 1.2rem 0.5rem;
 		border: 1.5px dashed var(--c-rand);
 		border-radius: var(--radius);
 		color: var(--c-text-grau);
 		font-size: 0.8rem;
 		text-align: center;
+	}
+
+	.waehlen {
+		padding: 0.6rem 0.3rem;
+		background: transparent;
+		font: inherit;
+		font-size: 0.8rem;
+		cursor: pointer;
+		transition:
+			border-color var(--dauer) var(--kurve),
+			color var(--dauer) var(--kurve);
+	}
+
+	.waehlen:hover,
+	.waehlen:focus-visible {
+		border-color: var(--c-dunkel);
+		color: var(--c-dunkel);
 	}
 
 	/* Schmale Bildschirme (mit Seitenleiste wird es unter 1000px zu eng): Tage untereinander */

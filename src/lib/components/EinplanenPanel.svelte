@@ -14,12 +14,14 @@
 	 *   werte: import('#lib/server/pruefung.js').PostWerte,
 	 *   fehler: import('#lib/server/pruefung.js').Fehler,
 	 *   woche: string,
-	 *   ondatum: (datum: string) => void
+	 *   ondatum: (datum: string) => void,
+	 *   datum?: string
 	 * }}
 	 * `woche`: Montag der angezeigten Woche (für «Abbrechen» und die Adresse des Formulars).
 	 * `ondatum`: meldet das gewählte Datum, damit das Raster den Platzhalter zeigen kann.
+	 * `datum`: Datum, das im Raster per «Hier einplanen» gewählt wurde (sonst `werte.datum`).
 	 */
-	let { idee, werte, fehler, woche, ondatum } = $props();
+	let { idee, werte, fehler, woche, ondatum, datum } = $props();
 
 	const von = $derived(findePerson(idee.erstelltVon, page.data.mitglieder)?.name.split(' ')[0] ?? 'unbekannt');
 </script>
@@ -28,6 +30,8 @@
 	<div class="idee">
 		<h2 id="einplanen-titel">{idee.titel}</h2>
 		<div class="meta"><KategorieEtiketten namen={idee.kategorien} /> <span>von {von}, {erstelltText(idee.erstelltAm)}</span></div>
+		<!-- Notiz der Idee beim Einplanen sichtbar (Evaluation S-6) -->
+		{#if idee.notiz}<p class="notiz">{idee.notiz}</p>{/if}
 	</div>
 
 	<!-- Die Adresse behält Idee und Woche, damit das Panel bei Fehlern offen bleibt -->
@@ -63,7 +67,7 @@
 					id="datum"
 					name="datum"
 					type="date"
-					value={werte.datum}
+					value={datum ?? werte.datum}
 					oninput={(e) => ondatum(e.currentTarget.value)}
 					aria-invalid={fehler.datum ? 'true' : undefined}
 					aria-describedby={fehler.datum ? 'datum-fehler' : undefined}
@@ -138,6 +142,12 @@
 	h2 {
 		margin: 0 0 0.2rem;
 		font-size: 1.15rem;
+	}
+
+	.notiz {
+		margin: 0.5rem 0 0;
+		font-size: 0.9rem;
+		white-space: pre-line;
 	}
 
 	.meta {

@@ -4,6 +4,7 @@
 	import IdeaCard from '#lib/components/IdeaCard.svelte';
 	import EinplanenPanel from '#lib/components/EinplanenPanel.svelte';
 	import ErsteSchritte from '#lib/components/ErsteSchritte.svelte';
+	import { onMount } from 'svelte';
 	import { ideeFensterOeffnen } from '#lib/ideeFenster.svelte.js';
 
 	/** @type {import('./$types').PageProps} */
@@ -27,6 +28,18 @@
 
 	// Platzhalter «Post landet hier»: das Datum, das gerade im Panel steht
 	let eingabe = $state({ id: '', datum: '' });
+
+	// «Hier einplanen» im Raster: setzt das Datum im Panel und springt zur Uhrzeit.
+	// Nur mit JavaScript; ohne JavaScript wird das Datum im Panel eingetippt.
+	let bereit = $state(false);
+	onMount(() => (bereit = true));
+
+	/** @param {string} datum */
+	function tagWaehlen(datum) {
+		if (!data.einplanen) return;
+		eingabe = { id: data.einplanen.id, datum };
+		document.getElementById('uhrzeit')?.focus();
+	}
 	const platzhalterDatum = $derived(
 		!data.einplanen ? '' : eingabe.id === data.einplanen.id ? eingabe.datum : (panelWerte?.datum ?? '')
 	);
@@ -85,6 +98,7 @@
 					tag={tag.tag}
 					heute={tag.heute}
 					platzhalter={tag.datum === platzhalterDatum}
+					waehlen={data.einplanen && bereit ? () => tagWaehlen(tag.datum) : undefined}
 				>
 					{#each tag.posts as post (post.id)}
 						<WochenPost {post} />
@@ -102,6 +116,7 @@
 			fehler={panelForm?.fehler ?? {}}
 			woche={data.woche.montag}
 			ondatum={(datum) => (eingabe = { id: data.einplanen?.id ?? '', datum })}
+			datum={eingabe.id === data.einplanen.id ? eingabe.datum : undefined}
 		/>
 	{:else}
 		<aside class="ablage">
@@ -211,10 +226,15 @@
 		font-weight: 500;
 	}
 
-	/* Mittlere Breite: Ideen-Ablage unter das Raster */
+	/* Mittlere Breite: Ideen-Ablage unter das Raster; die Tage sind dafür weniger hoch,
+	   damit die Ablage auf einem Laptop ohne Scrollen sichtbar beginnt (Evaluation S-8) */
 	@media (max-width: 1200px) {
 		.dashboard {
 			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.raster :global(.tag) {
+			min-height: 12rem;
 		}
 	}
 

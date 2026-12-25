@@ -57,7 +57,7 @@
 		<div class="inhalt">
 			<span class="plattform">{plattform?.name ?? ''}</span>
 			<span class="titel">{post.titel}</span>
-			<span class="datum">{kurzDatum(post.datum)}</span>
+			<span class="datum">{kurzDatum(post.datum)}{post.uhrzeit ? `, ${post.uhrzeit}` : ''}</span>
 			{#if vergessen}<span class="vergessen">⚠ Noch nicht veröffentlicht?</span>{/if}
 			<span class="etikett"><KategorieEtiketten namen={post.kategorien} /></span>
 		</div>
@@ -120,8 +120,11 @@
 	}
 
 	/* Veröffentlichte Posts blasser, wie im Mockup */
+	/* Veröffentlicht: zurückgenommen ohne weissen Hintergrund und Schatten.
+	   Keine Transparenz, damit die Schrift lesbar bleibt (Kontrast, Lighthouse) */
 	.veroeffentlicht {
-		opacity: 0.6;
+		background: transparent;
+		box-shadow: inset 0 0 0 1px var(--c-rand);
 	}
 
 	.link {

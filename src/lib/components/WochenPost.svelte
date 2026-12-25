@@ -6,7 +6,7 @@
 	import { findePerson, istVergessen, PLATTFORMEN, STATUS } from '#lib/config.js';
 
 	/**
-	 * Kleine Karte für einen Post im Wochenraster: Plattform-Streifen, Plattform, Titel,
+	 * Kleine Karte für einen Post im Wochenraster: Plattform-Streifen, Uhrzeit und Plattform, Titel,
 	 * Status mit farbigem Punkt und zuständige Person. Ein Klick öffnet die Bearbeiten-Seite.
 	 * @type {{ post: import('#lib/server/posts.js').Post }}
 	 */
@@ -27,7 +27,11 @@
 	href="/posts/{post.id}?zurueck={encodeURIComponent(ohneMeldung(page.url))}"
 >
 	<div class="kopf">
-		<span class="plattform">{plattform?.name ?? ''}</span>
+		<!-- Uhrzeit vorne, damit man die Posts eines Tages auf einen Blick ordnen kann (Evaluation S-4) -->
+		<span class="plattform">
+			{#if post.uhrzeit}<span class="zeit">{post.uhrzeit}</span>{/if}
+			{plattform?.name ?? ''}
+		</span>
 		{#if person}
 			<Avatar {person} />
 		{/if}
@@ -78,8 +82,11 @@
 		border-left-color: var(--c-tiktok);
 	}
 
+	/* Veröffentlicht: zurückgenommen ohne weissen Hintergrund und Schatten.
+	   Keine Transparenz, damit die Schrift lesbar bleibt (Kontrast, Lighthouse) */
 	.veroeffentlicht {
-		opacity: 0.6;
+		background: transparent;
+		box-shadow: inset 0 0 0 1px var(--c-rand);
 	}
 
 	.kopf {
@@ -93,6 +100,13 @@
 	.status {
 		font-size: 0.7rem;
 		color: var(--c-text-grau);
+	}
+
+	.zeit {
+		display: block;
+		font-size: 0.8rem;
+		font-weight: 600;
+		color: var(--c-text);
 	}
 
 	.titel {

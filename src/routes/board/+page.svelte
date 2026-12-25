@@ -101,8 +101,9 @@
 
 	.board {
 		display: grid;
-		grid-template-columns: repeat(4, minmax(14rem, 1fr));
-		gap: 1rem;
+		/* 10.5rem: Bei 1024 px Breite passen alle vier Spalten neben die Seitenleiste (Evaluation S-8) */
+		grid-template-columns: repeat(4, minmax(10.5rem, 1fr));
+		gap: 0.75rem;
 		/* Bei wenig Platz scrollt nur das Board seitlich, nicht die ganze Seite */
 		overflow-x: auto;
 		padding-bottom: 0.5rem;

@@ -32,7 +32,8 @@
 		width: 1.6rem;
 		height: 1.6rem;
 		border-radius: 50%;
-		color: var(--c-weiss);
+		/* Schwarz statt Weiss: erreicht auf allen 6 Avatar-Farben den Kontrast 4.5 : 1 (Lighthouse) */
+		color: var(--c-text);
 		font-size: 0.7rem;
 		font-weight: 600;
 	}
