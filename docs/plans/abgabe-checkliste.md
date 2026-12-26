@@ -42,6 +42,7 @@ Jeweils kurz prüfen, ob es stimmt und du es so erklären kannst. Falls nicht: S
 | Stelle | Wann | Was |
 |---|---|---|
 | README, Zeile «Video» | nach der Aufnahme | Dateinamen des Videos eintragen |
+| README Kap. 6.1, Zweck & Umfang | nach dem Schnitt | Mit welchem KI-Tool wurde das Video geschnitten? |
 | README, Zeile «Aktuelle App» | 29.01. | Nach dem Merge `dev` → `main` und dem Build auf Netlify den Hinweis zum Stand von AP9 löschen |
 | README, Zeile «Getestete Version» | 29.01. | Link auf das separate Deployment der getesteten Stände (`evaluation-v1`, `evaluation-v2`); die KI gibt dir dafür eine Anleitung |
 | Demo-Daten | 29.01. | `npm run testdaten` ausführen (entfernt auch alle Testkonten der KI) |
