@@ -32,7 +32,7 @@ Abgeleitet aus den Annahmen (README Kap. 2) und den User Stories ([docs/user-sto
 - **Moderiert, vor Ort** (on-site), am Laptop des Testleiters; lautes Denken.
 - **Dauer** pro Testperson ca. 10 Minuten (wie im Unterricht): 1 Min. Begrüssung, 1 Min. Vorfragen, 6 Min. Aufgaben, 2 Min. SUS und Abschlussfragen.
 - **Testleiter** (Aakash) stellt die Aufgaben schriftlich bereit, beobachtet, misst die Zeit, greift so wenig wie möglich ein, Diskussion erst am Schluss.
-- **Getestete Version:** Branch `dev`, Git-Tag `evaluation-v1`; lokal gestartet mit `npm run dev`, weil Netlify bis 28.12. nicht baut. Nach dem 28.12. wird dieser Stand separat deployt.
+- **Getestete Version:** Branch `dev`, Git-Tag `evaluation-v1`; lokal gestartet mit `npm run dev`, weil Netlify bis 28.12. nicht baut. Runde 2 (`evaluation-v2`) ist seit dem 28.12.2026 separat deployt: https://evaluation-v2--contentplannnner.netlify.app. Runde 1 bleibt nur als Tag, weil sie noch das alte Datenformat (eine Kategorie pro Post) schreibt.
 
 ## Stichprobe
 

@@ -69,7 +69,6 @@ scripts/testdaten.js  `npm run testdaten`: Demo-Team + Beispielposts neu, Testko
 static/              Dateien, die 1:1 ausgeliefert werden (fonts/: Days One, Basic, Lizenztexte)
 netlify.toml         Build-Einstellungen für Netlify
 docs/
-  video-drehbuch.md  Ablauf und Sprechtext fürs Video (ca. 6 Min., max. 10), Aakash nimmt auf
   ki-einsatz.md      Protokoll des KI-Einsatzes (nach jedem Arbeitspaket)
   user-stories.md    25 User Stories mit Akzeptanzkriterien, MoSCoW, Rückverfolgung zu Code und Tests
   plans/             freigegebene Arbeitspaket-Pläne (APx-name.md)
@@ -104,7 +103,7 @@ Ordner, die es noch nicht gibt, entstehen mit dem ersten Arbeitspaket, das sie b
 - **AP9 (02.12.2026):** Einplanen als Panel im Dashboard an Stelle der Ideen-Ablage (auch aus dem Board), Platzhalter «Post landet hier», im Panel nur In Arbeit/Geplant; alle Erfolgsmeldungen als Toast unten (bleibt bis Schliessen), «Rückgängig» nach Einplanen und «Weiter zu …».
 - **AP10 (02.12.2026, Wunsch von Aakash):** Post-Karten im Board per Drag & Drop zwischen In Arbeit, Geplant und Veröffentlicht, in alle Richtungen; «Rückgängig» auf den genauen Status vorher (`&vorher=` in der Adresse); «Weiter zu …» bleibt für Tastatur und Handy.
 - **AP11 (02.12.2026):** Login und Teams mit Einladungscode; Rollen Admin (sieht Code) und Mitglied; ein Team pro Person; Demo-Team mit vier Testkonten, Passwort nur in `.env` (`TESTDATEN_PASSWORT`), bei der Abgabe auf Moodle angeben. «Invite-Code» heisst in der App «Einladungscode».
-- **Netlify-Pause (08.12.2026):** Arbeit auf `dev`; Evaluation lokal auf Aakashs Laptop, getestete Stände mit Git-Tag. Deployt am 28.12.2026 (statt wie geplant am 29.01.2027); kein separates Deployment der getesteten Stände, die Tags genügen.
+- **Netlify-Pause (08.12.2026):** Arbeit auf `dev`; Evaluation lokal auf Aakashs Laptop, getestete Stände mit Git-Tag. Deployt am 28.12.2026 (statt wie geplant am 29.01.2027); Runde 2 separat als Branch-Deploy `evaluation-v2` (https://evaluation-v2--contentplannnner.netlify.app); Runde 1 nur als Tag (altes Datenformat).
 - **AP15 (08.12.2026):** Zusätzliche Methoden: Unit-Tests mit Vitest (`npm test`) und User Stories mit Akzeptanzkriterien.
 - **AP16 (09.12.2026):** 16 Standard-Kategorien mit Farben; alle Mitglieder können beim Notieren eigene anlegen (gelten fürs Team); Admin entfernt eigene; farbige Etiketten auf allen Karten.
 - **AP17 (09.12.2026, freigegeben):** Optik nach Figma, Animationen, Notieren ohne Seitenwechsel, erste Schritte und leere Zustände.

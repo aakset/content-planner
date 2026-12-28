@@ -44,7 +44,7 @@ Jeweils kurz prüfen, ob es stimmt und du es so erklären kannst. Falls nicht: S
 | ~~README, Zeile «Video»~~ | erledigt 28.12. | `content_planner_video.mp4` |
 | ~~README Kap. 6.1, Zweck & Umfang~~ | erledigt 28.12. | Claude mit eigenem Skill |
 | ~~README, Zeile «Aktuelle App»~~ | erledigt 28.12. | `dev` in `main` gemergt, live geprüft |
-| ~~README, Zeile «Getestete Version»~~ | erledigt 28.12. | Kein separates Deployment; Tags und Verweis auf Kap. 3.5 |
+| ~~README, Zeile «Getestete Version»~~ | erledigt 28.12. | Runde 2 separat deployt (Branch-Deploy `evaluation-v2`), Runde 1 nur Tag |
 | Demo-Daten | vor der Abgabe | `npm run testdaten` ausführen (entfernt auch alle Testkonten der KI) |
 
 ## E. Vor dem Hochladen auf Moodle (die KI prüft mit)
