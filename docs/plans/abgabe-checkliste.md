@@ -37,15 +37,15 @@ Jeweils kurz prüfen, ob es stimmt und du es so erklären kannst. Falls nicht: S
 | README Kap. 6 (Zeile 641) | Den Entwurf der KI-Deklaration bestätigen oder korrigieren |
 | ~~README Kap. 6.3 Reflexion~~ | **Erledigt am 25.12.2026** (von Aakash geschrieben). Ursprünglich: Selbst schreiben, direkt in die README (Marker und die kursiven Stichpunkte ersetzen). Etwa eine halbe Seite. Mögliche Fragen: Wofür hat die KI geholfen, wo nicht? Was hast du geprüft und wie? Welche Fehler sind passiert (siehe Protokoll, «Nicht gut gelaufen»)? Kannst du den Code erklären? Was würdest du beim nächsten Projekt anders machen? |
 
-## D. Heute oder am 29.01.2027
+## D. Video und Deployment
 
 | Stelle | Wann | Was |
 |---|---|---|
 | README, Zeile «Video» | nach der Aufnahme | Dateinamen des Videos eintragen |
-| README Kap. 6.1, Zweck & Umfang | nach dem Schnitt | Mit welchem KI-Tool wurde das Video geschnitten? |
-| README, Zeile «Aktuelle App» | 29.01. | Nach dem Merge `dev` → `main` und dem Build auf Netlify den Hinweis zum Stand von AP9 löschen |
-| README, Zeile «Getestete Version» | 29.01. | Link auf das separate Deployment der getesteten Stände (`evaluation-v1`, `evaluation-v2`); die KI gibt dir dafür eine Anleitung |
-| Demo-Daten | 29.01. | `npm run testdaten` ausführen (entfernt auch alle Testkonten der KI) |
+| ~~README Kap. 6.1, Zweck & Umfang~~ | erledigt 28.12. | Claude mit eigenem Skill |
+| ~~README, Zeile «Aktuelle App»~~ | erledigt 28.12. | `dev` in `main` gemergt, live geprüft |
+| ~~README, Zeile «Getestete Version»~~ | erledigt 28.12. | Kein separates Deployment; Tags und Verweis auf Kap. 3.5 |
+| Demo-Daten | vor der Abgabe | `npm run testdaten` ausführen (entfernt auch alle Testkonten der KI) |
 
 ## E. Vor dem Hochladen auf Moodle (die KI prüft mit)
 
