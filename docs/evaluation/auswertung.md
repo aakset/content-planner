@@ -32,9 +32,7 @@ Erfolg: ✓ selbständig · ◐ mit Hinweis · ✗ nicht gelöst; Zeit in Sekund
 
 **Gewählter Weg bei A5:** Knopf «Weiter zu …»: 0 · Ziehen: 1 (TP1) · Bearbeiten-Seite: 0 · nicht notiert: 1 (TP2)
 
-**SUS:** TP1 **85** · TP2 **87,5** · **Mittelwert 86,25** (ausgefüllte Bögen: [TP1-sus.pdf](protokolle/TP1-sus.pdf), [TP2-sus.pdf](protokolle/TP2-sus.pdf); Rechnung in den Protokollen). Einordnung nach Sauro (2011): Durchschnitt etwa 68, ab etwa 80 gut. Beide Werte liegen über 80. Mit zwei Personen ist das nur ein Hinweis, keine gesicherte Aussage.
-
-_[TODO Aakash: bestätigen, wann die SUS-Bögen ausgefüllt wurden (am 16.12. direkt nach dem Test oder später); bei «später» hier das Datum nennen]_
+**SUS:** TP1 **85** · TP2 **87,5** · **Mittelwert 86,25** (ausgefüllt am 16.12.2026 direkt nach dem jeweiligen Test; Bögen: [TP1-sus.pdf](protokolle/TP1-sus.pdf), [TP2-sus.pdf](protokolle/TP2-sus.pdf); Rechnung in den Protokollen). Einordnung nach Sauro (2011): Durchschnitt etwa 68, ab etwa 80 gut. Beide Werte liegen über 80. Mit zwei Personen ist das nur ein Hinweis, keine gesicherte Aussage.
 
 ### Antworten auf die Fragestellungen
 

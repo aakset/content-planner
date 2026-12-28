@@ -23,9 +23,9 @@ Jeweils kurz prüfen, ob es stimmt und du es so erklären kannst. Falls nicht: S
 
 | Stelle | Frage |
 |---|---|
-| docs/evaluation/auswertung.md, Kennzahlen | Wann wurden die SUS-Bögen von TP1 und TP2 ausgefüllt: am 16.12. direkt nach dem Test oder später? |
+| ~~docs/evaluation/auswertung.md, Kennzahlen~~ | **Erledigt 28.12.:** direkt nach dem Test. Wann wurden die SUS-Bögen von TP1 und TP2 ausgefüllt: am 16.12. direkt nach dem Test oder später? |
 | README Kap. 3.4.2, Tooling | Welche VS-Code-Erweiterungen hast du benutzt (z. B. Svelte for VS Code)? |
-| README Kap. 6.1, Eingesetzte Tools | Weitere KI-Tools (z. B. ChatGPT, Copilot, DeepL)? Sonst «keine weiteren» und Marker löschen |
+| ~~README Kap. 6.1, Eingesetzte Tools~~ | **Erledigt 28.12.:** keine weiteren. Weitere KI-Tools (z. B. ChatGPT, Copilot, DeepL)? Sonst «keine weiteren» und Marker löschen |
 | README Kap. 6.1, Eigene Leistung | Zwei Marker: Flowcharts in draw.io selbst gemacht? Was hast du am Code selbst geändert oder nachvollzogen? |
 
 ## C. In deinen eigenen Worten (ca. 1–1,5 h)
@@ -41,7 +41,7 @@ Jeweils kurz prüfen, ob es stimmt und du es so erklären kannst. Falls nicht: S
 
 | Stelle | Wann | Was |
 |---|---|---|
-| README, Zeile «Video» | nach der Aufnahme | Dateinamen des Videos eintragen |
+| ~~README, Zeile «Video»~~ | erledigt 28.12. | `content_planner_video.mp4` |
 | ~~README Kap. 6.1, Zweck & Umfang~~ | erledigt 28.12. | Claude mit eigenem Skill |
 | ~~README, Zeile «Aktuelle App»~~ | erledigt 28.12. | `dev` in `main` gemergt, live geprüft |
 | ~~README, Zeile «Getestete Version»~~ | erledigt 28.12. | Kein separates Deployment; Tags und Verweis auf Kap. 3.5 |
