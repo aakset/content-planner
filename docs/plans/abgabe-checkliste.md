@@ -26,7 +26,7 @@ Jeweils kurz prüfen, ob es stimmt und du es so erklären kannst. Falls nicht: S
 | ~~docs/evaluation/auswertung.md, Kennzahlen~~ | **Erledigt 28.12.:** direkt nach dem Test. Wann wurden die SUS-Bögen von TP1 und TP2 ausgefüllt: am 16.12. direkt nach dem Test oder später? |
 | README Kap. 3.4.2, Tooling | Welche VS-Code-Erweiterungen hast du benutzt (z. B. Svelte for VS Code)? |
 | ~~README Kap. 6.1, Eingesetzte Tools~~ | **Erledigt 28.12.:** keine weiteren. Weitere KI-Tools (z. B. ChatGPT, Copilot, DeepL)? Sonst «keine weiteren» und Marker löschen |
-| README Kap. 6.1, Eigene Leistung | Zwei Marker: Flowcharts in draw.io selbst gemacht? Was hast du am Code selbst geändert oder nachvollzogen? |
+| ~~README Kap. 6.1, Eigene Leistung~~ | **Erledigt 28.12.:** Flowcharts selbst, mit KI geprüft; Code nicht angefasst. Zwei Marker: Flowcharts in draw.io selbst gemacht? Was hast du am Code selbst geändert oder nachvollzogen? |
 
 ## C. In deinen eigenen Worten (ca. 1–1,5 h)
 
