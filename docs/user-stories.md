@@ -1,7 +1,5 @@
 # User Stories – Content-Planer
 
-_[TODO Aakash: Stories prüfen, v. a. ob sie Lea und Oliver so treffen, wie du sie gemeint hast]_
-
 ## Methode
 
 Die Anforderungen sind als **User Stories** nach dem Muster «Als … möchte ich …, damit …» formuliert (Requirements Engineering). Jede Story hat:
